@@ -53,6 +53,8 @@
   #mashBox.hit { transform: translateX(-50%) scale(1.04); }
   #btnMash { margin-top: 10px; padding: 18px 40px; border-radius: 40px; border: 3px solid #fff; background: #c01010; color: #fff; font-size: 24px; font-weight: 900; touch-action: manipulation; }
   @media (hover: hover) and (pointer: fine) { #btnMash { display: none; } }   /* (computers use Space) */
+  @media (any-pointer: coarse) { #btnMash { display: inline-block; } }        /* (…but any touch screen gets the TAP button) */
+  body[data-device="mobile"] #btnMash { display: inline-block; }
   #btnCatch {
     position: fixed;
     left: 50%; top: 66%;
@@ -98,6 +100,7 @@
   #deviceAsk p { font-size: 20px; font-weight: 700; color: #fff; margin: 0 0 14px; }
   .deviceRow { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
   #creditsRoll { animation: creditsUp 2.5s ease-out; }
+  #btnCreditsMenu { position: relative; z-index: 2; }   /* (the rolling names never cover the Menu button) */
   @keyframes creditsUp { from { transform: translateY(60vh); opacity: 0; } to { transform: none; opacity: 1; } }
   #creditsList { display: grid; gap: 14px; margin: 18px 0; }
   #creditsList small { display: block; font-size: 13px; opacity: 0.7; letter-spacing: 2px; text-transform: uppercase; }
@@ -133,6 +136,18 @@
   #startScreen #adminBox { position: fixed; top: 52px; left: 10px; z-index: 30; background: rgba(10, 10, 14, 0.96); margin: 0; }
   #startScreen.hidden #btnAdmin, #startScreen.hidden #adminBox { display: none; }
   .overlay button#btnAch { margin-top: 8px; padding: 8px 18px; font-size: 14px; border-color: #d9a520; background: rgba(160, 110, 0, 0.2); }
+  .overlay button#btnLb { margin-top: 8px; padding: 8px 18px; font-size: 14px; border-color: #3aa0ff; background: rgba(0, 90, 200, 0.2); }
+  .lbTabs { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 6px 0; }
+  .overlay .lbTabs button { margin: 0; padding: 5px 10px; font-size: 13px; }
+  .overlay .lbTabs button.on { border-color: #3aa0ff; background: rgba(0, 90, 200, 0.45); }
+  #lbBox .lbRows { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+  #lbBox .lbRows small { margin-top: 4px; opacity: 0.75; }
+  #lbBox .lbRows div { display: flex; gap: 8px; justify-content: space-between; align-items: center; width: 100%; }
+  #lbSubmit h1 { font-size: clamp(22px, 6vw, 34px); line-height: 1.2; }
+  .lbRows .lbRank { width: 28px; text-align: left; opacity: 0.8; }
+  .lbRows .lbName { flex: 1; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #lbSubmit { z-index: 46; }
+  #lbName { width: min(280px, 100%); padding: 10px 12px; border-radius: 10px; border: 2px solid #3aa0ff; background: #111; color: #fff; font-size: 18px; text-align: center; }
   .achBox div { align-items: center; }
   .achBox .achOff { opacity: 0.45; filter: grayscale(1); }
   .achBox .achIcon { font-size: 20px; width: 28px; text-align: center; }
@@ -776,6 +791,8 @@
   <div class="controlsBox infoBox hidden" id="startInfoBox"></div>
   <button id="btnAch" class="small"></button>
   <div class="controlsBox achBox hidden" id="achBox"></div>
+  <button id="btnLb" class="small"></button>
+  <div class="controlsBox hidden" id="lbBox"><b id="lbTitle"></b><div class="lbTabs" id="lbTabs"></div><div class="lbRows" id="lbRows"></div></div>
   <button id="btnStartOver" class="small"></button>
   <button id="btnCredits" class="small"></button>
   <button id="btnAdmin" class="small"></button>
@@ -808,6 +825,17 @@
   <div class="buttonRow">
     <button id="btnResume"></button>
     <button id="btnExit"></button>
+  </div>
+</div>
+
+<div id="lbSubmit" class="overlay hidden">
+  <h1 id="lbSubmitTitle"></h1>
+  <p id="lbSubmitScore"></p>
+  <input id="lbName" type="text" autocomplete="off" spellcheck="false">
+  <p id="lbSubmitMsg" class="small"></p>
+  <div class="buttonRow">
+    <button id="btnLbSend"></button>
+    <button id="btnLbSkip"></button>
   </div>
 </div>
 
@@ -1108,6 +1136,9 @@ const SETTINGS = {
   },
 
   // 🏆 ACHIEVEMENTS: [id, icon, name, how to get it]  (the last one = get all the others)
+  admin: {
+    closeSeconds: 1.5,    // the 🔐 Admin box closes by itself this long after the right code
+  },
   achievements: {
     endlessSubs: 1000,     // subscribers you need in Endless ("Going Viral")
     endlessSubs2: 2000,    // subscribers you need in Endless ("You're Insane")
@@ -1290,6 +1321,43 @@ const SETTINGS = {
   // ⌨ Little key labels on the buttons (only shown on computers with a keyboard and mouse)
   keyLabels: { btnShoot: "G", btnFire: "X", btnCrouch: "C", btnSprint: "Shift", btnJump: "Space", btnRec: "R", btnPhone: "P", btnLight: "F", btnKey: "K" },
 
+  // 🌍 WORLD LEADERBOARD (scores are saved online in Supabase, so everyone in the world sees them)
+  //    Paste your Supabase "Project URL" and "anon public" key here (see PLAN.md for the setup steps).
+  leaderboard: {
+    url: "https://bmfllilbsedppgfzxyat.supabase.co",   // your Supabase Project URL
+    key: "sb_publishable_cYZ9ozVA9SGNMCsEw7sNBg_WYnLdcoS",   // your Supabase publishable (public) key
+    table: "scores",
+    showTop: 10,            // how many names to show
+    // ⭐ Scores that are ALWAYS on the leaderboard (name, which board, score: seconds for Speedrun, subs for Endless)
+    pinned: [["Sully", "speed-easy", 60], ["Sully", "speed-normal", 60], ["Sully", "speed-hard", 60], ["Sully", "endless", 250]],
+    nameMax: 12,            // longest name allowed
+    minSpeedSeconds: 60,    // faster than this is impossible (stops fake scores)
+    maxEndlessSubs: 100000, // more than this is impossible
+    button: "🌍 World Leaderboard",
+    title: "🌍 World Leaderboard",
+    tabs: [["speed-easy", "⏱ Easy"], ["speed-normal", "⏱ Normal"], ["speed-hard", "⏱ Hard"], ["endless", "♾ Endless"]],
+    loading: "Loading…",
+    empty: "No scores yet. Be the first!",
+    notSetUp: "The world leaderboard isn't set up yet.",
+    offline: "Couldn't reach the leaderboard. Check your internet.",
+    locked: "🔒 The leaderboard is locked: Supabase said \"permission denied\". (Run the grant code in Supabase's SQL Editor.)",
+    submitTitle: "🌍 Put your score on the World Leaderboard?",
+    speedScore: "⏱ Speedrun ({mode}): ",
+    endlessScore: "♾ Endless: ",
+    subsWord: " subs",
+    namePlaceholder: "Type your name",
+    send: "🌍 Send",
+    skip: "No thanks",
+    sending: "Sending…",
+    sent: "✅ Sent! You're on the World Leaderboard.",
+    badName: "❌ Please pick a different name.",
+    noName: "❌ Type a name first.",
+    // Names with these words ANYWHERE are not allowed (even hidden inside: "xXfuckXx")
+    badWords: ["fuck", "shit", "bitch", "cunt", "pussy", "penis", "vagina", "boob", "slut", "whore", "porn", "nazi", "hitler", "nigg", "retard", "asshole", "bastard", "killyourself"],
+    // Short words that are only blocked ON THEIR OWN (so "Grape" and "Spooky Sam" are fine)
+    badWholeWords: ["fuk", "dick", "cock", "tits", "sex", "sexy", "rape", "fag", "kkk", "kys", "piss", "crap", "damn", "cum", "ass", "butt", "poop"]
+  },
+
   // ⏱ SPEEDRUN and ♾ ENDLESS: two extra modes that appear after you beat Normal
   speedrun: {
     button: "⏱ Speedrun",
@@ -1397,6 +1465,8 @@ const SETTINGS = {
   // 👊 HARD MODE: when you reach your phone, the monster grabs you. Smash SPACE to fight it off!
   mash: {
     modes: { easy: false, normal: false, hard: true },
+    onMobile: false,       // 📱 false = on Mobile the fight is skipped (you go straight to filming it)
+    hardOnMobile: true,    // 📱 true = you can play Hard on Mobile
     presses: 100,          // this many presses…
     seconds: 15,           // …in this many seconds
     title: "👹 IT GRABBED YOU! SMASH SPACE TO FIGHT IT OFF!",
@@ -1771,7 +1841,7 @@ $("btnSpeedrun").addEventListener("click", () => {
   for (const m of ["easy", "normal", "hard"]) {
     const btn = document.createElement("button"), big = document.createElement("span"), small = document.createElement("small");
     btn.className = "mode " + m;
-    const mobileNo = m === "hard" && deviceKind === "mobile";    // 📱 (no Hard on mobile)
+    const mobileNo = m === "hard" && deviceKind === "mobile" && !S.mash.hardOnMobile;    // 📱 (Hard on mobile can be turned off)
     btn.disabled = !open[m] || mobileNo;
     big.textContent = (open[m] && !mobileNo ? "" : S.text.lockIcon) + S.text[m + "Button"];
     const best = progress.best.speedrun[m];
@@ -1817,6 +1887,20 @@ $("btnAch").addEventListener("click", () => {
   box.classList.toggle("hidden");
   if (!box.classList.contains("hidden")) $("btnAch").scrollIntoView({ behavior: "smooth", block: "start" });
 });
+const LB = S.leaderboard;   // 🌍 (short name for the leaderboard settings)
+$("btnLb").textContent = LB.button;
+$("btnLb").addEventListener("click", () => {
+  const box = $("lbBox");
+  box.classList.toggle("hidden");
+  if (!box.classList.contains("hidden")) { showLeaderboard(); $("btnLb").scrollIntoView({ behavior: "smooth", block: "start" }); }
+});
+$("lbName").maxLength = LB.nameMax;
+$("lbName").placeholder = LB.namePlaceholder;
+$("lbName").addEventListener("keydown", (e) => { e.stopPropagation(); if (e.key === "Enter") sendScore(); });
+$("btnLbSend").textContent = LB.send;
+$("btnLbSkip").textContent = LB.skip;
+$("btnLbSend").addEventListener("click", sendScore);
+$("btnLbSkip").addEventListener("click", () => { lbPending = null; $("lbSubmit").classList.add("hidden"); });
 $("btnResume").textContent = S.text.resumeButton;
 $("btnExit").textContent = S.text.exitButton;
 $("dialogName").textContent = S.text.scientistName;
@@ -1914,6 +1998,104 @@ function buildAchievements() {
   }
   const d = document.createElement("small"); d.textContent = S.text.achDeaths + progress.deaths; box.appendChild(d);
 }
+// ---------- 🌍 WORLD LEADERBOARD ----------
+let lbTab = LB.tabs[0][0], lbPending = null;   // lbPending = the score waiting to be sent
+function lbReady() { return LB.url !== "" && LB.key !== ""; }
+function lbHeaders() {
+  const h = { apikey: LB.key, "Content-Type": "application/json" };
+  if (LB.key.startsWith("eyJ")) h.Authorization = "Bearer " + LB.key;   // (old "anon" keys also go here; new "sb_publishable" keys must not)
+  return h;
+}
+// Is this name OK? (letters, numbers and spaces only, and no bad words, even spelled with numbers like "sh1t")
+function nameIsOk(name) {
+  if (!/^[A-Za-z0-9 ]+$/.test(name)) return false;
+  const plain = name.toLowerCase().replace(/0/g, "o").replace(/1/g, "i").replace(/3/g, "e").replace(/4/g, "a").replace(/5/g, "s").replace(/7/g, "t").replace(/8/g, "b");
+  const squashed = plain.replace(/[^a-z]/g, "");        // "F U C K" → "fuck"
+  const words = plain.split(" ");
+  if (LB.badWords.some(w => squashed.includes(w))) return false;
+  if (LB.badWholeWords.some(w => words.includes(w) || squashed === w)) return false;
+  return true;
+}
+// Show the scores for one tab (Speedrun Easy / Normal / Hard, or Endless)
+async function showLeaderboard() {
+  const rows = $("lbRows");
+  $("lbTitle").textContent = LB.title;
+  const tabs = $("lbTabs"); tabs.innerHTML = "";
+  for (const [id, label] of LB.tabs) {
+    const b = document.createElement("button"); b.textContent = label;
+    if (id === lbTab) b.className = "on";
+    b.addEventListener("click", () => { lbTab = id; showLeaderboard(); });
+    tabs.appendChild(b);
+  }
+  rows.textContent = "";
+  const tab = lbTab, fastFirst = tab !== "endless";
+  const pinned = LB.pinned.filter(r => r[1] === tab).map(r => ({ name: r[0], score: r[2] }));
+  // Put a list of scores on screen (best first), then an optional message under it
+  const draw = (list, note) => {
+    rows.textContent = "";
+    list.sort((a, b) => fastFirst ? a.score - b.score : b.score - a.score);
+    list.slice(0, LB.showTop).forEach((r, i) => {
+      const row = document.createElement("div");
+      const rank = document.createElement("span"); rank.className = "lbRank"; rank.textContent = ["🥇", "🥈", "🥉"][i] || (i + 1) + ".";
+      const nm = document.createElement("span"); nm.className = "lbName"; nm.textContent = r.name;   // (textContent: names can't sneak in code)
+      const sc = document.createElement("b"); sc.textContent = fastFirst ? fmtRunTime(Number(r.score)) : r.score + LB.subsWord;
+      row.append(rank, nm, sc);
+      rows.appendChild(row);
+    });
+    if (list.length === 0 && !note) note = LB.empty;
+    if (note) { const n = document.createElement("small"); n.textContent = note; rows.appendChild(n); }
+  };
+  if (!lbReady()) { draw(pinned, LB.notSetUp); return; }
+  rows.textContent = LB.loading;
+  try {
+    const res = await fetch(LB.url + "/rest/v1/" + LB.table + "?select=name,score&kind=eq." + tab +
+      "&order=score." + (fastFirst ? "asc" : "desc") + "&limit=" + LB.showTop, { headers: lbHeaders() });
+    if (!res.ok) throw new Error(res.status === 401 || res.status === 403 ? "locked" : res.status);
+    const list = await res.json();
+    if (tab !== lbTab) return;                     // (you clicked another tab while it was loading)
+    draw(pinned.concat(list));
+  } catch (e) {
+    if (tab === lbTab) draw(pinned, e.message === "locked" ? LB.locked : LB.offline);
+  }
+}
+// After a Speedrun or an Endless game: ask for a name and send the score
+function offerScore(kind, score) {
+  if (!lbReady()) return;                                                    // (not set up: don't ask)
+  if (kind === "endless" && (score <= 0 || score > LB.maxEndlessSubs)) return;
+  if (kind !== "endless" && score < LB.minSpeedSeconds) return;
+  lbPending = { kind, score: kind === "endless" ? Math.round(score) : Math.round(score * 1000) / 1000 };
+  $("lbSubmitTitle").textContent = LB.submitTitle;
+  $("lbSubmitScore").textContent = kind === "endless" ? LB.endlessScore + lbPending.score + LB.subsWord
+    : LB.speedScore.replace("{mode}", S.text[kind.slice(6) + "Button"] || kind.slice(6)) + fmtRunTime(lbPending.score);
+  $("lbName").value = localStorage.getItem(S.save.name + "-name") || "";
+  $("lbSubmitMsg").textContent = "";
+  $("btnLbSend").disabled = false;
+  $("lbSubmit").classList.remove("hidden");
+}
+async function sendScore() {
+  if (!lbPending) return;
+  const name = $("lbName").value.trim().replace(/\s+/g, " ");
+  const msg = $("lbSubmitMsg");
+  if (name === "") { msg.textContent = LB.noName; return; }
+  if (!nameIsOk(name)) { msg.textContent = LB.badName; return; }
+  try { localStorage.setItem(S.save.name + "-name", name); } catch (e) { /* can't save */ }
+  msg.textContent = LB.sending;
+  $("btnLbSend").disabled = true;
+  try {
+    const res = await fetch(LB.url + "/rest/v1/" + LB.table, {
+      method: "POST", headers: Object.assign(lbHeaders(), { Prefer: "return=minimal" }),
+      body: JSON.stringify({ name, kind: lbPending.kind, score: lbPending.score })
+    });
+    if (!res.ok) throw new Error(res.status === 401 || res.status === 403 ? "locked" : res.status);
+    msg.textContent = LB.sent;
+    lbTab = lbPending.kind;
+    lbPending = null;
+    setTimeout(() => $("lbSubmit").classList.add("hidden"), 1500);
+  } catch (e) {
+    msg.textContent = e.message === "locked" ? LB.locked : LB.offline;
+    $("btnLbSend").disabled = false;
+  }
+}
 function saveProgress() {
   try { localStorage.setItem(S.save.name, JSON.stringify(progress)); } catch (e) { /* can't save */ }
 }
@@ -1942,8 +2124,8 @@ function refreshModeButtons() {
   $("btnTutorial").querySelector("span").textContent = S.text.tutorialButton;
   $("btnTutorial").querySelector("small").textContent = S.text.tutorialInfo;
   $("btnTutorial").classList.toggle("hidden", !S.tutorial.on);
-  // 📱 On mobile, Hard mode is locked (computer only)
-  if (deviceKind === "mobile") {
+  // 📱 On mobile, Hard mode can be locked (if mash.hardOnMobile is false)
+  if (deviceKind === "mobile" && !S.mash.hardOnMobile) {
     $("btnHard").disabled = true;
     $("btnHard").querySelector("span").textContent = S.text.lockIcon + S.text.hardButton;
     $("btnHard").querySelector("small").textContent = S.text.computerOnly;
@@ -3735,7 +3917,7 @@ function fmtRunTime(t) {
 let playMode = "story", runTime = 0, runStarted = false, runDone = false;
 let wantTutorial = false;   // 🎓 true = this game starts with the tutorial (the Tutorial button)
 function startGame(chosenMode, kind = "story") {
-  if ((chosenMode || mode) === "hard" && deviceKind === "mobile" && kind !== "endless") return;   // 📱 no Hard on mobile
+  if ((chosenMode || mode) === "hard" && deviceKind === "mobile" && kind !== "endless" && !S.mash.hardOnMobile) return;   // 📱 (if Hard on mobile is turned off)
   $("btnKey").classList.add("hidden");
   if (chosenMode) mode = chosenMode;
   playMode = kind;
@@ -3916,6 +4098,7 @@ function exitToMenu() {
   endMash();
   $("runClock").classList.add("hidden"); document.body.classList.remove("extraHud", "endlessMode");
   if (playMode === "endless" && subscribers > progress.best.endless) { progress.best.endless = subscribers; saveProgress(); }
+  if (playMode === "endless" && state !== "start" && state !== "ended") offerScore("endless", subscribers);   // 🌍 (quit an Endless game)
   endTutorialPanel();                 // (leaving the game stops the tutorial; it starts again next time)
   refreshModeButtons();
   if (state === "gunCut") cutCv.classList.add("hidden");   // (quit during the "you found a gun" animation)
@@ -4032,6 +4215,7 @@ function gameOver(reason) {
     progress.best.endless = subscribers;
     saveProgress();
   }
+  if (playMode === "endless") offerScore("endless", subscribers);       // 🌍 put it on the world leaderboard?
   $("runClock").classList.add("hidden"); document.body.classList.remove("extraHud", "endlessMode");
   endMash();
   hideGunButtons();
@@ -4108,18 +4292,31 @@ const joy = { x: 0, y: 0, id: null };
   pad.addEventListener("pointermove", (e) => { if (e.pointerId === joy.id) moveKnob(e); });
   for (const ev of ["pointerup", "pointercancel", "lostpointercapture"]) pad.addEventListener(ev, (e) => { if (e.pointerId === joy.id) release(); });
 }
-$("btnCrouch").addEventListener("click", toggleCrouch);
-$("btnPhone").addEventListener("click", togglePhone);
-$("btnLight").addEventListener("click", toggleFlashlight);
-$("btnShoot").addEventListener("click", toggleGun);
-$("btnFire").addEventListener("click", shootGun);
-$("btnRec").addEventListener("click", toggleRecording);
+// 👆 Game buttons react the moment a finger TOUCHES them, so they work while your other thumb is on the joystick.
+// (A normal "click" often doesn't happen on phones while another finger is down.)
+function tapButton(id, action) {
+  const el = $(id);
+  let lastTouch = 0;
+  el.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse") return;            // (mice use the normal click below)
+    e.preventDefault();
+    lastTouch = performance.now();
+    action();
+  });
+  el.addEventListener("click", () => { if (performance.now() - lastTouch > 600) action(); });   // mouse / keyboard (not twice after a touch)
+}
+tapButton("btnCrouch", toggleCrouch);
+tapButton("btnPhone", togglePhone);
+tapButton("btnLight", toggleFlashlight);
+tapButton("btnShoot", toggleGun);
+tapButton("btnFire", shootGun);
+tapButton("btnRec", toggleRecording);
 $("btnPause").addEventListener("click", pauseGame);
 $("btnResume").addEventListener("click", resumeGame);
 $("btnExit").addEventListener("click", exitToMenu);
 refreshModeButtons();
-$("btnKey").addEventListener("click", toggleKey);
-$("btnJump").addEventListener("click", doJump);
+tapButton("btnKey", toggleKey);
+tapButton("btnJump", doJump);
 $("btnSkip").addEventListener("click", () => {
   if (state === "cutscene") endCutscene();
   // (the Dr. Voss cutscene can't be skipped)
@@ -4152,6 +4349,10 @@ $("btnAdmin").addEventListener("click", () => {
   if (!$("adminBox").classList.contains("hidden")) $("adminCode").focus();
 });
 $("btnAdminClose").addEventListener("click", () => $("adminBox").classList.add("hidden"));
+// Tap anywhere else on the menu → the Admin box closes (so it never covers buttons like 🏆 Achievements)
+$("startScreen").addEventListener("pointerdown", (e) => {
+  if (!$("adminBox").contains(e.target) && e.target !== $("btnAdmin")) $("adminBox").classList.add("hidden");
+});
 function tryAdminCode() {
   if ($("adminCode").value.trim() === S.text.adminCode) {          // (must match exactly, ALL CAPS)
     progress.easy = progress.normal = progress.hard = true;
@@ -4164,6 +4365,8 @@ function tryAdminCode() {
     unlockAch("admin");                                            // 🏆
     $("adminMsg").style.color = "#4cff6a"; $("adminMsg").textContent = S.text.adminRight;
     playBeep(1046, 0.1); setTimeout(() => playBeep(1568, 0.15), 110);
+    $("adminCode").blur();                                         // (put the phone keyboard away)
+    setTimeout(() => $("adminBox").classList.add("hidden"), S.admin.closeSeconds * 1000);   // close the box so it doesn't cover the menu
   } else {
     $("adminMsg").style.color = "#ff6a6a"; $("adminMsg").textContent = S.text.adminWrong;
     playBeep(220, 0.12);
@@ -4219,7 +4422,8 @@ $("btnStartOver").addEventListener("click", () => {
   btn.classList.remove("sure");
   btn.textContent = S.text.startOverButton;
   progress = { easy: false, normal: false, hard: false, cp: { easy: 0, normal: 0, hard: 0 }, coins: { normal: false, hard: false },
-               best: { speedrun: { easy: null, normal: null, hard: null }, endless: 0 } };
+               best: { speedrun: { easy: null, normal: null, hard: null }, endless: 0 },
+               ach: progress.ach || {}, deaths: progress.deaths || 0 };   // 🏆 (your achievements and death count are kept)
   saveProgress();
   refreshModeButtons();
   mode = "normal";
@@ -8340,7 +8544,7 @@ function updateChase(dt, walking) {
 
   // Grab your phone!
   if (chasePhone && Math.hypot(player.x - chasePhone.x, player.y - chasePhone.y) < C.pickupDistance) {
-    if (S.mash.modes[mode] && deviceKind !== "mobile") startMash();   // 👊 Hard on a computer: fight it off first! (not on mobile)
+    if (S.mash.modes[mode] && (deviceKind !== "mobile" || S.mash.onMobile)) startMash();   // 👊 Hard: fight it off first! (skipped on Mobile)
     else startFilmCut();
     return;
   }
@@ -8477,6 +8681,7 @@ function endWin() {
     $("endMessage").textContent = "⏱ " + fmtRunTime(runTime) + "\n" + (isBest ? S.speedrun.newBest : S.speedrun.yourBest + fmtRunTime(best));
     coinText($("endStats"), unlockText + "\n" + S.text.modeLabel + S.text[mode + "Button"]);
     $("endScreen").classList.remove("hidden");
+    offerScore("speed-" + mode, runTime);                  // 🌍 put it on the world leaderboard?
     return;
   }
   if (mode === "hard") {
