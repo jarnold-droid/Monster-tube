@@ -138,16 +138,38 @@
   .overlay button#btnAch { margin-top: 8px; padding: 8px 18px; font-size: 14px; border-color: #d9a520; background: rgba(160, 110, 0, 0.2); }
   .overlay button#btnLb { margin-top: 8px; padding: 8px 18px; font-size: 14px; border-color: #3aa0ff; background: rgba(0, 90, 200, 0.2); }
   .lbTabs { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 6px 0; }
-  .overlay .lbTabs button { margin: 0; padding: 5px 10px; font-size: 13px; }
+  .overlay .lbTabs button { margin: 0; padding: 8px 14px; font-size: 15px; }
+  #playerTag { margin-top: 6px; font-size: 14px; opacity: 0.85; }
   .overlay .lbTabs button.on { border-color: #3aa0ff; background: rgba(0, 90, 200, 0.45); }
-  #lbBox .lbRows { display: flex; flex-direction: column; gap: 6px; width: 100%; }
-  #lbBox .lbRows small { margin-top: 4px; opacity: 0.75; }
-  #lbBox .lbRows div { display: flex; gap: 8px; justify-content: space-between; align-items: center; width: 100%; }
+  #lbScreen { z-index: 46; background: #07070b; }
+  #lbScreen h1 { font-size: clamp(24px, 7vw, 40px); line-height: 1.2; }
+  #lbScreen .lbRows { display: flex; flex-direction: column; gap: 8px; width: min(420px, 100%); margin: 10px 0 14px; font-size: 18px; }
+  #lbScreen .lbRows small { margin-top: 6px; opacity: 0.75; text-align: center; }
+  #lbScreen .lbRows div { display: flex; gap: 8px; justify-content: space-between; align-items: center; width: 100%; }
   #lbSubmit h1 { font-size: clamp(22px, 6vw, 34px); line-height: 1.2; }
   .lbRows .lbRank { width: 28px; text-align: left; opacity: 0.8; }
   .lbRows .lbName { flex: 1; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   #lbSubmit { z-index: 46; }
-  #lbName { width: min(280px, 100%); padding: 10px 12px; border-radius: 10px; border: 2px solid #3aa0ff; background: #111; color: #fff; font-size: 18px; text-align: center; }
+  /* 👥 Multiplayer + 👫 Friends screens */
+  #mpScreen, #lobbyScreen, #friendsScreen { z-index: 46; background: #07070b; justify-content: flex-start; overflow-y: auto; }
+  #mpScreen > :first-child, #lobbyScreen > :first-child, #friendsScreen > :first-child { margin-top: auto; }
+  #mpScreen > :last-child, #lobbyScreen > :last-child, #friendsScreen > :last-child { margin-bottom: auto; }
+  #mpScreen h1, #lobbyScreen h1, #friendsScreen h1 { font-size: clamp(26px, 7vw, 42px); line-height: 1.2; }
+  .mpBox { width: min(420px, 100%); display: flex; flex-direction: column; gap: 8px; margin: 6px 0; }
+  .mpBox h3 { margin: 8px 0 2px; font-size: 16px; opacity: 0.9; }
+  .mpRow { display: flex; gap: 8px; align-items: center; justify-content: space-between; padding: 8px 10px; border: 1px solid #333; border-radius: 10px; background: #111; }
+  .mpRow span { flex: 1; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .overlay .mpRow button { margin: 0; padding: 6px 12px; font-size: 14px; }
+  .mpInline { display: flex; gap: 8px; }
+  .mpInline input { flex: 1; min-width: 0; padding: 10px 12px; border-radius: 10px; border: 2px solid #3aa0ff; background: #111; color: #fff; font-size: 17px; text-align: center; text-transform: uppercase; }
+  #friendSearch { text-transform: none; }
+  .overlay .mpInline button { margin: 0; }
+  #lobbyCode { font-size: clamp(34px, 10vw, 56px); letter-spacing: 6px; color: #ffd84a; font-weight: 900; margin: 0; }
+  .overlay button#btnMulti { border-color: #3ad17a; }
+  .overlay button#btnMulti.locked { opacity: 0.5; border-color: #555; }
+  .overlay button#btnFriends { margin-top: 8px; padding: 8px 18px; font-size: 14px; border-color: #c06cff; background: rgba(120, 40, 200, 0.2); }
+  #nameScreen { z-index: 60; background: #07070b; }
+  #playerNameInput, #lbName { width: min(280px, 100%); padding: 10px 12px; border-radius: 10px; border: 2px solid #3aa0ff; background: #111; color: #fff; font-size: 18px; text-align: center; }
   .achBox div { align-items: center; }
   .achBox .achOff { opacity: 0.45; filter: grayscale(1); }
   .achBox .achIcon { font-size: 20px; width: 28px; text-align: center; }
@@ -784,6 +806,7 @@
     <button id="btnSpeedrun" class="mode extra"><span></span><small></small></button>
     <button id="btnEndless" class="mode extra"><span></span><small></small></button>
   </div>
+  <button id="btnMulti" class="mode extra hidden"><span></span><small></small></button>
   <p id="hintText" class="hidden"></p>
   <button id="btnControls" class="small"></button>
   <div class="controlsBox hidden" id="startControlsBox"></div>
@@ -792,7 +815,9 @@
   <button id="btnAch" class="small"></button>
   <div class="controlsBox achBox hidden" id="achBox"></div>
   <button id="btnLb" class="small"></button>
-  <div class="controlsBox hidden" id="lbBox"><b id="lbTitle"></b><div class="lbTabs" id="lbTabs"></div><div class="lbRows" id="lbRows"></div></div>
+  <p id="playerTag"></p>
+  <button id="btnFriends" class="small"></button>
+  <div class="controlsBox hidden" id="lbBox"><b id="lbTitle"></b><div class="lbTabs" id="lbTabs"></div></div>
   <button id="btnStartOver" class="small"></button>
   <button id="btnCredits" class="small"></button>
   <button id="btnAdmin" class="small"></button>
@@ -828,10 +853,63 @@
   </div>
 </div>
 
+<div id="lbScreen" class="overlay hidden">
+  <h1 id="lbScreenTitle"></h1>
+  <p id="lbScreenSub" class="small"></p>
+  <div class="lbRows" id="lbRows"></div>
+  <button id="btnLbBack"></button>
+</div>
+
+<div id="mpScreen" class="overlay hidden">
+  <h1 id="mpTitle"></h1>
+  <div class="mpBox">
+    <h3 id="mpCreateLabel"></h3>
+    <div class="mpInline"><button id="btnMpPublic"></button><button id="btnMpFriends"></button></div>
+    <h3 id="mpJoinLabel"></h3>
+    <div class="mpInline"><input id="mpCode" type="text" autocomplete="off" spellcheck="false"><button id="btnMpJoin"></button></div>
+    <h3 id="mpListLabel"></h3>
+    <div id="mpRooms" class="mpBox"></div>
+    <button id="btnMpRefresh" class="small"></button>
+  </div>
+  <p id="mpMsg" class="small"></p>
+  <button id="btnMpBack"></button>
+</div>
+
+<div id="lobbyScreen" class="overlay hidden">
+  <h1 id="lobbyTitle"></h1>
+  <p id="lobbyCode"></p>
+  <p id="lobbyType" class="small"></p>
+  <div id="lobbyPlayers" class="mpBox"></div>
+  <p id="lobbyMsg" class="small"></p>
+  <div class="buttonRow"><button id="btnLobbyStart"></button><button id="btnLobbyLeave"></button></div>
+</div>
+
+<div id="friendsScreen" class="overlay hidden">
+  <h1 id="frTitle"></h1>
+  <div class="mpBox">
+    <div class="mpInline"><input id="friendSearch" type="text" autocomplete="off" spellcheck="false"><button id="btnFriendSearch"></button></div>
+    <div id="frResults" class="mpBox"></div>
+    <h3 id="frRequestsLabel"></h3>
+    <div id="frRequests" class="mpBox"></div>
+    <h3 id="frListLabel"></h3>
+    <div id="frList" class="mpBox"></div>
+  </div>
+  <p id="frMsg" class="small"></p>
+  <button id="btnFrBack"></button>
+</div>
+
+<div id="nameScreen" class="overlay hidden">
+  <h1 id="nameTitle"></h1>
+  <p id="nameInfo"></p>
+  <input id="playerNameInput" type="text" autocomplete="off" spellcheck="false">
+  <p id="nameMsg" class="small"></p>
+  <button id="btnNameOk"></button>
+  <button id="btnNameSkip" class="small"></button>
+</div>
+
 <div id="lbSubmit" class="overlay hidden">
   <h1 id="lbSubmitTitle"></h1>
   <p id="lbSubmitScore"></p>
-  <input id="lbName" type="text" autocomplete="off" spellcheck="false">
   <p id="lbSubmitMsg" class="small"></p>
   <div class="buttonRow">
     <button id="btnLbSend"></button>
@@ -917,7 +995,7 @@ const SETTINGS = {
       ["⏳ Hard mode", "It runs up and stops right in front of you. Don't move for {hardWait} seconds and it walks away."],
       ["💀 If it touches you", "It grabs you. Game over."],
       ["🧟 The zombie", "A zombie lives in the cave too (on Hard there are TWO). It's SLOW but it never stops coming. Listen for its groans!"],
-      ["🔫 The gun", "You get a gun as soon as you climb down into the cave. It starts with 1 bullet. Press G (or 🔫) to hold it; when the + turns green, press X (or 💥) to shoot. The zombie falls down for 14 seconds. The spider flips onto its back for 5 seconds."],
+      ["🔫 The gun", "You get a gun as soon as you climb down into the cave. It starts with 1 bullet. Press G (or 🔫) to hold it; when the + turns green, press X (or 💥) to shoot. The zombie falls down for 14 seconds. The spider flips onto its back for 10 seconds on Easy, 8 on Normal and 7 on Hard."],
       ["📦 Ammo", "Ammo boxes are scattered around the cave. Each one gives you another bullet."]
     ],
     controlsList: [
@@ -1166,6 +1244,7 @@ const SETTINGS = {
       ["boss",    "👹", "Big Bad",             "Die to the boss"],
       ["dr",      "🔪", "Doctor's Orders",     "Die to Dr. Voss"],
       ["dave",    "🚪", "Hi Dave",             "Find the Dave Room"],
+      ["first",   "👑", "Number One",          "Get 1st place on a World Leaderboard"],
       ["all",     "🏆", "MonsterTube Legend",  "Get every other achievement"]
     ]
   },
@@ -1218,7 +1297,7 @@ const SETTINGS = {
     skitterVolume: 0.08,
     spawnDistance: [26, 33], // when you climb down the ladder, the spider is moved this far away
     hardSpeed: 0.6,        // 😱 on Hard the spider moves at this much of its Hard speed (smaller = slower)
-    gunDownSeconds: 5,     // 🔫 shoot it and it flips onto its back for this many seconds
+    gunDownByMode: { easy: 10, normal: 8, hard: 7 },   // 🔫 shoot it and it flips onto its back for this many seconds
     ladderKeepAway: 4,     // 🪜 the spider can never get this close to the ladder (the ladder is safe from it)
     hairs: 160,            // how many hairs stick out of its body (more = hairier)
     legHairs: 12           // hairs on each leg
@@ -1329,7 +1408,7 @@ const SETTINGS = {
     table: "scores",
     showTop: 10,            // how many names to show
     // ⭐ Scores that are ALWAYS on the leaderboard (name, which board, score: seconds for Speedrun, subs for Endless)
-    pinned: [["Sully", "speed-easy", 60], ["Sully", "speed-normal", 60], ["Sully", "speed-hard", 60], ["Sully", "endless", 250]],
+    pinned: [],             // e.g. [["Sully", "speed-easy", 60], ["Sully", "endless", 250]]
     nameMax: 12,            // longest name allowed
     minSpeedSeconds: 60,    // faster than this is impossible (stops fake scores)
     maxEndlessSubs: 100000, // more than this is impossible
@@ -1341,6 +1420,23 @@ const SETTINGS = {
     notSetUp: "The world leaderboard isn't set up yet.",
     offline: "Couldn't reach the leaderboard. Check your internet.",
     locked: "🔒 The leaderboard is locked: Supabase said \"permission denied\". (Run the grant code in Supabase's SQL Editor.)",
+    menuPick: "Pick a leaderboard:",
+    top10: "🏆 Top 10",
+    boardNames: { "speed-easy": "⏱ Speedrun · 😌 Easy", "speed-normal": "⏱ Speedrun · 😐 Normal", "speed-hard": "⏱ Speedrun · 😱 Hard", "endless": "♾ Endless" },
+    back: "← Back",
+    // 👤 Your player name: picked ONCE at the very start, and it can't be changed (not even with Start over)
+    nameTitle: "👤 Choose your player name",
+    nameInfo: "This is your name on the World Leaderboard. Choose carefully: you can NOT change it later!",
+    nameOk: "✔ This is my name",
+    nameSure: "Tap again to lock in: ",
+    nameTaken: "❌ Someone already has that name. Pick another one!",
+    nameChecking: "Checking if that name is free…",
+    nameOffline: "❌ Couldn't check the name. Check your internet, or play without a name for now.",
+    nameSkip: "Play without a name (no leaderboard)",
+    playersTable: "players",   // (the Supabase table that keeps every name, so each name can only be used once)
+    fetchMore: 200,            // how many scores to look at, so each name shows only its BEST score
+    nameLocked: "👤 Player: ",
+    youAre: "Sending as: ",
     submitTitle: "🌍 Put your score on the World Leaderboard?",
     speedScore: "⏱ Speedrun ({mode}): ",
     endlessScore: "♾ Endless: ",
@@ -1356,6 +1452,69 @@ const SETTINGS = {
     badWords: ["fuck", "shit", "bitch", "cunt", "pussy", "penis", "vagina", "boob", "slut", "whore", "porn", "nazi", "hitler", "nigg", "retard", "asshole", "bastard", "killyourself"],
     // Short words that are only blocked ON THEIR OWN (so "Grape" and "Spooky Sam" are fine)
     badWholeWords: ["fuk", "dick", "cock", "tits", "sex", "sexy", "rape", "fag", "kkk", "kys", "piss", "crap", "damn", "cum", "ass", "butt", "poop"]
+  },
+
+  // 👥 MULTIPLAYER (rooms like Among Us: public or friends only, up to 4 players). Unlocks after you beat Easy.
+  //    It uses the same Supabase project as the leaderboard (its "Realtime" feature sends messages between players).
+  multiplayer: {
+    on: true,
+    maxPlayers: 4,
+    codeLength: 5,
+    roomAliveSeconds: 20,   // a room that hasn't said "I'm still here" for this long is gone
+    pingSeconds: 5,         // the room maker says "I'm still here" this often
+    button: "👥 Multiplayer",
+    info: "Play with up to 4 people! Make a room or join one",
+    locked: "🔒 👥 Multiplayer",
+    lockedInfo: "Beat Easy to unlock",
+    needName: "👤 You need a player name for Multiplayer.",
+    title: "👥 Multiplayer",
+    createLabel: "Make a room",
+    createPublic: "🌍 Public room",
+    createFriends: "👫 Friends-only room",
+    joinLabel: "Join with a code",
+    codePlaceholder: "CODE",
+    join: "Join",
+    listLabel: "Public rooms",
+    refresh: "↻ Refresh",
+    noRooms: "No rooms right now. Make one!",
+    loading: "Loading…",
+    roomRow: "{host}'s room · {n}/{max}",
+    friendsTag: " · 👫 friends only",
+    lobbyTitle: "Waiting room",
+    lobbyPublic: "🌍 Public: anyone can join with the code or from the list",
+    lobbyFriends: "👫 Friends only: only {host}'s friends can join",
+    hostTag: " 👑",
+    youTag: " (you)",
+    start: "▶ Start",
+    leave: "Leave",
+    waitHost: "Waiting for {host} to start…",
+    needTwo: "Waiting for more players…",
+    startSoon: "🚧 Playing together is coming in the next update!",
+    noRoom: "❌ There's no room with that code.",
+    full: "❌ That room is full (4 players).",
+    started: "❌ That room has already started.",
+    notFriend: "❌ That room is friends only, and you're not {host}'s friend.",
+    hostLeft: "👑 The room maker left, so the room closed.",
+    offline: "❌ Couldn't connect. Check your internet."
+  },
+  // 👫 FRIENDS
+  friends: {
+    button: "👫 Friends",
+    title: "👫 Friends",
+    searchPlaceholder: "Find a player by name",
+    search: "🔍",
+    add: "➕ Add",
+    sent: "✔ Sent",
+    already: "✔ Friends",
+    requestsLabel: "Friend requests",
+    noRequests: "No requests.",
+    accept: "✔",
+    decline: "✖",
+    listLabel: "Your friends",
+    noFriends: "No friends yet. Find someone above!",
+    remove: "Remove",
+    noResults: "No players found.",
+    back: "← Back"
   },
 
   // ⏱ SPEEDRUN and ♾ ENDLESS: two extra modes that appear after you beat Normal
@@ -1444,6 +1603,8 @@ const SETTINGS = {
     sign: "DAVE ROOM",     // the glowing neon sign on his wall
     backReach: 3,          // walk toward the back wall when you're this close to it (steps) and you're teleported (the beds there can block the wall itself)
     faceDegrees: 60,       // …and you have to be facing the back wall (within this many degrees)
+    touchSeconds: 2,       // keep touching the wall this long and you go in
+    touchHint: "🚪 The wall feels… strange. Keep pushing…",
     voiceVolume: 1.6,      // Dave's recorded voice
     width: 14, depth: 11,  // the room's size in steps (half the size of the hospital's 2nd floor)
     talkDistance: 2.8,     // walk this close to Dave and he talks to you
@@ -1887,16 +2048,72 @@ $("btnAch").addEventListener("click", () => {
   box.classList.toggle("hidden");
   if (!box.classList.contains("hidden")) $("btnAch").scrollIntoView({ behavior: "smooth", block: "start" });
 });
+const MP = S.multiplayer, FR = S.friends;
 const LB = S.leaderboard;   // 🌍 (short name for the leaderboard settings)
 $("btnLb").textContent = LB.button;
 $("btnLb").addEventListener("click", () => {
   const box = $("lbBox");
   box.classList.toggle("hidden");
-  if (!box.classList.contains("hidden")) { showLeaderboard(); $("btnLb").scrollIntoView({ behavior: "smooth", block: "start" }); }
+  if (!box.classList.contains("hidden")) { buildLbMenu(); $("btnLb").scrollIntoView({ behavior: "smooth", block: "start" }); }
 });
-$("lbName").maxLength = LB.nameMax;
-$("lbName").placeholder = LB.namePlaceholder;
-$("lbName").addEventListener("keydown", (e) => { e.stopPropagation(); if (e.key === "Enter") sendScore(); });
+// 👥 Multiplayer + 👫 Friends buttons
+$("btnMulti").addEventListener("click", () => { if (mpOpen()) openMultiplayer(); });
+$("mpTitle").textContent = MP.title;
+$("mpCreateLabel").textContent = MP.createLabel;
+$("btnMpPublic").textContent = MP.createPublic;
+$("btnMpFriends").textContent = MP.createFriends;
+$("mpJoinLabel").textContent = MP.joinLabel;
+$("mpCode").placeholder = MP.codePlaceholder; $("mpCode").maxLength = MP.codeLength;
+$("btnMpJoin").textContent = MP.join;
+$("mpListLabel").textContent = MP.listLabel;
+$("btnMpRefresh").textContent = MP.refresh;
+$("btnMpBack").textContent = FR.back;
+$("btnMpPublic").addEventListener("click", () => createRoom(false));
+$("btnMpFriends").addEventListener("click", () => createRoom(true));
+$("btnMpJoin").addEventListener("click", () => joinRoom($("mpCode").value));
+$("mpCode").addEventListener("keydown", (e) => { e.stopPropagation(); if (e.key === "Enter") joinRoom($("mpCode").value); });
+$("btnMpRefresh").addEventListener("click", showRoomList);
+$("btnMpBack").addEventListener("click", () => $("mpScreen").classList.add("hidden"));
+$("btnLobbyStart").textContent = MP.start;
+$("btnLobbyLeave").textContent = MP.leave;
+$("btnLobbyLeave").addEventListener("click", () => { leaveRoom(""); });
+$("btnLobbyStart").addEventListener("click", () => { $("lobbyMsg").textContent = MP.startSoon; });
+window.addEventListener("beforeunload", () => { if (mp.code) leaveRoom(""); });
+$("btnFriends").textContent = FR.button;
+$("frTitle").textContent = FR.title;
+$("friendSearch").placeholder = FR.searchPlaceholder;
+$("btnFriendSearch").textContent = FR.search;
+$("frRequestsLabel").textContent = FR.requestsLabel;
+$("frListLabel").textContent = FR.listLabel;
+$("btnFrBack").textContent = FR.back;
+$("btnFriends").addEventListener("click", () => {
+  if (!lbReady()) return;
+  if (!playerName()) { askName(() => $("btnFriends").click()); return; }
+  $("friendSearch").value = ""; $("frResults").textContent = "";
+  $("friendsScreen").classList.remove("hidden"); showFriends();
+});
+$("btnFriendSearch").addEventListener("click", searchFriends);
+$("friendSearch").addEventListener("keydown", (e) => { e.stopPropagation(); if (e.key === "Enter") searchFriends(); });
+$("btnFrBack").addEventListener("click", () => $("friendsScreen").classList.add("hidden"));
+$("btnLbBack").textContent = LB.back;
+$("btnLbBack").addEventListener("click", () => $("lbScreen").classList.add("hidden"));
+// 👤 The player-name screen
+$("nameTitle").textContent = LB.nameTitle;
+$("nameInfo").textContent = LB.nameInfo;
+$("btnNameOk").textContent = LB.nameOk;
+$("playerNameInput").maxLength = LB.nameMax;
+$("playerNameInput").placeholder = LB.namePlaceholder;
+$("playerNameInput").addEventListener("keydown", (e) => { e.stopPropagation(); if (e.key === "Enter") confirmName(); });
+$("playerNameInput").addEventListener("input", () => { nameSure = false; $("btnNameOk").textContent = LB.nameOk; $("nameMsg").textContent = ""; });
+$("btnNameOk").addEventListener("click", confirmName);
+$("btnNameSkip").textContent = LB.nameSkip;
+$("btnNameSkip").addEventListener("click", () => {        // (no internet: play now, choose a name next time)
+  $("playerNameInput").blur();
+  $("nameScreen").classList.add("hidden");
+  const then = afterName; afterName = null;
+  if (then) then();
+});
+showPlayerTag();
 $("btnLbSend").textContent = LB.send;
 $("btnLbSkip").textContent = LB.skip;
 $("btnLbSend").addEventListener("click", sendScore);
@@ -2016,17 +2233,323 @@ function nameIsOk(name) {
   if (LB.badWholeWords.some(w => words.includes(w) || squashed === w)) return false;
   return true;
 }
-// Show the scores for one tab (Speedrun Easy / Normal / Hard, or Endless)
-async function showLeaderboard() {
-  const rows = $("lbRows");
-  $("lbTitle").textContent = LB.title;
+// ---------- 📡 REALTIME: a tiny connection to Supabase Realtime (sends messages between players) ----------
+// (No library: it talks the "Phoenix" websocket language that Supabase Realtime uses.)
+const RT = {
+  ws: null, ref: 1, channels: {}, beat: null,
+  connect() {
+    if (this.ws && this.ws.readyState <= 1) return;
+    const wsUrl = LB.url.replace("https://", "wss://") + "/realtime/v1/websocket?apikey=" + encodeURIComponent(LB.key) + "&vsn=1.0.0";
+    this.ws = new WebSocket(wsUrl);
+    this.ws.onopen = () => {
+      for (const t in this.channels) this.joinNow(t);
+      clearInterval(this.beat);
+      this.beat = setInterval(() => this.raw({ topic: "phoenix", event: "heartbeat", payload: {} }), 25000);
+    };
+    this.ws.onmessage = (e) => {
+      const m = JSON.parse(e.data), ch = this.channels[m.topic];
+      if (!ch) return;
+      if (m.event === "broadcast" && ch.on.message) ch.on.message(m.payload.event, m.payload.payload);
+      else if (m.event === "presence_state" || m.event === "presence_diff") {
+        if (m.event === "presence_state") ch.people = {};
+        const add = m.event === "presence_state" ? m.payload : m.payload.joins, gone = m.event === "presence_diff" ? m.payload.leaves : {};
+        for (const k in gone) delete ch.people[k];
+        for (const k in add) ch.people[k] = add[k].metas[0];
+        if (ch.on.people) ch.on.people(ch.people);
+      } else if (m.event === "phx_reply" && m.payload.status === "ok" && !ch.joined) {
+        ch.joined = true;
+        if (ch.trackMe) this.track(m.topic, ch.trackMe);
+        if (ch.on.joined) ch.on.joined();
+      }
+    };
+    this.ws.onclose = () => { clearInterval(this.beat); for (const t in this.channels) { this.channels[t].joined = false; if (this.channels[t].on.lost) this.channels[t].on.lost(); } };
+  },
+  raw(msg) { if (this.ws && this.ws.readyState === 1) { msg.ref = String(this.ref++); this.ws.send(JSON.stringify(msg)); } },
+  joinNow(topic) { this.raw({ topic, event: "phx_join", payload: { config: { broadcast: { self: false }, presence: { key: playerName() } } } }); },
+  // Join a "channel" (a room). on = { message(event, data), people(list), joined(), lost() }
+  join(name, on, trackMe) {
+    const topic = "realtime:" + name;
+    this.channels[topic] = { on, people: {}, joined: false, trackMe };
+    this.connect();
+    if (this.ws.readyState === 1) this.joinNow(topic);
+    return topic;
+  },
+  send(topic, event, data) { this.raw({ topic, event: "broadcast", payload: { type: "broadcast", event, payload: data } }); },
+  track(topic, data) { this.raw({ topic, event: "presence", payload: { type: "presence", event: "track", payload: data } }); },
+  leave(topic) { if (!this.channels[topic]) return; this.raw({ topic, event: "phx_leave", payload: {} }); delete this.channels[topic]; }
+};
+// A small helper for asking Supabase's tables (GET, POST, PATCH, DELETE)
+async function db(method, path, body) {
+  const h = lbHeaders();
+  if (method !== "GET") h.Prefer = "return=minimal";
+  const res = await fetch(LB.url + "/rest/v1/" + path, { method, headers: h, body: body ? JSON.stringify(body) : undefined });
+  if (!res.ok) { const err = new Error(String(res.status)); err.status = res.status; throw err; }
+  return method === "GET" ? res.json() : null;
+}
+// Quote a name so it can go in a table question safely ("Spooky Sam" → "Spooky%20Sam")
+const q = (v) => encodeURIComponent(v);
+
+// ---------- 👫 FRIENDS ----------
+let friendRows = [];                                   // every request or friendship you're part of
+async function loadFriendRows() {
+  const me = playerName();
+  friendRows = await db("GET", "friends?select=id,from_name,to_name,status&or=(from_name.eq." + q(me) + ",to_name.eq." + q(me) + ")");
+  return friendRows;
+}
+function myFriends() {                                 // names of accepted friends
+  const me = playerName();
+  return friendRows.filter(r => r.status === "accepted").map(r => r.from_name === me ? r.to_name : r.from_name);
+}
+function mpButtonRow(text, buttons) {                  // one row: text on the left, buttons on the right
+  const row = document.createElement("div"); row.className = "mpRow";
+  const t = document.createElement("span"); t.textContent = text; row.appendChild(t);
+  for (const [label, fn, disabled] of buttons) {
+    const b = document.createElement("button"); b.textContent = label; b.disabled = !!disabled;
+    if (fn) b.addEventListener("click", fn);
+    row.appendChild(b);
+  }
+  return row;
+}
+function mpNote(box, text) { box.textContent = ""; const n = document.createElement("small"); n.textContent = text; box.appendChild(n); }
+async function showFriends() {
+  $("frMsg").textContent = "";
+  const me = playerName();
+  try { await loadFriendRows(); } catch (e) { $("frMsg").textContent = S.multiplayer.offline; return; }
+  const req = $("frRequests"); req.textContent = "";
+  const incoming = friendRows.filter(r => r.status === "pending" && r.to_name === me);
+  if (incoming.length === 0) mpNote(req, FR.noRequests);
+  for (const r of incoming) req.appendChild(mpButtonRow(r.from_name, [
+    [FR.accept, async () => { await db("PATCH", "friends?id=eq." + r.id, { status: "accepted" }).catch(() => {}); showFriends(); }],
+    [FR.decline, async () => { await db("DELETE", "friends?id=eq." + r.id).catch(() => {}); showFriends(); }]]));
+  const list = $("frList"); list.textContent = "";
+  const fr = friendRows.filter(r => r.status === "accepted");
+  if (fr.length === 0) mpNote(list, FR.noFriends);
+  for (const r of fr) list.appendChild(mpButtonRow(r.from_name === me ? r.to_name : r.from_name, [
+    [FR.remove, async () => { await db("DELETE", "friends?id=eq." + r.id).catch(() => {}); showFriends(); }]]));
+}
+async function searchFriends() {
+  const me = playerName(), box = $("frResults"), text = $("friendSearch").value.trim();
+  box.textContent = "";
+  if (text === "") return;
+  try {
+    const found = (await db("GET", "players?select=name&name=ilike.*" + q(text) + "*&limit=10")).filter(p => p.name !== me);
+    if (found.length === 0) { mpNote(box, FR.noResults); return; }
+    for (const p of found) {
+      const row = friendRows.find(r => (r.from_name === me && r.to_name === p.name) || (r.to_name === me && r.from_name === p.name));
+      const label = !row ? FR.add : row.status === "accepted" ? FR.already : FR.sent;
+      box.appendChild(mpButtonRow(p.name, [[label, row ? null : async () => {
+        await db("POST", "friends", { from_name: me, to_name: p.name, status: "pending" }).catch(() => {});
+        await loadFriendRows().catch(() => {}); searchFriends();
+      }, !!row]]));
+    }
+  } catch (e) { $("frMsg").textContent = S.multiplayer.offline; }
+}
+
+// ---------- 👥 MULTIPLAYER ROOMS (step 1: make / find / join a room and wait together) ----------
+const mp = { code: null, topic: null, host: null, isHost: false, friendsOnly: false, people: {}, ping: null };
+function mpOpen() { return MP.on && lbReady() && progress.easy; }
+function newRoomCode() {
+  const letters = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";   // (no 0/O or 1/I: easy to read out loud)
+  let c = ""; for (let i = 0; i < MP.codeLength; i++) c += letters[Math.floor(Math.random() * letters.length)];
+  return c;
+}
+function freshRooms(list) { const t = Date.now() - MP.roomAliveSeconds * 1000; return list.filter(r => new Date(r.updated_at).getTime() > t); }
+async function showRoomList() {
+  const box = $("mpRooms"); mpNote(box, MP.loading);
+  try {
+    await loadFriendRows().catch(() => {});
+    const friends = myFriends();
+    const rooms = freshRooms(await db("GET", "rooms?select=code,host,friends_only,players,status,updated_at&status=eq.waiting&order=updated_at.desc&limit=30"))
+      .filter(r => r.players < MP.maxPlayers && (!r.friends_only || friends.includes(r.host)));
+    box.textContent = "";
+    if (rooms.length === 0) { mpNote(box, MP.noRooms); return; }
+    for (const r of rooms) box.appendChild(mpButtonRow(
+      MP.roomRow.replace("{host}", r.host).replace("{n}", r.players).replace("{max}", MP.maxPlayers) + (r.friends_only ? MP.friendsTag : ""),
+      [[MP.join, () => joinRoom(r.code)]]));
+  } catch (e) { mpNote(box, MP.offline); }
+}
+function openMultiplayer() {
+  if (!playerName()) { askName(openMultiplayer); return; }
+  $("mpMsg").textContent = ""; $("mpCode").value = "";
+  $("mpScreen").classList.remove("hidden");
+  showRoomList();
+}
+async function createRoom(friendsOnly) {
+  $("mpMsg").textContent = "";
+  for (let tries = 0; tries < 5; tries++) {
+    const code = newRoomCode();
+    try {
+      await db("POST", "rooms", { code, host: playerName(), friends_only: friendsOnly, players: 1, status: "waiting" });
+      enterLobby(code, playerName(), friendsOnly);
+      return;
+    } catch (e) { if (e.status !== 409) { $("mpMsg").textContent = MP.offline; return; } }   // (409 = that code is taken: try another)
+  }
+}
+async function joinRoom(code) {
+  code = String(code || "").trim().toUpperCase();
+  $("mpMsg").textContent = "";
+  if (!code) return;
+  try {
+    const found = freshRooms(await db("GET", "rooms?select=code,host,friends_only,players,status,updated_at&code=eq." + q(code)));
+    if (found.length === 0) { $("mpMsg").textContent = MP.noRoom; return; }
+    const r = found[0];
+    if (r.status !== "waiting") { $("mpMsg").textContent = MP.started; return; }
+    if (r.players >= MP.maxPlayers) { $("mpMsg").textContent = MP.full; return; }
+    if (r.friends_only && r.host !== playerName()) {
+      await loadFriendRows();
+      if (!myFriends().includes(r.host)) { $("mpMsg").textContent = MP.notFriend.replace("{host}", r.host); return; }
+    }
+    enterLobby(r.code, r.host, r.friends_only);
+  } catch (e) { $("mpMsg").textContent = MP.offline; }
+}
+function enterLobby(code, host, friendsOnly) {
+  Object.assign(mp, { code, host, isHost: host === playerName(), friendsOnly, people: {} });
+  $("mpScreen").classList.add("hidden");
+  $("lobbyScreen").classList.remove("hidden");
+  $("lobbyTitle").textContent = MP.lobbyTitle;
+  $("lobbyCode").textContent = code;
+  $("lobbyType").textContent = friendsOnly ? MP.lobbyFriends.replace("{host}", host) : MP.lobbyPublic;
+  $("lobbyMsg").textContent = "";
+  drawLobby();
+  mp.topic = RT.join("mt-room-" + code, {
+    people: (list) => { mp.people = list; onLobbyPeople(); },
+    message: (ev, data) => { if (ev === "closed") { leaveRoom(MP.hostLeft); } },
+    lost: () => { if (mp.code) $("lobbyMsg").textContent = MP.offline; }
+  }, { name: playerName(), at: Date.now() });
+  if (mp.isHost) {                                     // 👑 tell the room list "I'm still here" every few seconds
+    clearInterval(mp.ping);
+    mp.ping = setInterval(() => db("PATCH", "rooms?code=eq." + q(code), { players: Math.max(1, Object.keys(mp.people).length), updated_at: new Date().toISOString() }).catch(() => {}), MP.pingSeconds * 1000);
+  }
+}
+function lobbyOrder() {                                // everyone in the room, first-come first
+  return Object.values(mp.people).sort((a, b) => a.at - b.at);
+}
+function onLobbyPeople() {
+  const order = lobbyOrder();
+  const myPlace = order.findIndex(p => p.name === playerName());
+  if (myPlace >= MP.maxPlayers) { leaveRoom(MP.full); return; }                 // (you came 5th: the room is full)
+  if (!mp.isHost && order.length > 0 && !order.some(p => p.name === mp.host)) {  // the room maker is gone
+    if (mp.sawHost) { leaveRoom(MP.hostLeft); return; }
+  }
+  if (order.some(p => p.name === mp.host)) mp.sawHost = true;
+  drawLobby();
+}
+function drawLobby() {
+  const box = $("lobbyPlayers"); box.textContent = "";
+  const order = lobbyOrder().slice(0, MP.maxPlayers);
+  for (const p of order) box.appendChild(mpButtonRow(p.name + (p.name === mp.host ? MP.hostTag : "") + (p.name === playerName() ? MP.youTag : ""), []));
+  const st = $("btnLobbyStart");
+  st.classList.toggle("hidden", !mp.isHost);
+  st.disabled = order.length < 2;
+  if (!$("lobbyMsg").dataset.keep) $("lobbyMsg").textContent = mp.isHost ? (order.length < 2 ? MP.needTwo : "") : MP.waitHost.replace("{host}", mp.host);
+}
+function leaveRoom(msg) {
+  if (mp.topic) { if (mp.isHost) RT.send(mp.topic, "closed", {}); RT.leave(mp.topic); }
+  if (mp.isHost && mp.code) db("DELETE", "rooms?code=eq." + q(mp.code)).catch(() => {});
+  clearInterval(mp.ping);
+  Object.assign(mp, { code: null, topic: null, host: null, isHost: false, people: {}, sawHost: false });
+  $("lobbyScreen").classList.add("hidden");
+  $("mpScreen").classList.remove("hidden");
+  $("mpMsg").textContent = msg || "";
+  showRoomList();
+}
+
+// ---------- 👤 PLAYER NAME (chosen once, kept forever on this device) ----------
+let nameSure = false, afterName = null;
+function playerName() { try { return localStorage.getItem(S.save.name + "-player") || ""; } catch (e) { return ""; } }
+function showPlayerTag() { $("playerTag").textContent = playerName() ? LB.nameLocked + playerName() : ""; }
+// Show the name screen; when the name is locked in, run "then"
+function askName(then) {
+  afterName = then;
+  nameSure = false;
+  $("playerNameInput").value = "";
+  $("nameMsg").textContent = "";
+  $("btnNameOk").textContent = LB.nameOk;
+  $("nameScreen").classList.remove("hidden");
+  setTimeout(() => $("playerNameInput").focus(), 50);
+}
+// Is this name free? (asks the online players list; capital letters don't matter: "Sully" = "SULLY")
+async function nameIsFree(name) {
+  const res = await fetch(LB.url + "/rest/v1/" + LB.playersTable + "?select=name&name=ilike." + encodeURIComponent(name), { headers: lbHeaders() });
+  if (!res.ok) throw new Error(res.status);
+  return (await res.json()).length === 0;
+}
+// Save the name in the online players list (fails if someone took it a moment ago)
+async function claimName(name) {
+  const res = await fetch(LB.url + "/rest/v1/" + LB.playersTable, {
+    method: "POST", headers: Object.assign(lbHeaders(), { Prefer: "return=minimal" }), body: JSON.stringify({ name })
+  });
+  if (res.status === 409) return false;              // taken
+  if (!res.ok) throw new Error(res.status);
+  return true;
+}
+let nameBusy = false;
+async function confirmName() {
+  if (nameBusy) return;
+  const name = $("playerNameInput").value.trim().replace(/\s+/g, " ");
+  const msg = $("nameMsg");
+  if (name === "") { msg.textContent = LB.noName; return; }
+  if (!nameIsOk(name)) { msg.textContent = LB.badName; return; }
+  nameBusy = true;
+  try {
+    if (!nameSure) {                                 // first tap: is it free? then "are you sure?"
+      if (lbReady()) {
+        msg.textContent = LB.nameChecking;
+        if (!(await nameIsFree(name))) { msg.textContent = LB.nameTaken; return; }
+      }
+      msg.textContent = "";
+      nameSure = true;
+      $("btnNameOk").textContent = LB.nameSure + name;
+      return;
+    }
+    if (lbReady()) {                                 // second tap: claim it for good
+      msg.textContent = LB.nameChecking;
+      if (!(await claimName(name))) {
+        msg.textContent = LB.nameTaken; nameSure = false; $("btnNameOk").textContent = LB.nameOk; return;
+      }
+    }
+  } catch (e) {
+    msg.textContent = LB.nameOffline; nameSure = false; $("btnNameOk").textContent = LB.nameOk; return;
+  } finally { nameBusy = false; }
+  try { localStorage.setItem(S.save.name + "-player", name); } catch (e) { /* can't save */ }
+  $("playerNameInput").blur();
+  $("nameScreen").classList.add("hidden");
+  showPlayerTag();
+  const then = afterName; afterName = null;
+  if (then) then();
+}
+// The 4 leaderboard buttons on the menu: each one opens its own Top 10 screen
+function buildLbMenu() {
+  $("lbTitle").textContent = LB.menuPick;
   const tabs = $("lbTabs"); tabs.innerHTML = "";
   for (const [id, label] of LB.tabs) {
     const b = document.createElement("button"); b.textContent = label;
-    if (id === lbTab) b.className = "on";
-    b.addEventListener("click", () => { lbTab = id; showLeaderboard(); });
+    b.addEventListener("click", () => { lbTab = id; $("lbScreen").classList.remove("hidden"); showLeaderboard(); });
     tabs.appendChild(b);
   }
+}
+// 👑 Are you #1 on this board? Then you get the "Number One" achievement
+function checkFirstPlace(bestFirstList) {
+  const me = playerName();
+  if (me && bestFirstList.length > 0 && String(bestFirstList[0].name).toLowerCase() === me.toLowerCase()) unlockAch("first");
+}
+// After sending a score: look at that board's #1 (without opening the screen)
+async function checkBoardTop(kind) {
+  try {
+    const res = await fetch(LB.url + "/rest/v1/" + LB.table + "?select=name,score&kind=eq." + kind +
+      "&order=score." + (kind === "endless" ? "desc" : "asc") + "&limit=1", { headers: lbHeaders() });
+    if (!res.ok) return;
+    const top = await res.json();
+    const pinnedTop = LB.pinned.filter(r => r[1] === kind).map(r => ({ name: r[0], score: r[2] }));
+    const all = pinnedTop.concat(top).sort((a, b) => kind === "endless" ? b.score - a.score : a.score - b.score);
+    checkFirstPlace(all);
+  } catch (e) { /* no internet: check again next time */ }
+}
+// Show the Top 10 for one board (Speedrun Easy / Normal / Hard, or Endless) on its own screen
+async function showLeaderboard() {
+  const rows = $("lbRows");
+  $("lbScreenTitle").textContent = LB.boardNames[lbTab] || lbTab;
+  $("lbScreenSub").textContent = LB.top10;
   rows.textContent = "";
   const tab = lbTab, fastFirst = tab !== "endless";
   const pinned = LB.pinned.filter(r => r[1] === tab).map(r => ({ name: r[0], score: r[2] }));
@@ -2049,11 +2572,16 @@ async function showLeaderboard() {
   rows.textContent = LB.loading;
   try {
     const res = await fetch(LB.url + "/rest/v1/" + LB.table + "?select=name,score&kind=eq." + tab +
-      "&order=score." + (fastFirst ? "asc" : "desc") + "&limit=" + LB.showTop, { headers: lbHeaders() });
+      "&order=score." + (fastFirst ? "asc" : "desc") + "&limit=" + LB.fetchMore, { headers: lbHeaders() });
     if (!res.ok) throw new Error(res.status === 401 || res.status === 403 ? "locked" : res.status);
     const list = await res.json();
     if (tab !== lbTab) return;                     // (you clicked another tab while it was loading)
-    draw(pinned.concat(list));
+    // Each name only once: keep that player's BEST score (the list is already best-first)
+    const seen = new Set(), best = [];
+    const all = pinned.concat(list).sort((a, b) => fastFirst ? a.score - b.score : b.score - a.score);
+    for (const r of all) { const k = String(r.name).toLowerCase(); if (!seen.has(k)) { seen.add(k); best.push(r); } }
+    draw(best);
+    checkFirstPlace(best);
   } catch (e) {
     if (tab === lbTab) draw(pinned, e.message === "locked" ? LB.locked : LB.offline);
   }
@@ -2067,18 +2595,16 @@ function offerScore(kind, score) {
   $("lbSubmitTitle").textContent = LB.submitTitle;
   $("lbSubmitScore").textContent = kind === "endless" ? LB.endlessScore + lbPending.score + LB.subsWord
     : LB.speedScore.replace("{mode}", S.text[kind.slice(6) + "Button"] || kind.slice(6)) + fmtRunTime(lbPending.score);
-  $("lbName").value = localStorage.getItem(S.save.name + "-name") || "";
-  $("lbSubmitMsg").textContent = "";
+  if (!playerName()) return;                                                 // (no name yet: nothing to send as)
+  $("lbSubmitMsg").textContent = LB.youAre + playerName();
   $("btnLbSend").disabled = false;
   $("lbSubmit").classList.remove("hidden");
 }
 async function sendScore() {
   if (!lbPending) return;
-  const name = $("lbName").value.trim().replace(/\s+/g, " ");
+  const name = playerName();
   const msg = $("lbSubmitMsg");
-  if (name === "") { msg.textContent = LB.noName; return; }
-  if (!nameIsOk(name)) { msg.textContent = LB.badName; return; }
-  try { localStorage.setItem(S.save.name + "-name", name); } catch (e) { /* can't save */ }
+  if (name === "" || !nameIsOk(name)) { msg.textContent = LB.badName; return; }
   msg.textContent = LB.sending;
   $("btnLbSend").disabled = true;
   try {
@@ -2088,6 +2614,7 @@ async function sendScore() {
     });
     if (!res.ok) throw new Error(res.status === 401 || res.status === 403 ? "locked" : res.status);
     msg.textContent = LB.sent;
+    checkBoardTop(lbPending.kind);                 // 👑 did you just take 1st place?
     lbTab = lbPending.kind;
     lbPending = null;
     setTimeout(() => $("lbSubmit").classList.add("hidden"), 1500);
@@ -2136,6 +2663,12 @@ function refreshModeButtons() {
   $("btnSpeedrun").querySelector("small").textContent = S.speedrun.info;
   $("btnEndless").querySelector("span").textContent = S.endless.button;
   $("btnEndless").querySelector("small").textContent = S.endless.info + "\n" + S.endless.bestLabel + progress.best.endless.toLocaleString() + S.endless.subsWord;
+  // 👥 Multiplayer: shown once the leaderboard is set up; unlocked after you beat Easy
+  $("btnMulti").classList.toggle("hidden", !(MP.on && lbReady()));
+  $("btnMulti").classList.toggle("locked", !progress.easy);
+  $("btnMulti").querySelector("span").textContent = progress.easy ? MP.button : MP.locked;
+  $("btnMulti").querySelector("small").textContent = progress.easy ? MP.info : MP.lockedInfo;
+  $("btnFriends").classList.toggle("hidden", !lbReady());
   // 💡 coin hints: each one goes away as soon as you have that coin
   const showEasyHint = !open.normal && !progress.coins.normal;
   const showNormalHint = open.normal && !progress.coins.hard;
@@ -2789,8 +3322,9 @@ function shootGun() {
   $("muzzle").classList.remove("hidden"); setTimeout(() => $("muzzle").classList.add("hidden"), 90);
   const hit = gunOnTarget();
   if (hit === spider) {
-    spider.down = S.spider.gunDownSeconds; spider.mode = "wander"; spider.moving = false;
-    showToast(S.text.gunHitSpider.replace("{down}", S.spider.gunDownSeconds) + S.text.bulletsLeft + bullets, 3.5);
+    const downFor = S.spider.gunDownByMode[mode] || S.spider.gunDownByMode.normal;
+    spider.down = downFor; spider.mode = "wander"; spider.moving = false;
+    showToast(S.text.gunHitSpider.replace("{down}", downFor) + S.text.bulletsLeft + bullets, 3.5);
     sfxTone("sawtooth", 1600, 400, 0.4, 0.2);                       // it SHRIEKS
     setTimeout(() => sfxNoise("lowpass", 400, 80, 0.4, 0.5), 250);   // THUD
   } else if (hit) {
@@ -3651,8 +4185,15 @@ function updatePlaying(dt) {
     const pushing = held.fwd || joy.y < -0.3;                 // walking forward (keys or joystick)
     const touching = back > hospital.backDepth - S.player.radius - 0.25;                         // right at the wall
     const atBeds = back > hospital.backDepth - S.daveRoom.backReach && facingBack && pushing;    // or bumping the beds in front of it
-    if (touching || atBeds) { hospital.daveReturn = { x: player.x, y: player.y }; enterDaveRoom(); return; }
-  }
+    if ((touching && pushing) || atBeds) {                 // (you have to keep PUSHING into the wall)
+      if (!hospital.daveTouch) showToast(S.daveRoom.touchHint, S.daveRoom.touchSeconds);   // (a hint when you first touch it)
+      hospital.daveTouch = (hospital.daveTouch || 0) + dt;                                  // ⏱ count how long you've touched the wall
+      if (hospital.daveTouch >= S.daveRoom.touchSeconds) {
+        hospital.daveTouch = 0;
+        hospital.daveReturn = { x: player.x, y: player.y }; enterDaveRoom(); return;
+      }
+    } else hospital.daveTouch = 0;                // (let go of the wall and the clock starts again)
+  } else if (hospital) hospital.daveTouch = 0;
 
   // 7f2. The spider in the cave (it hears you walking) and the arms
   // 7f2b. Find the key you dropped in the cave
@@ -3910,7 +4451,7 @@ function toggleRecording() {
 
 // 00:00.000 (minutes, seconds, milliseconds)
 function fmtRunTime(t) {
-  const ms = Math.floor(t * 1000), m = Math.floor(ms / 60000), sec = Math.floor(ms / 1000) % 60, milli = ms % 1000;
+  const ms = Math.round(t * 1000), m = Math.floor(ms / 60000), sec = Math.floor(ms / 1000) % 60, milli = ms % 1000;
   return String(m).padStart(2, "0") + ":" + String(sec).padStart(2, "0") + "." + String(milli).padStart(3, "0");
 }
 // "story" (the normal game), "speedrun" or "endless"
@@ -4400,7 +4941,8 @@ for (const [id, kind] of [["btnMobile", "mobile"], ["btnComputer", "computer"]])
     deviceKind = kind;
     document.body.dataset.device = kind;
     refreshModeButtons();
-    startCutscene();
+    if (!playerName()) askName(startCutscene);   // 👤 first time ever: choose your player name
+    else startCutscene();
   });
 }
 $("btnCatch").addEventListener("click", catchKnife);
