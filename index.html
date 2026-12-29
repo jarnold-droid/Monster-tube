@@ -164,11 +164,48 @@
   .mpInline input { flex: 1; min-width: 0; padding: 10px 12px; border-radius: 10px; border: 2px solid #3aa0ff; background: #111; color: #fff; font-size: 17px; text-align: center; text-transform: uppercase; }
   #friendSearch { text-transform: none; }
   .overlay .mpInline button { margin: 0; }
+  #lobbyModes { width: min(420px, 100%); flex-direction: column; align-items: stretch; gap: 6px; }
+  #lobbyModes .mpInline { width: 100%; flex-wrap: wrap; justify-content: center; }
+  #lobbyModes small { text-align: center; opacity: 0.8; }
+  .overlay #lobbyModes button { flex: 1; min-width: 80px; padding: 8px 6px; font-size: 14px; }
+  .overlay #lobbyModes button.picked { background: #3ad17a; color: #000; border-color: #3ad17a; }
+  /* 👑 ADMIN powers (Multiplayer only) */
+  #adminPowers { position: absolute; left: 10px; bottom: 180px; z-index: 8; display: flex; flex-direction: column; gap: 5px; align-items: flex-start; }
+  #adminPowers.hidden, #adminTargets.hidden, #btnAdminShow.hidden { display: none; }
+  #btnAdminShow { position: absolute; top: 8px; right: 62px; z-index: 8; margin: 0; font: 700 12px system-ui, sans-serif; color: #fff; background: rgba(120, 10, 80, 0.8); border: 2px solid #ff5fae; border-radius: 9px; padding: 7px 10px; cursor: pointer; }
+  #adminPowers button { margin: 0; font: 700 12px system-ui, sans-serif; color: #fff; background: rgba(120, 10, 80, 0.8); border: 2px solid #ff5fae; border-radius: 9px; padding: 6px 10px; cursor: pointer; }
+  #adminPowers button.on { background: #ff5fae; color: #000; }
+  #adminTargets { display: flex; flex-wrap: wrap; gap: 4px; max-width: 220px; }
+  #adminTargets button { background: rgba(0,0,0,0.75); border-color: #ff3a3a; }
+  #mpLeft { position: absolute; top: 60px; left: 10px; z-index: 6; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; width: min(330px, 75vw); pointer-events: none; }
+  #mpLeft.hidden { display: none; }
+  #btnChat { pointer-events: auto; font: 600 13px system-ui, sans-serif; color: #fff; background: rgba(0,0,0,0.6); border: 2px solid #3aa0ff; border-radius: 10px; padding: 5px 10px; cursor: pointer; }
+  #chatPanel { pointer-events: auto; width: 100%; background: rgba(0,0,0,0.72); border: 1px solid #3aa0ff; border-radius: 10px; padding: 6px; box-sizing: border-box; }
+  #chatPanel.hidden, #chatFeed.hidden, #btnChat.hidden { display: none; }
+  #chatLog { max-height: 130px; overflow-y: auto; font: 13px system-ui, sans-serif; color: #fff; line-height: 1.4; margin-bottom: 6px; word-break: break-word; }
+  #chatLog b, #chatFeed b { color: #ffd84a; }
+  #chatRow { display: flex; gap: 6px; }
+  #chatInput { flex: 1; min-width: 0; padding: 7px 8px; border-radius: 8px; border: 1px solid #555; background: #111; color: #fff; font-size: 15px; }
+  #btnChatSend { padding: 6px 10px; border-radius: 8px; border: 1px solid #3aa0ff; background: #0d2a44; color: #fff; font-size: 14px; }
+  #chatFeed { font: 13px system-ui, sans-serif; color: #fff; background: rgba(0,0,0,0.5); border-radius: 8px; padding: 4px 8px; line-height: 1.4; word-break: break-word; }
+  .overlay button#btnChatToggle { margin-top: 8px; padding: 8px 18px; font-size: 14px; border-color: #3aa0ff; background: rgba(20, 90, 160, 0.2); }
+  #mpTeam { position: static; z-index: 6; font: 600 12px system-ui, sans-serif; color: #fff; background: rgba(0,0,0,0.55); border-radius: 8px; padding: 5px 8px; pointer-events: none; text-align: left; line-height: 1.5; white-space: pre; }
   #lobbyCode { font-size: clamp(34px, 10vw, 56px); letter-spacing: 6px; color: #ffd84a; font-weight: 900; margin: 0; }
   .overlay button#btnMulti { border-color: #3ad17a; }
   .overlay button#btnMulti.locked { opacity: 0.5; border-color: #555; }
   .overlay button#btnFriends { margin-top: 8px; padding: 8px 18px; font-size: 14px; border-color: #c06cff; background: rgba(120, 40, 200, 0.2); }
   #nameScreen { z-index: 60; background: #07070b; }
+  /* 🧍 pick your character */
+  #charScreen { z-index: 61; background: #07070b; justify-content: flex-start; overflow-y: auto; }
+  #charScreen > :first-child { margin-top: auto; } #charScreen > :last-child { margin-bottom: auto; }
+  #charScreen h1 { font-size: clamp(26px, 7vw, 42px); line-height: 1.2; }
+  #charGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: min(460px, 100%); margin: 8px 0; }
+  .overlay #charGrid button { margin: 0; padding: 6px 4px 8px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 13px; background: #111; border: 2px solid #333; }
+  .overlay #charGrid button.picked { border-color: #3ad17a; background: #10301c; }
+  #hatRow { flex-direction: column; width: min(460px, 100%); }
+  .overlay #hatRow button { margin: 0; padding: 8px 12px; font-size: 14px; }
+  .overlay #hatRow button.picked { border-color: #3ad17a; background: #10301c; }
+  #charGrid canvas { width: 100%; max-width: 110px; aspect-ratio: 3 / 4; }
   #playerNameInput, #lbName { width: min(280px, 100%); padding: 10px 12px; border-radius: 10px; border: 2px solid #3aa0ff; background: #111; color: #fff; font-size: 18px; text-align: center; }
   .achBox div { align-items: center; }
   .achBox .achOff { opacity: 0.45; filter: grayscale(1); }
@@ -422,6 +459,14 @@
     text-shadow: 0 0 6px #000, 0 0 2px #000;
     z-index: 6;
   }
+  /* 💀 Multiplayer: you're down (waiting for a teammate to revive you) */
+  #downScreen { position: absolute; inset: 0; z-index: 7; pointer-events: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+                background: radial-gradient(circle, rgba(120,0,0,0.25) 30%, rgba(90,0,0,0.75)); color: #fff; text-align: center; font-family: system-ui, sans-serif; padding: 20px; }
+  #downScreen.hidden { display: none; }
+  #downTitle { font-size: clamp(26px, 7vw, 44px); text-shadow: 0 2px 10px #000; }
+  #downText { font-size: 16px; text-shadow: 0 1px 6px #000; white-space: pre-line; }
+  #downBar { display: block; width: min(260px, 70vw); height: 10px; border-radius: 6px; background: rgba(255,255,255,0.25); overflow: hidden; }
+  #downBar i { display: block; height: 100%; width: 0; background: #3ad17a; }
   #toast {
     position: fixed;
     top: 70px; left: 50%;
@@ -710,6 +755,14 @@
 <div id="dangerMeter"><div id="dangerFill"></div><span id="dangerLabel"></span></div>
 <div id="caption"></div>
 <div id="toast"></div>
+<button id="btnAdminShow" class="hidden"></button>
+<div id="adminPowers" class="hidden">
+  <button id="btnAdminKill"></button>
+  <div id="adminTargets" class="hidden"></div>
+  <button id="btnAdminGod"></button>
+  <button id="btnAdminWin"></button>
+</div>
+<div id="downScreen" class="hidden"><b id="downTitle"></b><span id="downText"></span><i id="downBar"><i></i></i></div>
 
 <div id="phone" class="down">
   <div id="screen">
@@ -817,6 +870,8 @@
   <button id="btnLb" class="small"></button>
   <p id="playerTag"></p>
   <button id="btnFriends" class="small"></button>
+  <button id="btnChar" class="small"></button>
+  <button id="btnChatToggle" class="small"></button>
   <div class="controlsBox hidden" id="lbBox"><b id="lbTitle"></b><div class="lbTabs" id="lbTabs"></div></div>
   <button id="btnStartOver" class="small"></button>
   <button id="btnCredits" class="small"></button>
@@ -875,11 +930,23 @@
   <button id="btnMpBack"></button>
 </div>
 
+<div id="mpLeft" class="hidden">
+  <button id="btnChat"></button>
+  <div id="chatPanel" class="hidden">
+    <div id="chatLog"></div>
+    <div id="chatRow"><input id="chatInput" type="text" autocomplete="off" spellcheck="false"><button id="btnChatSend"></button></div>
+  </div>
+  <div id="mpTeam"></div>
+  <div id="chatFeed" class="hidden"></div>
+</div>
+
 <div id="lobbyScreen" class="overlay hidden">
   <h1 id="lobbyTitle"></h1>
   <p id="lobbyCode"></p>
   <p id="lobbyType" class="small"></p>
   <div id="lobbyPlayers" class="mpBox"></div>
+  <p id="lobbyModeLabel" class="small"></p>
+  <div id="lobbyModes" class="mpInline"></div>
   <p id="lobbyMsg" class="small"></p>
   <div class="buttonRow"><button id="btnLobbyStart"></button><button id="btnLobbyLeave"></button></div>
 </div>
@@ -896,6 +963,14 @@
   </div>
   <p id="frMsg" class="small"></p>
   <button id="btnFrBack"></button>
+</div>
+
+<div id="charScreen" class="overlay hidden">
+  <h1 id="charTitle"></h1>
+  <p id="charInfo" class="small"></p>
+  <div id="charGrid"></div>
+  <div id="hatRow" class="mpInline"></div>
+  <button id="btnCharOk"></button>
 </div>
 
 <div id="nameScreen" class="overlay hidden">
@@ -1245,6 +1320,9 @@ const SETTINGS = {
       ["dr",      "🔪", "Doctor's Orders",     "Die to Dr. Voss"],
       ["dave",    "🚪", "Hi Dave",             "Find the Dave Room"],
       ["first",   "👑", "Number One",          "Get 1st place on a World Leaderboard"],
+      ["mpWin",   "🤝", "Teamwork",            "Beat a level in 👥 Multiplayer"],
+      ["mpRevive","❤️", "Lifesaver",           "Revive someone in 👥 Multiplayer"],
+      ["mpDie",   "💀", "Team Down",           "Die in 👥 Multiplayer"],
       ["all",     "🏆", "MonsterTube Legend",  "Get every other achievement"]
     ]
   },
@@ -1300,6 +1378,9 @@ const SETTINGS = {
     gunDownByMode: { easy: 10, normal: 8, hard: 7 },   // 🔫 shoot it and it flips onto its back for this many seconds
     ladderKeepAway: 4,     // 🪜 the spider can never get this close to the ladder (the ladder is safe from it)
     hairs: 160,            // how many hairs stick out of its body (more = hairier)
+    bodyColor: [72, 50, 38],   // 🕷 brown tarantula body
+    bandColor: [130, 104, 80], // pale bands at the leg joints and stripes on its back
+    hairColor: [96, 74, 56],
     legHairs: 12           // hairs on each leg
   },
   // 🧟 THE ZOMBIE (in the cave): slow, but it never stops coming
@@ -1465,7 +1546,7 @@ const SETTINGS = {
     button: "👥 Multiplayer",
     info: "Play with up to 4 people! Make a room or join one",
     locked: "🔒 👥 Multiplayer",
-    lockedInfo: "Beat Easy to unlock",
+    lockedInfo: "Finish the tutorial to unlock",
     needName: "👤 You need a player name for Multiplayer.",
     title: "👥 Multiplayer",
     createLabel: "Make a room",
@@ -1489,13 +1570,112 @@ const SETTINGS = {
     leave: "Leave",
     waitHost: "Waiting for {host} to start…",
     needTwo: "Waiting for more players…",
-    startSoon: "🚧 Playing together is coming in the next update!",
+    modeLabel: "Game (the room maker picks):",
+    kinds: [["story", "📖 Story"], ["speedrun", "⏱ Speedrun"], ["endless", "♾ Endless"]],   // the room maker picks the game type…
+    levels: [["easy", "Easy"], ["normal", "Normal"], ["hard", "Hard"]],                        // …and the level
+    levelLabel: "Level:",
+    sendEvery: 0.1,          // send where you are this often (seconds)
+    smooth: 10,              // how fast other players glide to where they really are
+    spreadOut: 1.6,          // players start this many steps apart
+    forgetSeconds: 6,        // a player we haven't heard from for this long has left
+    nameHeight: 2.15,        // where the name tag floats (steps above the ground)
+    specialTags: { NIGHTMARE: { bg: "#000000", text: "#ffffff", drip: "#b0000f" } },   // 🖤 name tags with their own colours (background, letters, dripping blood)
+    colors: ["#e8453c", "#3a8ee8", "#3ad17a", "#e8c23a"],   // each player's hoodie (1st, 2nd, 3rd, 4th)
+    teamTitle: "👥 Team",
+    joinedGame: "👥 {name} is here!",
+    leftGame: "👋 {name} left the game.",
+    hostGone: "👑 The room maker left. You can keep playing on your own.",
+    teamUpload: "📤 {name} uploaded a clip! +{n} subs for the team",
+    monsterSendEvery: 0.1,
+    // 💬 CHAT (only in Multiplayer; bad words are blocked, like names)
+    chatButton: "💬 Chat",
+    chatClose: "✖ Close chat",
+    chatPlaceholder: "Say something…",
+    chatSend: "Send",
+    chatMax: 80,             // longest message (letters)
+    chatEverySeconds: 1,     // you can send one message this often
+    chatKeep: 30,            // how many messages the chat box remembers
+    chatFeedSeconds: 7,      // with the chat box closed, new messages show for this long
+    chatOn: "💬 Chat: ON",
+    chatOff: "💬 Chat: OFF",
+    chatBlocked: "***",
+    // 👑 ADMIN POWERS (only the player named ADMIN, only inside a Multiplayer game)
+    adminHide: "👁 Hide powers",
+    adminShow: "👁 Show powers",
+    adminKill: "⚡ Zap a player",
+    adminPick: "⚡ Zap who?",
+    adminNoOne: "(nobody to zap)",
+    adminGodOn: "🛡 Invisible: ON",
+    adminGodOff: "🛡 Invisible: OFF",
+    adminWin: "🏆 Insta-win (everyone)",
+    adminZapped: "⚡ ADMIN zapped you!",
+    adminYouZapped: "⚡ You zapped {name}!",
+    adminWinToast: "🏆 ADMIN made everyone WIN!",
+    adminScareSeconds: 2.6,
+    adminScareDark: 0.6,     // the dark, flickering part before the face jumps at you (seconds)
+    adminScareText: "ADMIN",
+    // 💀 DOWN & REVIVE
+    downSeconds: 15,         // lie on the ground this long without help and you despawn (back to the menu)
+    reviveDistance: 1.8,     // a teammate has to stand this close to you…
+    reviveSeconds: 2,        // …for this long to revive you
+    safeSeconds: 3,          // after being revived, nothing can get you for this long
+    downTitle: "💀 YOU'RE DOWN!",
+    downText: "A teammate can revive you by standing next to you.\nYou despawn in {s} seconds…",
+    reviving: "❤️ {name} is reviving you…",
+    revived: "❤️ You're back up! Thanks, {name}!",
+    youRevive: "❤️ Reviving {name}… stay close!",
+    youRevived: "❤️ You revived {name}!",
+    buddyDown: "💀 {name} is down! Go stand next to them to revive them!",
+    buddyUp: "❤️ {name} is back up!",
+    despawned: "💀 You despawned. Nobody revived you in time.",
+    lastOne: "💀 You were the last one standing…",
+    downTag: "💀 ",   // the cave "boss" sends where the spider and zombies are this often (seconds)
     noRoom: "❌ There's no room with that code.",
     full: "❌ That room is full (4 players).",
     started: "❌ That room has already started.",
     notFriend: "❌ That room is friends only, and you're not {host}'s friend.",
     hostLeft: "👑 The room maker left, so the room closed.",
     offline: "❌ Couldn't connect. Check your internet."
+  },
+  // 🧍 CHARACTERS: you pick one the first time you play (your teammates see it in 👥 Multiplayer)
+  //    Each one: [name, skin, hair, shirt, pants]
+  characters: {
+    title: "🧍 Pick your character",
+    info: "This is what your teammates see in 👥 Multiplayer.",
+    ok: "✔ This one!",
+    button: "🧍 Character",
+    crownName: "ADMIN",     // 👑 the player with exactly this name (all capitals) wears a crown
+    list: [
+      ["Pinky",  "#f3dcc8", "#141414", "#ff6fb5", "#3a9a4a"],   // black hair, pink shirt, green pants, white skin
+      ["Frost",  "#6b4128", "#f2f2f2", "#3a7ae8", "#1a1a1a"],   // white hair, blue shirt, black pants, Black skin
+      ["Blaze",  "#e9c2a0", "#b8401e", "#e8452e", "#2e4f8c"],   // red hair, red hoodie, blue jeans
+      ["Sunny",  "#f6dcc0", "#f2cf5a", "#8a4fd8", "#6a6a6a"],   // blonde hair, purple shirt, grey pants
+      ["Moss",   "#a8714a", "#2a1a10", "#2f7a3a", "#c8b07a"],   // dark brown hair, green shirt, tan pants
+      ["Shadow", "#d9b08c", "#5a3a22", "#2a2a2e", "#8a1e1e"]    // brown hair, black hoodie, dark red pants
+    ],
+    // 🔒 SECRET characters: only the player with that exact name gets them. [owner, name, skin, hair, shirt, pants, glowing eyes]
+    secret: [
+      ["ADMIN",     "Royal Pink", "#ffc2df", "#ff5fae", "#ff86c6", "#ff4f9e", ""],         // everything pink
+      ["NIGHTMARE", "Nightmare",  "#141414", "#050505", "#0c0c0c", "#000000", "#ff2a2a"]   // everything black (with glowing red eyes)
+    ],
+    secretGot: "🔓 Secret character unlocked: {name}!",
+    // 🥇 The #1 HAT: get 1st place on any World Leaderboard to unlock it (then wear it or not)
+    // 🎩 HATS: unlock them with achievements. You can only wear ONE hat at a time.
+    //    need = the achievement that unlocks it ("first" = 1st place on a leaderboard, "all" = every achievement)
+    hats: [
+      { id: "1",  name: "🥇 #1 Hat", text: "1",  color: "#ffcf33", textColor: "#111", need: "first", locked: "🔒 #1 Hat: get 1st place on a World Leaderboard" },
+      { id: "67", name: "🎩 67 Hat", text: "67", color: "#a34dff", textColor: "#fff", need: "all",   locked: "🔒 67 Hat: get every achievement" }
+    ],
+    // 🏆 VICTORY SHIRT: win a level in 👥 Multiplayer to get it. Lose in Multiplayer and you lose it (win again to get it back).
+    victoryColor: "#ffc933",
+    victoryStar: "#ffffff",
+    adminVictoryColor: "#ff5fae",   // 👑 ADMIN always wears a PINK Victory Shirt (it never goes away)
+    victoryGot: "🏆 You won! You got the VICTORY SHIRT!",
+    victoryLost: "😢 You lost your Victory Shirt… win in 👥 Multiplayer to get it back!",
+    victoryInfo: "🏆 You're wearing the Victory Shirt!",
+    hatOnWord: ": ON",
+    hatOffWord: ": OFF",
+    hatGot: "{name} unlocked! Wear it from 🧍 Character."
   },
   // 👫 FRIENDS
   friends: {
@@ -1853,9 +2033,26 @@ const SETTINGS = {
     treesPerChunk: 9,      // more = thicker forest (but slower)
     bushesPerChunk: 3,
     rocksPerChunk: 2,
-    groundBitsPerChunk: 60, // grass tufts and leaves
+    groundBitsPerChunk: 110, // grass tufts, leaves and twigs
     pineChance: 0.4,       // 0.4 = 40% of trees are pines
-    moonAngle: -120
+    moonAngle: -120,
+    // 🌲 Realistic look
+    barkColor: [70, 62, 54],      // tree bark (red, green, blue)
+    mossColor: [52, 70, 40],      // green moss at the bottom of trees and on rocks
+    pineColor: [18, 34, 24],      // dark pine needles
+    pineTipColor: [40, 62, 42],   // lighter needle tips
+    bushColor: [26, 40, 26],
+    rockColor: [80, 82, 86],
+    windSway: 0.05,               // how much branches and grass sway in the wind (0 = no wind)
+    windSpeed: 0.8,
+    clouds: 7,                    // clouds drifting across the sky
+    cloudSpeed: 1.2,              // how fast the clouds move (degrees per second)
+    mistBands: 2,                 // layers of fog creeping along the ground
+    mistStrength: 0.12,           // 0 = no ground fog, 0.5 = thick
+    mistSpeed: 0.6,
+    bloodChance: 0.05,            // 🩸 0.05 = 5% of trees have blood on them
+    bloodColor: [130, 6, 12],
+    detailSize: 12                // trunks wider than this (on screen) get bark, moss and twigs. Bigger = faster game
   },
 
   // 📜 Paper posters nailed to some of the bare trees
@@ -1867,16 +2064,23 @@ const SETTINGS = {
     // All the posters (each tree with a poster picks one of these at random). Add more if you like!
     // face: "voss", "zev", or "person" (then pick hair, hairStyle "long"/"short", shirt, and lipstick)
     list: [
-      { title: "WANTED", name: "DR. VOSS", line: "FOR MURDER", line2: "REWARD $10,000", face: "voss" },
+      { title: "WANTED", name: "DR. VOSS", line: "FOR MURDER", line2: "REWARD $10,000", face: "voss", bloody: true },   // 🩸
       { title: "MISSING", name: "ZEV", line: "LAST SEEN", line2: "HERE", face: "zev" },
       { title: "MISSING", name: "MIA", line: "LAST SEEN", line2: "HERE", face: "person",
         skin: "#f1d2bd", hair: "#6a4428", hairStyle: "long", shirt: "#8a3a5a" },
       { title: "MISSING", name: "DAN", line: "LAST SEEN", line2: "HERE", face: "person",
         skin: "#efcdb4", hair: "#c9a050", hairStyle: "short", shirt: "#3a6a3a" },
       { title: "WANTED", name: "LISA", line: "FOR BEING", line2: "TOO BEAUTIFUL", face: "person",
-        skin: "#8a5a3c", hair: "#1a1210", hairStyle: "long", shirt: "#151515", lipstick: "#e0307a", lashes: true,
-        paper: [255, 182, 214], edge: [214, 80, 150], photo: [240, 130, 185], ink: [200, 30, 120] }   // 💗 all pink!
+        skin: "#f4dccb", hair: "#1a1210", hairStyle: "long", shirt: "#151515", lipstick: "#e0307a", lashes: true,
+        paper: [255, 182, 214], edge: [214, 80, 150], photo: [240, 130, 185], ink: [200, 30, 120] },   // 💗 all pink!
+      { title: "MISSING", name: "MIZZY", line: "LAST SEEN", line2: "HERE", face: "person",
+        skin: "#f6dcd0", hair: "#e8457f", hairStyle: "long", shirt: "#c62a2a", eyeColor: "#6f8f7a",
+        photo: [0, 0, 0], eyeBar: true },   // 🩷 pink hair, black background, a black bar over her eyes
+      { title: "MISSING", name: "EDDY", line: "LAST SEEN", line2: "HERE", face: "person",
+        skin: "#f4d6c8", hair: "#a8805e", hairStyle: "long", shirt: "#c3a6d6", eyeColor: "#7d96b0",
+        photo: [0, 0, 0], eyeBar: true }    // light-brown hair, lavender shirt, black background, a black bar over the eyes
     ],
+    scratches: 9,          // how scratched up every poster is (scratch marks on each one)
     zevSkin: "#e8c4a6",    // Zev's face on the poster
     zevBeard: "#ecebe6"    // Zev is bald with a big white beard
   }
@@ -2077,8 +2281,23 @@ $("btnMpBack").addEventListener("click", () => $("mpScreen").classList.add("hidd
 $("btnLobbyStart").textContent = MP.start;
 $("btnLobbyLeave").textContent = MP.leave;
 $("btnLobbyLeave").addEventListener("click", () => { leaveRoom(""); });
-$("btnLobbyStart").addEventListener("click", () => { $("lobbyMsg").textContent = MP.startSoon; });
-window.addEventListener("beforeunload", () => { if (mp.code) leaveRoom(""); });
+$("btnLobbyStart").addEventListener("click", hostStart);
+window.addEventListener("beforeunload", () => { if (mp.inGame) mpEndGame(); else if (mp.code) leaveRoom(""); });
+$("btnChat").addEventListener("click", () => toggleChatPanel());
+$("btnAdminKill").addEventListener("click", adminPickTarget);
+$("btnAdminShow").addEventListener("click", () => { mp.adminHidden = !mp.adminHidden; showAdminBox(); });
+$("btnAdminGod").addEventListener("click", () => { mp.god = !mp.god; showAdminBox(); });
+$("btnAdminWin").addEventListener("click", () => { RT.send(mp.topic, "awin", { from: playerName() }); adminWinNow(); });
+$("btnChatSend").textContent = MP.chatSend;
+$("btnChatSend").addEventListener("click", sendChat);
+$("chatInput").placeholder = MP.chatPlaceholder; $("chatInput").maxLength = MP.chatMax;
+for (const ev of ["keydown", "keyup"]) $("chatInput").addEventListener(ev, (e) => {   // (typing doesn't move you)
+  e.stopPropagation();
+  if (ev === "keydown" && e.key === "Enter") sendChat();
+  if (ev === "keydown" && e.key === "Escape") toggleChatPanel(false);
+});
+$("btnChatToggle").addEventListener("click", () => { localStorage.setItem("monstertube-progress-v3-chat", chatEnabled() ? "off" : "on"); refreshChatToggle(); });
+refreshChatToggle();
 $("btnFriends").textContent = FR.button;
 $("frTitle").textContent = FR.title;
 $("friendSearch").placeholder = FR.searchPlaceholder;
@@ -2173,8 +2392,11 @@ function unlockAch(id) {
   progress.ach[id] = true;
   const A = S.achievements.list;
   const others = A.filter(a => a[0] !== "all");
+  const hadAll = !!progress.ach.all;
   if (!progress.ach.all && others.every(a => progress.ach[a[0]])) progress.ach.all = true;   // got them all!
   saveProgress();
+  for (const h of S.characters.hats) if (h.need === id || (h.need === "all" && !hadAll && progress.ach.all))   // 🎩 a new hat?
+    setTimeout(() => showToast(S.characters.hatGot.replace("{name}", h.name), 4), (S.achievements.popupSeconds + (h.need === "all" ? S.achievements.popupSeconds : 0)) * 1000);
   const showOne = (a) => {
     $("achPop").querySelector("b").textContent = S.text.achUnlocked;
     $("achPop").querySelector("span").textContent = a[1] + " " + a[2] + ": " + a[3];
@@ -2182,6 +2404,7 @@ function unlockAch(id) {
     playBeep(880, 0.08); setTimeout(() => playBeep(1320, 0.08), 90); setTimeout(() => playBeep(1760, 0.15), 180);
   };
   const a = A.find(x => x[0] === id);
+  if (!progress.easy) { buildAchievements(); return; }   // (secret until you beat Easy: it still counts, you just don't see it yet)
   if (a) showOne(a);
   clearTimeout(achPopTimer);
   achPopTimer = setTimeout(() => {
@@ -2347,7 +2570,7 @@ async function searchFriends() {
 
 // ---------- 👥 MULTIPLAYER ROOMS (step 1: make / find / join a room and wait together) ----------
 const mp = { code: null, topic: null, host: null, isHost: false, friendsOnly: false, people: {}, ping: null };
-function mpOpen() { return MP.on && lbReady() && progress.easy; }
+function mpOpen() { return MP.on && lbReady() && modesOpen().easy; }
 function newRoomCode() {
   const letters = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";   // (no 0/O or 1/I: easy to read out loud)
   let c = ""; for (let i = 0; i < MP.codeLength; i++) c += letters[Math.floor(Math.random() * letters.length)];
@@ -2413,9 +2636,22 @@ function enterLobby(code, host, friendsOnly) {
   drawLobby();
   mp.topic = RT.join("mt-room-" + code, {
     people: (list) => { mp.people = list; onLobbyPeople(); },
-    message: (ev, data) => { if (ev === "closed") { leaveRoom(MP.hostLeft); } },
-    lost: () => { if (mp.code) $("lobbyMsg").textContent = MP.offline; }
+    message: (ev, data) => {
+      if (["pos", "subs", "hosp", "mon", "hit", "revived"].includes(ev)) mpGotMessage(ev, data);
+      else if (ev === "akill") { if (mp.inGame && adminSentIt(data) && data.to === playerName()) adminZapMe(); }
+      else if (ev === "awin") { if (mp.inGame && adminSentIt(data)) adminWinNow(); }
+      else if (ev === "chat") { if (mp.inGame && chatEnabled() && data && data.n) addChatLine(String(data.n).slice(0, 12), cleanChat(data.t)); }
+      else if (ev === "bye") { if (mp.others && mp.others[data.n]) { delete mp.others[data.n]; showToast(MP.leftGame.replace("{name}", data.n), 2.5); } }
+      else if (mp.inGame) return;                          // (lobby messages don't matter once you're playing)
+      else if (ev === "closed") leaveRoom(MP.hostLeft);
+      else if (ev === "mode") { mp.mode = data.mode; drawLobbyModes(); }
+      else if (ev === "start") startTogether(data.mode, data.order);
+      else if (ev === "hello" && mp.isHost) RT.send(mp.topic, "mode", { mode: mp.mode });   // (a new player asks which mode)
+    },
+    lost: () => { if (mp.code) $("lobbyMsg").textContent = MP.offline; },
+    joined: () => { if (!mp.isHost) RT.send(mp.topic, "hello", {}); },
   }, { name: playerName(), at: Date.now() });
+  mp.mode = "story:easy"; drawLobbyModes();
   if (mp.isHost) {                                     // 👑 tell the room list "I'm still here" every few seconds
     clearInterval(mp.ping);
     mp.ping = setInterval(() => db("PATCH", "rooms?code=eq." + q(code), { players: Math.max(1, Object.keys(mp.people).length), updated_at: new Date().toISOString() }).catch(() => {}), MP.pingSeconds * 1000);
@@ -2425,6 +2661,7 @@ function lobbyOrder() {                                // everyone in the room, 
   return Object.values(mp.people).sort((a, b) => a.at - b.at);
 }
 function onLobbyPeople() {
+  if (mp.inGame) return;
   const order = lobbyOrder();
   const myPlace = order.findIndex(p => p.name === playerName());
   if (myPlace >= MP.maxPlayers) { leaveRoom(MP.full); return; }                 // (you came 5th: the room is full)
@@ -2443,6 +2680,429 @@ function drawLobby() {
   st.disabled = order.length < 2;
   if (!$("lobbyMsg").dataset.keep) $("lobbyMsg").textContent = mp.isHost ? (order.length < 2 ? MP.needTwo : "") : MP.waitHost.replace("{host}", mp.host);
 }
+// 🎮 The room maker picks the mode
+mp.mode = "story:easy";
+function lobbyModeOpen(m) { return m === "normal" ? progress.easy : m === "hard" ? progress.normal : true; }   // (the room maker can only pick levels they've unlocked)
+// mp.mode is "kind:level", like "story:easy", "speedrun:hard" or "endless:easy"
+function lobbyPick() { const [k, l] = (mp.mode || "story:easy").split(":"); return { kind: k === "easy" || k === "normal" || k === "hard" ? "story" : k, level: l || (k === "endless" ? "easy" : k) }; }
+function drawLobbyModes() {
+  const box = $("lobbyModes"); box.textContent = "";
+  $("lobbyModeLabel").textContent = MP.modeLabel;
+  const pick = lobbyPick();
+  const choose = (kind, level) => { mp.mode = kind + ":" + level; RT.send(mp.topic, "mode", { mode: mp.mode }); drawLobbyModes(); };
+  const row = (list, isPicked, onClick, isOpen) => {
+    const r = document.createElement("div"); r.className = "mpInline";
+    for (const [id, label] of list) {
+      const b = document.createElement("button"); b.textContent = label;
+      b.classList.toggle("picked", isPicked(id));
+      b.disabled = !mp.isHost || !isOpen(id);
+      b.addEventListener("click", () => onClick(id));
+      r.appendChild(b);
+    }
+    box.appendChild(r);
+  };
+  row(MP.kinds, (k) => pick.kind === k, (k) => choose(k, k === "endless" ? "easy" : pick.level), () => true);
+  if (pick.kind !== "endless") {                              // (Endless has its own speed, so no level)
+    const lab = document.createElement("small"); lab.textContent = MP.levelLabel; box.appendChild(lab);
+    row(MP.levels, (l) => pick.level === l, (l) => choose(pick.kind, l), lobbyModeOpen);
+  }
+}
+// ▶ Start: the room maker tells everyone "GO!" with the mode and the order (so everyone stands in their own spot)
+function hostStart() {
+  if (!mp.isHost) return;
+  const order = lobbyOrder().slice(0, MP.maxPlayers).map(p => p.name);
+  if (order.length < 2) return;
+  db("PATCH", "rooms?code=eq." + q(mp.code), { status: "playing", updated_at: new Date().toISOString() }).catch(() => {});
+  RT.send(mp.topic, "start", { mode: mp.mode, order });
+  startTogether(mp.mode, order);
+}
+function startTogether(m, order) {
+  mp.inGame = true; mp.order = order; mp.others = {}; mp.sendT = 0; mp.mon = null; mp.monStarted = false;
+  $("lobbyScreen").classList.add("hidden");
+  const pk = (mp.mode = m, lobbyPick());
+  if (pk.kind === "endless") startGame(null, "endless");
+  else startGame(pk.level, pk.kind);                         // 📖 story or ⏱ speedrun, at the level the room maker picked
+  if (state !== "playing") { mp.inGame = false; return; }
+  const me = Math.max(0, order.indexOf(playerName()));      // stand side by side, not on top of each other
+  const a = (player.angle + 90) * DEG, off = (me - (order.length - 1) / 2) * MP.spreadOut;
+  player.x += Math.cos(a) * off; player.y += Math.sin(a) * off;
+  $("mpLeft").classList.remove("hidden");
+  $("btnChat").classList.toggle("hidden", !chatEnabled());   // 💬 (only if chat is ON in the menu)
+  $("chatLog").textContent = ""; toggleChatPanel(false);
+  mp.god = false; showAdminBox();                            // 👑 (only for ADMIN)
+}
+// Which "space" are you in? (you only see players in the same space)
+function myZone() {
+  if (!inHospitalNow()) return "out";
+  return player.level === 0 ? "cave" : player.level === 3 ? "dave" : player.floorZ >= S.hospital.ceilingHeight / 2 ? "up" : "down";
+}
+function mpColor(name) { const i = (mp.order || []).indexOf(name); return MP.colors[(i < 0 ? 0 : i) % MP.colors.length]; }
+// Every frame: send where you are (a few times a second) and glide the others to where they are
+function mpTick(dt) {
+  if (!mp.inGame) return;
+  if (["playing", "paused", "gunCut", "hatchCut", "scare", "down"].includes(state)) {   // (keep telling the team where you are, even during little animations)
+    mp.sendT -= dt;
+    if (mp.sendT <= 0) {
+      mp.sendT = MP.sendEvery;
+      RT.send(mp.topic, "pos", { n: playerName(), x: +player.x.toFixed(2), y: +player.y.toFixed(2), a: Math.round(player.angle), fz: +player.floorZ.toFixed(2),
+        z: myZone(), ph: phoneUp ? 1 : 0, fl: flashlightOn ? 1 : 0, cr: crouching ? 1 : 0, dn: state === "down" ? 1 : 0, ch: Math.max(0, myChar()), hat: myHat() ? myHat().id : 0, vs: hasVictory() ? 1 : 0 });
+    }
+  }
+  if (state === "playing") mpSendMonsters(dt);
+  if (mp.god && state === "playing") { danger = 0; ghost.hunting = false; ghost.rushLeft = 0; }   // 🛡 the ghost can't see invisible ADMIN
+  const now = performance.now() / 1000, k = Math.min(1, dt * MP.smooth);
+  let hud = MP.teamTitle;
+  for (const name in mp.others) {
+    const o = mp.others[name];
+    if (now - o.heard > MP.forgetSeconds) { delete mp.others[name]; showToast(MP.leftGame.replace("{name}", name), 2.5); continue; }
+    if (Math.hypot(o.tx - o.x, o.ty - o.y) > 6) { o.x = o.tx; o.y = o.ty; }   // (teleported: jump there)
+    o.x += (o.tx - o.x) * k; o.y += (o.ty - o.y) * k; o.fz += (o.tfz - o.fz) * k;
+    o.angle += angleDiff(o.ta, o.angle) * k;
+    o.walk += Math.hypot(o.tx - o.x, o.ty - o.y) > 0.02 ? dt * 8 : 0;
+  }
+  for (const name of mp.order) if (name !== playerName()) hud += "\n" + (mp.others[name] && mp.others[name].down ? MP.downTag : "") + name + (mp.others[name] ? "" : " …");
+  if (state === "playing") for (const name in mp.others) {        // ❤️ standing next to a teammate who's down?
+    const o = mp.others[name];
+    o.helpT = o.down && o.zone === myZone() && Math.hypot(o.x - player.x, o.y - player.y) < MP.reviveDistance ? (o.helpT || 0) + dt : 0;
+    if (o.helpT > 0 && o.helpT < MP.reviveSeconds) showToast(MP.youRevive.replace("{name}", name), 0.3);
+  }
+  $("mpTeam").textContent = hud;
+}
+function mpGotPos(d) {
+  if (!mp.inGame || !d || !d.n || d.n === playerName()) return;
+  let o = mp.others[d.n];
+  if (!o) { o = mp.others[d.n] = { kind: "buddy", name: d.n, x: d.x, y: d.y, fz: d.fz, angle: d.a, walk: 0 }; showToast(MP.joinedGame.replace("{name}", d.n), 2); }
+  o.moving = o.tx !== undefined && Math.hypot(d.x - o.tx, d.y - o.ty) > 0.05;   // (did they move since last time? the spider can hear that)
+  if (d.dn && !o.down && state === "playing") showToast(MP.buddyDown.replace("{name}", d.n), 3);
+  if (!d.dn && o.down && state === "playing") showToast(MP.buddyUp.replace("{name}", d.n), 2.5);
+  Object.assign(o, { tx: d.x, ty: d.y, tfz: d.fz, ta: d.a, zone: d.z, phone: d.ph, light: d.fl, crouch: d.cr, down: !!d.dn, ch: d.ch || 0, hat: hatById(d.hat), victory: !!d.vs, heard: performance.now() / 1000 });
+}
+// ---------- 👥 STEP 3: sharing the game ----------
+// Run something with a "seeded" random (so every player builds exactly the same hospital)
+function withSeed(seed, fn) { const real = Math.random; Math.random = makeRandom(seed); try { return fn(); } finally { Math.random = real; } }
+// Is this player still here? (you always are)
+function mpHere(name) { return name === playerName() || !!mp.others[name]; }
+// The leader = the first player in the list who's still here (they decide when the hospital appears)
+function mpLeader() { return (mp.order || []).find(mpHere) || playerName(); }
+function mpMaybeHospital() {
+  if (hospital || playMode === "endless" || subscribers < S.hospital.spawnAtSubscribers[mode]) return;
+  if (mpLeader() !== playerName()) return;                 // (the leader does it, for everyone)
+  const at = { x: player.x, y: player.y, angle: player.angle }, seed = 1 + Math.floor(Math.random() * 2000000000);
+  RT.send(mp.topic, "hosp", { x: at.x, y: at.y, a: at.angle, seed });
+  withSeed(seed, () => spawnHospital(at));
+}
+// The cave "boss" = the first player in the list who is in the cave. Their game moves the spider and zombies for everyone.
+function mpInCave(name) { return name === playerName() ? myZone() === "cave" : !!(mp.others[name] && mp.others[name].zone === "cave"); }
+function mpCaveBoss() { return ((mp.order || []).find(n => mpHere(n) && mpInCave(n)) || playerName()) === playerName(); }
+function mpOthersInCave() { if (!mp.inGame) return false; for (const n in mp.others) if (mp.others[n].zone === "cave") return true; return false; }
+// The boss sends where the monsters are
+function mpSendMonsters(dt) {
+  if (!hospital || myZone() !== "cave" || !mpCaveBoss()) return;
+  mp.monT = (mp.monT || 0) - dt;
+  if (mp.monT > 0) return;
+  mp.monT = MP.monsterSendEvery;
+  const r2 = (v) => Math.round(v * 100) / 100;
+  RT.send(mp.topic, "mon", { s: [r2(spider.x), r2(spider.y), spider.mode, r2(spider.down), spider.target || "", spider.moving ? 1 : 0],
+                             z: zombies.map(z => [r2(z.x), r2(z.y), r2(z.down)]) });
+}
+function mpGotMonsters(d) {
+  mp.mon = d; mp.monHeard = performance.now() / 1000;
+  if ((!mp.monStarted || player.level !== 0) && d.s) {      // (first time, or you're not down there: jump right there)
+    spider.x = d.s[0]; spider.y = d.s[1]; spider.mode = d.s[2]; spider.down = d.s[3]; spider.target = d.s[4];
+    d.z.forEach((z, i) => { zombies[i].x = z[0]; zombies[i].y = z[1]; zombies[i].down = z[2]; });
+  }
+  mp.monStarted = true;
+}
+// Not the boss: the monsters glide to where the boss says, and they can still get YOU
+function mpFollowMonsters(dt, walking) {
+  const inCave = player.level === 0;
+  wasInCave = inCave;
+  spiderSounds(dt, walking);
+  if (!inCave || !mp.mon) return;
+  const d = mp.mon, k = Math.min(1, dt * MP.smooth);
+  spider.x += (d.s[0] - spider.x) * k; spider.y += (d.s[1] - spider.y) * k;
+  spider.mode = d.s[2]; spider.down = d.s[3]; spider.target = d.s[4]; spider.moving = !!d.s[5];
+  d.z.forEach((z, i) => { const zz = zombies[i]; const moved = Math.hypot(z[0] - zz.x, z[1] - zz.y);
+    zz.x += (z[0] - zz.x) * k; zz.y += (z[1] - zz.y) * k; zz.down = z[2]; if (moved > 0.02) zz.walkT += dt; });
+  if (state !== "playing") return;
+  if (spider.down <= 0 && Math.hypot(player.x - spider.x, player.y - spider.y) < S.spider.touchDistance) { startScare("spider"); return; }
+  if (spider.mode === "waiting" && spider.target === playerName() && walking) { startScare("spider"); return; }   // (Hard: you moved…)
+  for (const z of activeZombies()) if (z.down <= 0 && Math.hypot(player.x - z.x, player.y - z.y) < S.zombie.touchDistance) { startScare("zombie"); return; }
+}
+function mpGotMessage(ev, d) {
+  if (ev === "pos") mpGotPos(d);
+  else if (ev === "subs" && mp.inGame) {                    // a teammate uploaded a clip
+    subscribers += d.add;
+    showToast(MP.teamUpload.replace("{name}", d.n).replace("{n}", d.add), 2.5);
+    if (playMode === "endless" && subscribers >= S.achievements.endlessSubs) unlockAch("subs");
+    if (playMode === "endless" && subscribers >= S.achievements.endlessSubs2) unlockAch("subs2");
+    mpMaybeHospital();
+  } else if (ev === "hosp" && mp.inGame && !hospital) {    // the leader made the hospital appear
+    subscribers = Math.max(subscribers, S.hospital.spawnAtSubscribers[mode]);
+    withSeed(d.seed, () => spawnHospital({ x: d.x, y: d.y, angle: d.a }));
+  } else if (ev === "mon" && mp.inGame && !(myZone() === "cave" && mpCaveBoss())) mpGotMonsters(d);   // (the boss ignores this)
+  else if (ev === "revived" && mp.inGame) {
+    if (mp.others[d.n]) mp.others[d.n].down = false;
+    if (d.by === playerName()) { showToast(MP.youRevived.replace("{name}", d.n), 3); unlockAch("mpRevive"); }   // 🏆❤️
+  } else if (ev === "hit" && mp.inGame) {                    // a teammate shot a monster
+    if (d.s) { spider.down = d.s; spider.mode = "wander"; spider.moving = false; }
+    else if (zombies[d.z]) zombies[d.z].down = d.down;
+  }
+}
+
+// ---------- 💬 CHAT ----------
+function chatEnabled() { return localStorage.getItem("monstertube-progress-v3-chat") !== "off"; }
+// Clean a message: block bad words (the same list as player names)
+function cleanChat(text) {
+  text = String(text || "").replace(/[\u0000-\u001f]/g, "").slice(0, MP.chatMax).trim();
+  const squashed = text.toLowerCase().replace(/0/g, "o").replace(/1/g, "i").replace(/3/g, "e").replace(/4/g, "a").replace(/5/g, "s").replace(/7/g, "t").replace(/8/g, "b").replace(/[^a-z]/g, "");
+  if (LB.badWords.some(w => squashed.includes(w))) return MP.chatBlocked;            // (sneaky spacing like "b a d")
+  return text.split(" ").map(word => {
+    const plain = word.replace(/[^A-Za-z0-9]/g, "");
+    return plain && !nameIsOk(plain) ? MP.chatBlocked : word;
+  }).join(" ");
+}
+function addChatLine(name, text) {
+  const line = document.createElement("div");
+  const who = document.createElement("b"); who.textContent = name + ": ";
+  line.append(who, document.createTextNode(text));
+  const log = $("chatLog");
+  log.appendChild(line);
+  while (log.children.length > MP.chatKeep) log.firstChild.remove();
+  log.scrollTop = log.scrollHeight;
+  if ($("chatPanel").classList.contains("hidden")) {     // chat box closed: show it for a few seconds
+    const feed = $("chatFeed");
+    feed.appendChild(line.cloneNode(true));
+    while (feed.children.length > 3) feed.firstChild.remove();
+    feed.classList.remove("hidden");
+    clearTimeout(mp.feedTimer);
+    mp.feedTimer = setTimeout(() => { feed.classList.add("hidden"); feed.textContent = ""; }, MP.chatFeedSeconds * 1000);
+  }
+}
+function sendChat() {
+  const now = performance.now() / 1000;
+  const text = cleanChat($("chatInput").value);
+  if (!text || !mp.inGame || now - (mp.chatT || 0) < MP.chatEverySeconds) return;
+  mp.chatT = now;
+  $("chatInput").value = "";
+  RT.send(mp.topic, "chat", { n: playerName(), t: text });
+  addChatLine(playerName(), text);
+}
+function toggleChatPanel(open) {
+  const panel = $("chatPanel");
+  open = open === undefined ? panel.classList.contains("hidden") : open;
+  panel.classList.toggle("hidden", !open);
+  $("btnChat").textContent = open ? MP.chatClose : MP.chatButton;
+  if (open) { $("chatFeed").classList.add("hidden"); $("chatFeed").textContent = ""; setTimeout(() => $("chatInput").focus(), 30); }
+  else $("chatInput").blur();
+}
+function refreshChatToggle() {
+  $("btnChatToggle").textContent = chatEnabled() ? MP.chatOn : MP.chatOff;
+  $("btnChatToggle").classList.toggle("hidden", !lbReady());
+}
+
+// ---------- 👑 ADMIN POWERS (Multiplayer only) ----------
+function iAmAdmin() { return playerName() === CH.crownName; }
+function adminSentIt(d) { return d && d.from === CH.crownName && !!mp.others[CH.crownName]; }   // (only the real ADMIN in your room)
+function showAdminBox() {
+  const on = mp.inGame && iAmAdmin();
+  $("btnAdminShow").classList.toggle("hidden", !on);                       // 👁 the Hide/Show button (top right)
+  $("btnAdminShow").textContent = mp.adminHidden ? MP.adminShow : MP.adminHide;
+  $("adminPowers").classList.toggle("hidden", !on || !!mp.adminHidden);
+  if (!on) { mp.god = false; return; }
+  $("btnAdminKill").textContent = MP.adminKill;
+  $("btnAdminGod").textContent = mp.god ? MP.adminGodOn : MP.adminGodOff;
+  $("btnAdminGod").classList.toggle("on", !!mp.god);
+  $("btnAdminWin").textContent = MP.adminWin;
+  $("btnAdminWin").classList.toggle("hidden", playMode === "endless");   // (you can't "win" Endless)
+  $("adminTargets").classList.add("hidden");
+}
+function adminPickTarget() {
+  const box = $("adminTargets");
+  if (!box.classList.contains("hidden")) { box.classList.add("hidden"); return; }
+  box.textContent = "";
+  const names = Object.keys(mp.others);
+  if (names.length === 0) { const n = document.createElement("small"); n.textContent = MP.adminNoOne; box.appendChild(n); }
+  for (const name of names) {
+    const b = document.createElement("button"); b.textContent = "⚡ " + name;
+    b.addEventListener("click", () => {
+      RT.send(mp.topic, "akill", { from: playerName(), to: name });
+      showToast(MP.adminYouZapped.replace("{name}", name), 2.5);
+      box.classList.add("hidden");
+    });
+    box.appendChild(b);
+  }
+  box.classList.remove("hidden");
+}
+// You got zapped: the ADMIN jump scare, then you're out (no reviving)
+function adminZapMe() {
+  if (!["playing", "down", "paused"].includes(state)) return;
+  $("downScreen").classList.add("hidden"); $("pauseScreen").classList.add("hidden");
+  mp.safeT = 0; mp.downWhy = MP.adminZapped;
+  startScare("admin");
+}
+// Everyone wins right now
+function adminWinNow() {
+  if (playMode === "endless" || !["playing", "down", "paused"].includes(state)) return;
+  $("downScreen").classList.add("hidden"); $("pauseScreen").classList.add("hidden");
+  hideGunButtons(); endMash();
+  showToast(MP.adminWinToast, 3);
+  startWin();
+}
+function drawAdminScare(time) {
+  const c = scareCtx, w = innerWidth, h = innerHeight, t = scare.t, F = MP.adminScareDark;
+  c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  // 1. darkness… a flicker… static (something is coming)
+  if (t < F) {
+    c.fillStyle = "#000"; c.fillRect(0, 0, w, h);
+    if (Math.random() < 0.35) drawStatic(c, w, h, 0.25 + Math.random() * 0.3);
+    if (Math.random() < 0.12) { c.fillStyle = "rgba(255,40,120,0.35)"; c.fillRect(0, 0, w, h); }   // a pink flash
+    return;
+  }
+  // 2. THE FACE rushes at you, the screen shakes
+  if (!scare.roared) { scare.roared = true; playRoar(); }
+  const p = Math.min(1, (t - F) / 0.25), shake = (1 - Math.min(1, (t - F) / 1.4)) * 26 + 4;
+  c.save();
+  c.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
+  c.fillStyle = Math.random() < 0.15 ? "#5a0020" : "#0a0005"; c.fillRect(-40, -40, w + 80, h + 80);
+  const cx = w / 2, cy = h * 0.55, R = Math.min(w, h) * (0.18 + 0.42 * p);
+  // pale pink rotten head
+  const g = c.createRadialGradient(cx, cy - R * 0.2, R * 0.1, cx, cy, R * 1.1);
+  g.addColorStop(0, "#f3b6cf"); g.addColorStop(0.7, "#a8406e"); g.addColorStop(1, "#2a0012");
+  c.fillStyle = g;
+  c.beginPath(); c.ellipse(cx, cy, R * 0.8, R, 0, 0, Math.PI * 2); c.fill();
+  // 🩸 LOTS of blood: big dark splats all over the head (always in the same spots, so they don't flicker)
+  c.save();
+  c.beginPath(); c.ellipse(cx, cy, R * 0.8, R, 0, 0, Math.PI * 2); c.clip();
+  const splat = makeRandom(66);
+  for (let i = 0; i < 14; i++) {
+    const sx = cx + (splat() - 0.5) * R * 1.5, sy = cy + (splat() - 0.6) * R * 1.8, sr = R * (0.05 + splat() * 0.14);
+    c.fillStyle = splat() < 0.5 ? "rgba(110,0,10,0.85)" : "rgba(170,0,20,0.75)";
+    c.beginPath();
+    for (let k = 0; k < 10; k++) { const ang = k / 10 * Math.PI * 2, rr = sr * (0.6 + splat() * 0.7); c.lineTo(sx + Math.cos(ang) * rr, sy + Math.sin(ang) * rr); }
+    c.closePath(); c.fill();
+    for (let k = 0; k < 4; k++) {                                     // little drops flung around it
+      c.beginPath(); c.arc(sx + (splat() - 0.5) * sr * 4, sy + (splat() - 0.5) * sr * 4, Math.max(1, sr * 0.15), 0, Math.PI * 2); c.fill();
+    }
+  }
+  // a big bloody gash across the head
+  c.strokeStyle = "#5a0008"; c.lineWidth = R * 0.05; c.lineCap = "round";
+  c.beginPath(); c.moveTo(cx - R * 0.55, cy - R * 0.6); c.lineTo(cx - R * 0.2, cy - R * 0.45); c.lineTo(cx + R * 0.1, cy - R * 0.62); c.lineTo(cx + R * 0.45, cy - R * 0.5); c.stroke();
+  c.restore();
+  // hollow black eyes with glowing red pupils
+  for (const k of [-1, 1]) {
+    c.fillStyle = "#000";
+    c.beginPath(); c.ellipse(cx + k * R * 0.32, cy - R * 0.22, R * 0.2, R * 0.26, k * 0.25, 0, Math.PI * 2); c.fill();
+    c.fillStyle = "#ff1a1a"; c.shadowColor = "#ff0000"; c.shadowBlur = R * 0.25;
+    c.beginPath(); c.arc(cx + k * R * 0.3 + (Math.random() - 0.5) * R * 0.03, cy - R * 0.2, R * 0.055, 0, Math.PI * 2); c.fill();
+    c.shadowBlur = 0;
+    // 🩸 bloody tears running down from each eye
+    const tearLen = R * 0.55 * Math.min(1, (t - F) * 1.2);
+    c.fillStyle = "#9a0012";
+    c.fillRect(cx + k * R * 0.32 - R * 0.025, cy - R * 0.02, R * 0.05, tearLen);
+    c.beginPath(); c.arc(cx + k * R * 0.32, cy - R * 0.02 + tearLen, R * 0.035, 0, Math.PI * 2); c.fill();
+  }
+  // a HUGE screaming mouth full of sharp teeth (the teeth follow the edge of the mouth and stay inside it)
+  const mw = R * 0.55, mh = R * (0.27 + 0.05 * Math.sin(t * 40)), my = cy + R * 0.48;   // mouth centre and half-sizes
+  c.fillStyle = "#120006";
+  c.beginPath(); c.ellipse(cx, my, mw, mh, 0, 0, Math.PI * 2); c.fill();
+  c.save();
+  c.beginPath(); c.ellipse(cx, my, mw, mh, 0, 0, Math.PI * 2); c.clip();               // (nothing can poke out of the mouth)
+  c.fillStyle = "#f4ead0";
+  const n = 9, tw = mw / n;                                                           // tooth half-width
+  for (let i = 0; i < n; i++) {
+    const tx = cx - mw + tw + i * tw * 2;
+    const edge = mh * Math.sqrt(Math.max(0, 1 - ((tx - cx) / mw) ** 2));              // how far the mouth's edge is from its middle here
+    const len = edge * 0.55;
+    c.beginPath(); c.moveTo(tx - tw, my - edge - 2); c.lineTo(tx + tw, my - edge - 2); c.lineTo(tx, my - edge + len); c.fill();   // top teeth
+    c.beginPath(); c.moveTo(tx - tw, my + edge + 2); c.lineTo(tx + tw, my + edge + 2); c.lineTo(tx, my + edge - len); c.fill();   // bottom teeth
+  }
+  c.restore();
+  // 🩸 blood pouring down from the crown and out of the mouth
+  c.fillStyle = "#8a0010";
+  const grow = Math.min(1, (t - F) * 1.5);
+  for (let i = 0; i < 9; i++) {
+    const x0 = cx - R * 0.6 + i * R * 0.15, len = R * (0.25 + ((i * 37) % 10) / 14) * grow;
+    c.fillRect(x0, cy - R * 0.9, R * 0.05, len);
+    c.beginPath(); c.arc(x0 + R * 0.025, cy - R * 0.9 + len, R * 0.04, 0, Math.PI * 2); c.fill();
+  }
+  for (let i = 0; i < 5; i++) {
+    const x0 = cx - R * 0.35 + i * R * 0.17, len = R * (0.3 + ((i * 53) % 10) / 16) * grow, top = cy + R * 0.7;
+    c.fillRect(x0, top, R * 0.06, len);
+    c.beginPath(); c.arc(x0 + R * 0.03, top + len, R * 0.05, 0, Math.PI * 2); c.fill();
+  }
+  // the ADMIN crown, cracked and crooked
+  c.save(); c.translate(cx, cy - R * 0.95); c.rotate(-0.15);
+  c.fillStyle = "#d4a017"; c.shadowColor = "#ffcc33"; c.shadowBlur = R * 0.1;
+  const cw = R * 0.55, ch = R * 0.38;
+  c.beginPath(); c.moveTo(-cw, 0); c.lineTo(cw, 0); c.lineTo(cw, -ch); c.lineTo(cw * 0.5, -ch * 0.45); c.lineTo(0, -ch * 1.2); c.lineTo(-cw * 0.5, -ch * 0.45); c.lineTo(-cw, -ch); c.closePath(); c.fill();
+  c.shadowBlur = 0; c.restore();
+  c.restore();
+  // red flicker + static on top, and the word ADMIN glitching
+  if (Math.random() < 0.3) { c.fillStyle = "rgba(255,0,40,0.25)"; c.fillRect(0, 0, w, h); }
+  if (Math.random() < 0.5) drawStatic(c, w, h, 0.12);
+  if (Math.random() < 0.6) {
+    c.fillStyle = "#ff2a4a"; c.textAlign = "center"; c.textBaseline = "middle";
+    c.font = "900 " + Math.round(Math.min(w, h) * 0.11) + "px system-ui, sans-serif";
+    c.fillText(MP.adminScareText, w / 2 + (Math.random() - 0.5) * 20, h * 0.1 + (Math.random() - 0.5) * 10);
+  }
+}
+
+// ---------- 💀 STEP 4: DOWN & REVIVE ----------
+function mpAliveTeammates() { let n = 0; for (const k in mp.others) if (!mp.others[k].down) n++; return n; }
+function goDown(reason) {
+  state = "down";
+  unlockAch("mpDie");                                    // 🏆💀
+  mp.downT = MP.downSeconds; mp.reviveT = 0; mp.downReason = reason;
+  phoneUp = false; flashlightOn = false; flashPower = 0; recordingOn = false; crouching = false; gunHeld = false;
+  held.fwd = held.back = held.left = held.right = held.sprint = false;
+  document.body.classList.remove("scaring");
+  scareCv.classList.add("hidden");
+  $("phone").classList.add("down");
+  hideGunButtons();
+  setTalking(false);
+  $("downTitle").textContent = MP.downTitle;
+  $("downScreen").classList.remove("hidden");
+  mp.sendT = 0;                                          // (tell the team right away)
+}
+function mpDownTick(dt) {
+  mp.downT -= dt;
+  // a teammate (who's up) standing right next to you?
+  let helper = null;
+  for (const n in mp.others) { const o = mp.others[n]; if (!o.down && o.zone === myZone() && Math.hypot(o.x - player.x, o.y - player.y) < MP.reviveDistance) { helper = n; break; } }
+  mp.reviveT = helper ? mp.reviveT + dt : 0;
+  $("downText").textContent = helper ? MP.reviving.replace("{name}", helper) : MP.downText.replace("{s}", Math.max(0, Math.ceil(mp.downT)));
+  $("downBar").firstChild.style.width = (helper ? mp.reviveT / MP.reviveSeconds : 0) * 100 + "%";
+  if (helper && mp.reviveT >= MP.reviveSeconds) {        // ❤️ revived!
+    state = "playing";
+    $("downScreen").classList.add("hidden");
+    danger = 0; ghost.hunting = false; ghost.rushLeft = 0; placeGhostAway();
+    mp.safeT = MP.safeSeconds;
+    RT.send(mp.topic, "revived", { n: playerName(), by: helper });
+    showToast(MP.revived.replace("{name}", helper), 3);
+    playBeep(660, 0.1); setTimeout(() => playBeep(990, 0.2), 120);
+    return;
+  }
+  // nobody can save you: time's up, or every teammate is down too (or gone)
+  if (mp.downT <= 0 || mpAliveTeammates() === 0) {
+    mp.downWhy = mp.downT <= 0 ? MP.despawned : MP.lastOne;
+    gameOver(mp.downReason);
+  }
+}
+
+// Leaving the game (quit, died, won): leave the room too
+function mpEndGame() {
+  if (!mp.inGame) return;
+  mp.inGame = false; mp.others = {};
+  $("mpLeft").classList.add("hidden"); toggleChatPanel(false);
+  mp.god = false; $("adminPowers").classList.add("hidden"); $("btnAdminShow").classList.add("hidden");
+  const t = mp.topic, host = mp.isHost, code = mp.code;
+  if (t) { RT.send(t, "bye", { n: playerName() }); RT.leave(t); }
+  if (host && code) db("DELETE", "rooms?code=eq." + q(code)).catch(() => {});
+  clearInterval(mp.ping);
+  Object.assign(mp, { code: null, topic: null, host: null, isHost: false, people: {}, sawHost: false });
+}
+
 function leaveRoom(msg) {
   if (mp.topic) { if (mp.isHost) RT.send(mp.topic, "closed", {}); RT.leave(mp.topic); }
   if (mp.isHost && mp.code) db("DELETE", "rooms?code=eq." + q(mp.code)).catch(() => {});
@@ -2453,6 +3113,144 @@ function leaveRoom(msg) {
   $("mpMsg").textContent = msg || "";
   showRoomList();
 }
+
+// ---------- 🧍 CHARACTERS ----------
+const CH = S.characters, CHAR_KEY = "monstertube-progress-v3-character";
+function myChar() { const v = localStorage.getItem(CHAR_KEY); return v === null ? -1 : Number(v); }
+// Draw a person (used for teammates and on the character cards). look = [skin, hair, shirt, pants] colours.
+function drawPerson(c, x, groundY, H, look, o = {}) {
+  const [skin, hair, shirt, pants] = look, sc = H / 1.75, sw = o.swing || 0;
+  c.fillStyle = pants;                                                           // legs (they swing when walking)
+  c.fillRect(x - 0.13 * sc + sw, groundY - H * 0.47, 0.1 * sc, H * 0.47);
+  c.fillRect(x + 0.03 * sc - sw, groundY - H * 0.47, 0.1 * sc, H * 0.47);
+  c.fillStyle = o.victory ? (o.victoryColor || S.characters.victoryColor) : shirt;   // shirt (🏆 gold if you have the Victory Shirt)
+  c.beginPath(); c.roundRect(x - 0.21 * sc, groundY - H * 0.85, 0.42 * sc, H * 0.42, 0.07 * sc); c.fill();
+  c.fillRect(x - 0.29 * sc, groundY - H * 0.82, 0.09 * sc, H * 0.32);           // arms
+  c.fillRect(x + 0.2 * sc, groundY - H * 0.82, 0.09 * sc, H * 0.32);
+  if (o.victory) {                                                               // ⭐ a big star on the Victory Shirt
+    const sx = x, sy = groundY - H * 0.66, R = 0.11 * sc, r = R * 0.45;
+    c.fillStyle = S.characters.victoryStar;
+    c.beginPath();
+    for (let k = 0; k < 10; k++) { const ang = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? r : R; c.lineTo(sx + Math.cos(ang) * rr, sy + Math.sin(ang) * rr); }
+    c.closePath(); c.fill();
+  }
+  c.fillStyle = skin;                                                            // hands
+  c.fillRect(x - 0.29 * sc, groundY - H * 0.52, 0.09 * sc, 0.07 * sc);
+  c.fillRect(x + 0.2 * sc, groundY - H * 0.52, 0.09 * sc, 0.07 * sc);
+  c.beginPath(); c.arc(x, groundY - H * 0.92, 0.13 * sc, 0, Math.PI * 2); c.fill();   // head
+  c.fillStyle = hair;                                                            // hair
+  c.beginPath(); c.arc(x, groundY - H * 0.95, 0.135 * sc, Math.PI, 0); c.fill();
+  if (o.hat) {                                                                   // 🎩 a top hat with its number on it
+    const by = groundY - H * 0.97 - (o.crown ? 0.1 * sc : 0), hw = 0.12 * sc, hh = 0.2 * sc;   // (sits on top of the crown)
+    c.fillStyle = o.hat.color;
+    c.fillRect(x - hw * 1.6, by - 0.025 * sc, hw * 3.2, 0.04 * sc);              // brim
+    c.fillRect(x - hw, by - hh, hw * 2, hh);                                     // top
+    c.fillStyle = "#111";
+    c.fillRect(x - hw, by - 0.06 * sc, hw * 2, 0.025 * sc);                      // band
+    c.fillStyle = o.hat.textColor;
+    c.font = "bold " + Math.max(6, (o.hat.text.length > 1 ? 0.1 : 0.13) * sc) + "px system-ui, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
+    c.fillText(o.hat.text, x, by - hh * 0.62);
+  }
+  if (o.crown) {                                                                 // 👑 a golden crown worn around the head
+    const cy = groundY - H * 0.92 - 0.05 * sc, cw = 0.15 * sc, ch = 0.13 * sc;
+    c.save();
+    c.fillStyle = "#ffd23a"; c.shadowColor = "rgba(255,210,60,0.9)"; c.shadowBlur = Math.max(4, 0.08 * sc);
+    c.beginPath();
+    c.moveTo(x - cw, cy); c.lineTo(x + cw, cy);                       // the band…
+    c.lineTo(x + cw, cy - ch); c.lineTo(x + cw * 0.5, cy - ch * 0.45);  // …and 3 points
+    c.lineTo(x, cy - ch * 1.25); c.lineTo(x - cw * 0.5, cy - ch * 0.45);
+    c.lineTo(x - cw, cy - ch); c.closePath(); c.fill();
+    c.shadowBlur = 0; c.fillStyle = "#e8302a";                       // a red jewel
+    c.beginPath(); c.arc(x, cy - ch * 0.3, Math.max(1, 0.025 * sc), 0, Math.PI * 2); c.fill();
+    c.restore();
+  }
+  if (o.eyes) {                                                                  // 👀 glowing eyes (you can see them in the dark!)
+    c.save(); c.fillStyle = o.eyes; c.shadowColor = o.eyes; c.shadowBlur = Math.max(6, 0.15 * sc);
+    c.beginPath(); c.arc(x - 0.045 * sc, groundY - H * 0.92, Math.max(1.2, 0.02 * sc), 0, Math.PI * 2); c.arc(x + 0.045 * sc, groundY - H * 0.92, Math.max(1.2, 0.02 * sc), 0, Math.PI * 2); c.fill();
+    c.restore();
+  } else if (o.face) {                                                           // eyes (on the cards)
+    c.fillStyle = "#111";
+    c.beginPath(); c.arc(x - 0.045 * sc, groundY - H * 0.92, 0.015 * sc, 0, Math.PI * 2); c.arc(x + 0.045 * sc, groundY - H * 0.92, 0.015 * sc, 0, Math.PI * 2); c.fill();
+  }
+}
+// All the characters THIS player can pick (the normal 6, plus their secret one if their name matches)
+function charChoices(name) {
+  const list = CH.list.map((c, i) => ({ i, name: c[0], look: c.slice(1, 5), eyes: "" }));
+  CH.secret.forEach((c, k) => { if (c[0] === name) list.push({ i: CH.list.length + k, name: c[1], look: c.slice(2, 6), eyes: c[6] }); });
+  return list;
+}
+// What does a player look like? (a secret character only counts for its owner)
+function charOf(index, name) {
+  return charChoices(name).find(c => c.i === index) || charChoices("")[0];
+}
+// ADMIN and NIGHTMARE get their secret character right away (once; they can change it later)
+function giveSecretChar() {
+  const name = playerName(), key = CHAR_KEY + "-secret";
+  if (!name || localStorage.getItem(key) === name) return;
+  const k = CH.secret.findIndex(c => c[0] === name);
+  if (k < 0) return;
+  localStorage.setItem(key, name);
+  localStorage.setItem(CHAR_KEY, String(CH.list.length + k));
+  showToast(CH.secretGot.replace("{name}", CH.secret[k][1]), 4);
+}
+// 🏆 The Victory Shirt (👑 ADMIN always has a pink one)
+function hasVictory() { return !!progress.victory || playerName() === CH.crownName; }
+function victoryColorOf(name) { return name === CH.crownName ? CH.adminVictoryColor : CH.victoryColor; }
+// 🎩 Hats (only one at a time)
+function hatUnlocked(h) { return !!(progress.ach && progress.ach[h.need]); }
+function myHat() {                                   // the hat you're wearing (or null)
+  const id = localStorage.getItem(CHAR_KEY + "-hat");
+  const h = CH.hats.find(x => x.id === id);
+  return h && hatUnlocked(h) ? h : null;
+}
+function hatById(id) { return CH.hats.find(x => x.id === String(id)) || null; }
+function showHatButton() {
+  const row = $("hatRow"); row.textContent = "";
+  const worn = myHat();
+  for (const h of CH.hats) {
+    const b = document.createElement("button");
+    b.textContent = !hatUnlocked(h) ? h.locked : h.name + (worn === h ? CH.hatOnWord : CH.hatOffWord);
+    b.disabled = !hatUnlocked(h);
+    b.classList.toggle("picked", worn === h);
+    b.addEventListener("click", () => {
+      localStorage.setItem(CHAR_KEY + "-hat", worn === h ? "0" : h.id);   // (wearing this one takes the other one off)
+      askCharacter(afterChar);                                             // (redraw the cards)
+    });
+    row.appendChild(b);
+  }
+}
+let afterChar = null, charPick = 0;
+function askCharacter(then) {
+  afterChar = then;
+  charPick = Math.max(0, myChar());
+  giveSecretChar(); charPick = Math.max(0, myChar());
+  $("charTitle").textContent = CH.title;
+  $("charInfo").textContent = CH.info + (hasVictory() ? " " + CH.victoryInfo : "");
+  $("btnCharOk").textContent = CH.ok;
+  const grid = $("charGrid"); grid.textContent = "";
+  charChoices(playerName()).forEach(({ i, name, look, eyes }) => {
+    const b = document.createElement("button");
+    const cv = document.createElement("canvas"); cv.width = 120; cv.height = 160;
+    const g = cv.getContext("2d");
+    g.fillStyle = "#1c1c24"; g.fillRect(0, 0, 120, 160);
+    drawPerson(g, 60, 154, 112, look, { face: true, eyes, hat: myHat(), victory: hasVictory(), victoryColor: victoryColorOf(playerName()), crown: playerName() === CH.crownName });
+    const label = document.createElement("span"); label.textContent = name;
+    b.append(cv, label);
+    b.classList.toggle("picked", i === charPick);
+    b.addEventListener("click", () => { charPick = i; for (const k of grid.children) k.classList.remove("picked"); b.classList.add("picked"); });
+    grid.appendChild(b);
+  });
+  showHatButton();
+  $("charScreen").classList.remove("hidden");
+}
+$("btnCharOk").addEventListener("click", () => {
+  localStorage.setItem(CHAR_KEY, String(charPick));
+  $("charScreen").classList.add("hidden");
+  const then = afterChar; afterChar = null;
+  if (then) then();
+});
+$("btnChar").textContent = CH.button;
+$("btnChar").addEventListener("click", () => askCharacter(null));
 
 // ---------- 👤 PLAYER NAME (chosen once, kept forever on this device) ----------
 let nameSure = false, afterName = null;
@@ -2657,18 +3455,23 @@ function refreshModeButtons() {
     $("btnHard").querySelector("span").textContent = S.text.lockIcon + S.text.hardButton;
     $("btnHard").querySelector("small").textContent = S.text.computerOnly;
   }
-  // ⏱ ♾ the two extra modes show up once you've beaten Normal
-  $("extraModes").classList.toggle("hidden", !progress.normal);
+  // ⏱ ♾ the two extra modes show up once you've finished the tutorial
+  $("extraModes").classList.toggle("hidden", !modesOpen().easy);
   $("btnSpeedrun").querySelector("span").textContent = S.speedrun.button;
   $("btnSpeedrun").querySelector("small").textContent = S.speedrun.info;
   $("btnEndless").querySelector("span").textContent = S.endless.button;
   $("btnEndless").querySelector("small").textContent = S.endless.info + "\n" + S.endless.bestLabel + progress.best.endless.toLocaleString() + S.endless.subsWord;
-  // 👥 Multiplayer: shown once the leaderboard is set up; unlocked after you beat Easy
+  // 👥 Multiplayer: shown once the leaderboard is set up; unlocked after you finish the tutorial
+  const mpUnlocked = modesOpen().easy;
   $("btnMulti").classList.toggle("hidden", !(MP.on && lbReady()));
-  $("btnMulti").classList.toggle("locked", !progress.easy);
-  $("btnMulti").querySelector("span").textContent = progress.easy ? MP.button : MP.locked;
-  $("btnMulti").querySelector("small").textContent = progress.easy ? MP.info : MP.lockedInfo;
+  $("btnMulti").classList.toggle("locked", !mpUnlocked);
+  $("btnMulti").querySelector("span").textContent = mpUnlocked ? MP.button : MP.locked;
+  $("btnMulti").querySelector("small").textContent = mpUnlocked ? MP.info : MP.lockedInfo;
   $("btnFriends").classList.toggle("hidden", !lbReady());
+  if ($("btnChatToggle")) refreshChatToggle();
+  // 🏆 Achievements stay hidden until you beat Easy
+  $("btnAch").classList.toggle("hidden", !progress.easy);
+  if (!progress.easy) $("achBox").classList.add("hidden");
   // 💡 coin hints: each one goes away as soon as you have that coin
   const showEasyHint = !open.normal && !progress.coins.normal;
   const showNormalHint = open.normal && !progress.coins.hard;
@@ -2683,6 +3486,12 @@ function modesOpen() {
 }
 // You beat a mode by giving Dr. Voss both legs
 function beatMode() {
+  if (mp.inGame && playMode === "story") {                       // 🏆🤝 beat a level with your team
+    unlockAch("mpWin");
+    if (!hasVictory()) setTimeout(() => showToast(S.characters.victoryGot, 4), 500);
+    progress.victory = true; saveProgress();                      // 🏆 the Victory Shirt
+  }
+  if (mp.inGame) mpEndGame();                                     // 👥 you beat it: you leave the room (back to the menu after)
   progress[mode] = true;
   unlockAch(mode);                                 // 🏆 beat Easy / Normal / Hard
   saveProgress();
@@ -2793,14 +3602,15 @@ function insideHospital(x, y, margin) {
   return hospital !== null && x > hospital.x0 - margin && x < hospital.x1 + margin && y > hospital.y0 - margin && y < hospital.y1 + margin;
 }
 
-function spawnHospital() {
-  const a = player.angle * DEG, d = S.hospital.spawnDistance;
-  const cx = player.x + Math.cos(a) * d, cy = player.y + Math.sin(a) * d;
+function spawnHospital(at) {
+  const P = at || player;                        // (in 👥 Multiplayer it appears in front of the leader, for everyone)
+  const a = P.angle * DEG, d = S.hospital.spawnDistance;
+  const cx = P.x + Math.cos(a) * d, cy = P.y + Math.sin(a) * d;
   const W = S.hospital.width, D = S.hospital.depth;
   const x0 = cx - W / 2, x1 = cx + W / 2, y0 = cy - D / 2, y1 = cy + D / 2;
 
   // The front (with the door) faces you
-  const toX = player.x - cx, toY = player.y - cy;
+  const toX = P.x - cx, toY = P.y - cy;
   let front;
   if (Math.abs(toX) / W > Math.abs(toY) / D) front = toX > 0 ? "east" : "west";
   else front = toY > 0 ? "south" : "north";
@@ -3123,45 +3933,56 @@ function updateSpider(dt, walking) {
     if (spider.down <= 0) { spider.down = 0; spider.mode = "wander"; spider.timer = 0; pickSpiderTarget(); if (inCave) showToast(S.text.spiderUp, 2); }
     return;
   }
-  const noisy = inCave && (walking || landedNoise) && !crouching;   // crouching is silent
+  const noisy = inCave && (walking || landedNoise) && !crouching && !mp.god;   // crouching is silent (and 🛡 invisible ADMIN too)
   const dist = Math.hypot(player.x - spider.x, player.y - spider.y);
   const hard = mode === "hard";
   if (inCave && dist < SP.touchDistance) { startScare("spider"); return; }   // touch it = jump scare (every mode)
+  // 👥 who is it after? (you, or in Multiplayer maybe a teammate in the cave)
+  const buddy = mp.inGame && spider.target && spider.target !== playerName() ? mp.others[spider.target] : null;
+  const tgt = buddy && buddy.zone === "cave" ? buddy : player;
+  const tgtNoisy = tgt === player ? noisy : !!(tgt.moving && !tgt.crouch);
+  const tdist = Math.hypot(tgt.x - spider.x, tgt.y - spider.y);
 
   if (spider.mode === "wander") {
     if (moveSpiderToward(spider.tx, spider.ty, SP.wanderSpeed, dt) < 0.5) pickSpiderTarget();
-    if (noisy && dist < SP.hearDistance) {
+    let heard = noisy && dist < SP.hearDistance ? playerName() : null;
+    if (!heard && mp.inGame) for (const n in mp.others) {                 // 👥 it hears teammates walking too
+      const o = mp.others[n];
+      if (o.zone === "cave" && o.moving && !o.crouch && Math.hypot(o.x - spider.x, o.y - spider.y) < SP.hearDistance) { heard = n; break; }
+    }
+    if (heard) {
       spider.mode = "charge";
+      spider.target = heard;
       spider.timer = 0;
-      showToast(S.text.spiderHeard, 2);
+      if (heard === playerName()) showToast(S.text.spiderHeard, 2);
     }
   } else if (spider.mode === "charge") {
-    moveSpiderToward(player.x, player.y, SP.chargeSpeed, dt);
+    moveSpiderToward(tgt.x, tgt.y, SP.chargeSpeed, dt);
     // its legs skitter as it runs (you can hear it coming)
     spider.skitter -= dt;
     if (spider.skitter <= 0) { spider.skitter = 0.07; playSkitter(); }
     if (hard) {
-      if (dist < SP.hardStopDistance) {        // it stops right in front of you… and waits
+      if (tdist < SP.hardStopDistance) {        // it stops right in front of you… and waits
         spider.mode = "waiting";
         spider.timer = SP.hardWaitSeconds;
       }
     } else {
       if (dist < SP.touchDistance) { startScare("spider"); return; }
       // stop moving (or crouch) and it loses you
-      spider.timer = noisy ? 0 : spider.timer + dt;
+      spider.timer = tgtNoisy ? 0 : spider.timer + dt;
       if (spider.timer > SP.loseTrackSeconds) { spider.mode = "wander"; pickSpiderTarget(); }
     }
     if (!inCave) { spider.mode = "wander"; pickSpiderTarget(); }
   } else if (spider.mode === "waiting") {
     spider.moving = false;
     spider.timer -= dt;
-    if (walking) { startScare("spider"); return; }   // you moved…
+    if (walking && tgt === player) { startScare("spider"); return; }   // you moved…
     if (spider.timer <= 0) {
       spider.mode = "leaving";
       spider.timer = SP.leaveSeconds;
       const bb = hospital.bb;                         // walk away to the far side
-      spider.tx = player.x < (bb.x0 + bb.x1) / 2 ? bb.x1 - 3 : bb.x0 + 3;
-      spider.ty = player.y < (bb.y0 + bb.y1) / 2 ? bb.y1 - 3 : bb.y0 + 3;
+      spider.tx = tgt.x < (bb.x0 + bb.x1) / 2 ? bb.x1 - 3 : bb.x0 + 3;
+      spider.ty = tgt.y < (bb.y0 + bb.y1) / 2 ? bb.y1 - 3 : bb.y0 + 3;
       showToast(S.text.spiderLeaves, 2);
     }
   } else if (spider.mode === "leaving") {
@@ -3225,7 +4046,7 @@ function updateZombie(dt) {
   if (!hospital || !S.zombie.on) return;
   if (tut.on) { zombie.walkT += dt * 0.3; return; }   // 🎓 practice zombie: just stands there
   const inCave = player.level === 0;
-  if (inCave && !wasInCave) spawnZombie();          // every time you go down the ladder
+  if (inCave && !wasInCave && !mpOthersInCave()) spawnZombie();   // every time you go down the ladder (unless a teammate is already down there)
   wasInCave = inCave;
   if (!inCave) return;
   for (const z of activeZombies()) { if (moveOneZombie(z, dt)) return; }
@@ -3239,11 +4060,17 @@ function moveOneZombie(zombie, dt) {
     if (zombie.down <= 0) { zombie.down = 0; showToast(S.text.zombieUp, 2); zombieGroan(Z.groanVolume, 0); }
     return false;
   }
-  // shuffle straight at you
-  const dx = player.x - zombie.x, dy = player.y - zombie.y, d = Math.hypot(dx, dy);
-  const step = Math.min(d, S.player.moveSpeed * Z.speedOfPlayer * (Z.speedByMode[mode] || 1) * dt);
-  if (d > 0.01) { zombie.x += (dx / d) * step; zombie.y += (dy / d) * step; }
+  // shuffle straight at you (👥 or at the closest teammate in the cave)
+  let goX = player.x, goY = player.y, goD = mp.god ? Infinity : Math.hypot(player.x - zombie.x, player.y - zombie.y);   // (🛡 it can't see invisible ADMIN)
+  if (mp.inGame) for (const n in mp.others) {
+    const o = mp.others[n], od = Math.hypot(o.x - zombie.x, o.y - zombie.y);
+    if (o.zone === "cave" && od < goD) { goX = o.x; goY = o.y; goD = od; }
+  }
+  const gx = goX - zombie.x, gy = goY - zombie.y;
+  const step = Math.min(goD, S.player.moveSpeed * Z.speedOfPlayer * (Z.speedByMode[mode] || 1) * dt);
+  if (goD > 0.01) { zombie.x += (gx / goD) * step; zombie.y += (gy / goD) * step; }
   zombie.walkT += dt;
+  const dx = player.x - zombie.x, dy = player.y - zombie.y, d = Math.hypot(dx, dy);
   if (d < Z.touchDistance) { startScare("zombie"); return true; }
   // groans, louder when it's close (and from its side: left or right ear)
   if (d < Z.groanDistance) {
@@ -3324,11 +4151,13 @@ function shootGun() {
   if (hit === spider) {
     const downFor = S.spider.gunDownByMode[mode] || S.spider.gunDownByMode.normal;
     spider.down = downFor; spider.mode = "wander"; spider.moving = false;
+    if (mp.inGame) RT.send(mp.topic, "hit", { s: downFor });          // 👥 tell the team
     showToast(S.text.gunHitSpider.replace("{down}", downFor) + S.text.bulletsLeft + bullets, 3.5);
     sfxTone("sawtooth", 1600, 400, 0.4, 0.2);                       // it SHRIEKS
     setTimeout(() => sfxNoise("lowpass", 400, 80, 0.4, 0.5), 250);   // THUD
   } else if (hit) {
     hit.down = S.zombie.downSeconds;
+    if (mp.inGame) RT.send(mp.topic, "hit", { z: zombies.indexOf(hit), down: S.zombie.downSeconds });   // 👥
     showToast(S.text.gunHit.replace("{down}", S.zombie.downSeconds) + S.text.bulletsLeft + bullets, 3.5);
     setTimeout(() => sfxNoise("lowpass", 300, 80, 0.4, 0.5), 250);   // THUD (it hits the ground)
   } else {
@@ -3426,7 +4255,8 @@ function getChunk(cx, cy) {
       shade: 0.75 + rand() * 0.5,
       layers: 6 + Math.floor(rand() * 4),
       spread: 1.4 + rand() * 1.4,
-      branches, barkLines
+      branches, barkLines,
+      blood: !pine && makeRandom(Math.floor(x * 977 + y * 331))() < S.forest.bloodChance
     });
   }
   for (let i = 0; i < S.forest.bushesPerChunk; i++) {
@@ -3441,7 +4271,9 @@ function getChunk(cx, cy) {
   }
   for (let i = 0; i < S.forest.groundBitsPerChunk; i++) {
     const [x, y] = spot();
-    ch.groundBits.push({ x, y, kind: rand() < 0.6 ? "grass" : "leaf", tone: 0.6 + rand() * 0.6, tilt: rand() * 2 - 1 });
+    const roll = rand();
+    ch.groundBits.push({ x, y, kind: roll < 0.5 ? "grass" : roll < 0.85 ? "leaf" : "twig", tone: 0.6 + rand() * 0.6, tilt: rand() * 2 - 1,
+      leafColor: [[70, 48, 30], [86, 58, 28], [58, 40, 28], [74, 62, 34]][Math.floor(rand() * 4)] });
   }
   if (hospital) ch.things = ch.things.filter((t) => !insideHospital(t.x, t.y, 2));
   chunks.set(key, ch);
@@ -3788,7 +4620,9 @@ function playShriek() {
 // ==========================================================
 function update(dt) {
   if (state === "intro") return;     // waiting for "Tap to begin"
-  if (playMode === "speedrun" && runStarted && !runDone && ["playing", "hatchCut", "gunCut", "finale", "filmCut"].includes(state)) runTime += dt;
+  if (state === "down") { mpDownTick(dt); return; }   // 💀 lying on the ground (👥 Multiplayer)
+  if (mp.safeT > 0) mp.safeT -= dt;
+  if (playMode === "speedrun" && runStarted && !runDone && state === "playing") runTime += dt;   // ⏱ (cutscenes don't count!)
   if (state === "filmCut") {
     filmT += dt;
     if (filmT >= S.chase.filmCutSeconds) startWin();
@@ -3862,6 +4696,10 @@ function update(dt) {
   if (state === "playing") {
     updatePlaying(dt);
     if (tut.on && state === "playing") updateTutorial(dt);
+  } else if (state === "scare" && scare.kind === "admin") {    // 👑⚡ zapped by ADMIN
+    scare.t += dt;
+    if (!scare.shrieked && scare.t >= MP.adminScareDark) { scare.shrieked = true; playShriek(); }
+    if (scare.t >= MP.adminScareSeconds) gameOver("admin");
   } else if (state === "scare" && scare.kind === "grinner") {
     scare.t += dt;
     if (scare.t >= S.grinScare.seconds) gameOver("grinner");
@@ -4068,10 +4906,12 @@ function updatePlaying(dt) {
       uploadTimer = 0;
       pendingClips--;
       subscribers += S.clip.subscribers;
+      if (mp.inGame) RT.send(mp.topic, "subs", { n: playerName(), add: S.clip.subscribers });   // 👥 the team shares one subs count
       if (playMode === "endless" && subscribers >= S.achievements.endlessSubs) unlockAch("subs");   // 🏆
       if (playMode === "endless" && subscribers >= S.achievements.endlessSubs2) unlockAch("subs2");  // 🏆🤯
       showToast(S.text.uploaded + S.clip.subscribers + S.text.subsLabel, 2.5);
-      if (!hospital && playMode !== "endless" && subscribers >= S.hospital.spawnAtSubscribers[mode]) spawnHospital();   // (never in Endless)
+      if (mp.inGame) mpMaybeHospital();
+      else if (!hospital && playMode !== "endless" && subscribers >= S.hospital.spawnAtSubscribers[mode]) spawnHospital();   // (never in Endless)
       playBeep(660, 0.1);
       setTimeout(() => playBeep(990, 0.15), 110);
     }
@@ -4175,7 +5015,7 @@ function updatePlaying(dt) {
   }
 
   // 7e2. THE DAVE ROOM: touch the back wall of the second floor… and you're teleported into a secret room!
-  if (hospital && S.daveRoom.on && mode === "easy" && !finale && player.level === 2 && !onStairs && inHospitalNow()) {   // (Easy only!)
+  if (hospital && S.daveRoom.on && mode === "easy" && playMode !== "speedrun" && !finale && player.level === 2 && !onStairs && inHospitalNow()) {   // (Easy only!)
     const seg = hospital.segments.find((sg) => sg.hasDoor);
     if (hospital.backDepth === undefined) {                  // how far the back wall is from the front door
       hospital.backDepth = Math.max(...hospital.wallLines.flatMap((l) => [(l[0] - hospital.doorX) * -seg.nx + (l[1] - hospital.doorY) * -seg.ny, (l[2] - hospital.doorX) * -seg.nx + (l[3] - hospital.doorY) * -seg.ny]));
@@ -4210,8 +5050,11 @@ function updatePlaying(dt) {
   if (finale === "chase") updateChase(dt, walk !== 0);
   else if (finale === "mash") updateMash(dt);
   else {
-    updateSpider(dt, walk !== 0);
-    if (state === "playing") updateZombie(dt);          // 🧟
+    if (mp.inGame && !mpCaveBoss()) mpFollowMonsters(dt, walk !== 0);   // 👥 a teammate is in charge of the cave monsters
+    else {
+      updateSpider(dt, walk !== 0);
+      if (state === "playing") updateZombie(dt);          // 🧟
+    }
     if (state === "playing") updateGuns();               // 🔫
   }
   if (state !== "playing") return;
@@ -4468,8 +5311,8 @@ function startGame(chosenMode, kind = "story") {
   document.body.classList.toggle("endlessMode", kind === "endless");
   $("runClock").classList.toggle("hidden", kind === "story");
   $("speedScreen").classList.add("hidden");
-  if ((mode === "normal" && !progress.easy) || (mode === "hard" && !progress.normal)) return;   // still locked
-  if (mode === "easy" && kind === "story" && !wantTutorial && !modesOpen().easy) return;      // 🎓 Easy is locked until you finish the tutorial
+  if (!mp.inGame && kind === "story" && ((mode === "normal" && !progress.easy) || (mode === "hard" && !progress.normal))) return;   // still locked (in 👥 Multiplayer the room maker decides)
+  if (!mp.inGame && mode === "easy" && kind === "story" && !wantTutorial && !modesOpen().easy) return;      // 🎓 Easy is locked until you finish the tutorial
   monsterSpeed = S.difficulty[mode];
   document.body.dataset.sprint = S.sprintByMode[mode];   // shows/hides the sprint bar and button
   document.body.dataset.crouch = S.crouchByMode[mode] ? "yes" : "no";
@@ -4636,6 +5479,8 @@ function hideGunButtons() {
   $("btnFire").classList.add("hidden");
 }
 function exitToMenu() {
+  mpEndGame();                        // 👥 (leave the multiplayer room)
+  $("downScreen").classList.add("hidden");
   endMash();
   $("runClock").classList.add("hidden"); document.body.classList.remove("extraHud", "endlessMode");
   if (playMode === "endless" && subscribers > progress.best.endless) { progress.best.endless = subscribers; saveProgress(); }
@@ -4719,6 +5564,7 @@ function vossLine(txt) {
 function vossSays(name) { if (S.vossVoice.on) playVoice(name, S.vossVoice.volume); }
 
 function startScare(kind = "ghost") {
+  if (mp.inGame && (mp.safeT > 0 || mp.god) && kind !== "admin") return;   // 👥 (just revived, or 🛡 ADMIN is invisible)
   setTalking(false);
   state = "scare";
   scare = { t: 0, shrieked: false, kind };
@@ -4741,6 +5587,8 @@ function startScare(kind = "ghost") {
 }
 
 function gameOver(reason) {
+  // 👥 Multiplayer: if a teammate is still up, you fall down instead (they can revive you)
+  if (mp.inGame && !mp.downWhy && !finale && ["ghost", "spider", "zombie"].includes(reason) && mpAliveTeammates() > 0) { goDown(reason); return; }
   state = "caught";
   phoneUp = false;
   flashlightOn = false;
@@ -4770,6 +5618,8 @@ function gameOver(reason) {
     if (progress.deaths >= S.achievements.deaths2) unlockAch("die50");
   }
   // When you die you go straight back to the menu
+  if (mp.inGame && progress.victory && playerName() !== S.characters.crownName) { progress.victory = false; saveProgress(); setTimeout(() => showToast(S.characters.victoryLost, 4), 4200); }   // 😢 lost the Victory Shirt
+  if (mp.inGame) { unlockAch("mpDie"); $("downScreen").classList.add("hidden"); showToast(mp.downWhy || MP.lastOne, 4); mp.downWhy = ""; mpEndGame(); }   // 👥
   state = "start";
   refreshModeButtons();
   $("startScreen").classList.remove("hidden");
@@ -4941,8 +5791,9 @@ for (const [id, kind] of [["btnMobile", "mobile"], ["btnComputer", "computer"]])
     deviceKind = kind;
     document.body.dataset.device = kind;
     refreshModeButtons();
-    if (!playerName()) askName(startCutscene);   // 👤 first time ever: choose your player name
-    else startCutscene();
+    const pickChar = () => { giveSecretChar(); if (myChar() < 0) askCharacter(startCutscene); else startCutscene(); };   // 🧍 first time: pick a character
+    if (!playerName()) askName(pickChar);   // 👤 first time ever: choose your player name
+    else pickChar();
   });
 }
 $("btnCatch").addEventListener("click", catchKnife);
@@ -4965,7 +5816,7 @@ $("btnStartOver").addEventListener("click", () => {
   btn.textContent = S.text.startOverButton;
   progress = { easy: false, normal: false, hard: false, cp: { easy: 0, normal: 0, hard: 0 }, coins: { normal: false, hard: false },
                best: { speedrun: { easy: null, normal: null, hard: null }, endless: 0 },
-               ach: progress.ach || {}, deaths: progress.deaths || 0 };   // 🏆 (your achievements and death count are kept)
+               ach: progress.ach || {}, deaths: progress.deaths || 0, victory: !!progress.victory };   // 🏆 (your achievements and death count are kept)
   saveProgress();
   refreshModeButtons();
   mode = "normal";
@@ -4979,8 +5830,9 @@ $("btnStartOver").addEventListener("click", () => {
 });
 $("btnDriveYes").addEventListener("click", driveAway);
 $("btnDriveNo").addEventListener("click", () => { $("drivePrompt").classList.add("hidden"); state = "playing"; });
-$("btnEndRestart").addEventListener("click", () => { $("endScreen").classList.add("hidden"); startGame(); });
+$("btnEndRestart").addEventListener("click", () => { mpEndGame(); $("endScreen").classList.add("hidden"); startGame(); });
 $("btnEndMenu").addEventListener("click", () => {
+  mpEndGame();
   refreshModeButtons();
   $("endScreen").classList.add("hidden");
   $("startScreen").classList.remove("hidden");
@@ -5226,7 +6078,9 @@ function shade(base, light, fogAmt, fog) {
 
 // 🪟 See-through windows: the outside world is drawn into this hidden canvas, then shown through the windows
 const winCv = document.createElement("canvas"), winCtx = winCv.getContext("2d");
+let windTime = 0;     // 🌬 (the clock the trees sway with)
 function renderScene(c, w, h, o) {
+  windTime = o.time || 0;
   const horizon = h * 0.5 + (o.bob || 0);
   const focal = (w / 2) / Math.tan((o.fov / 2) * DEG);
   const a = player.angle * DEG, fx = Math.cos(a), fy = Math.sin(a);
@@ -5305,13 +6159,32 @@ function renderScene(c, w, h, o) {
       halo.addColorStop(1, "rgba(170,185,215,0)");
       c.fillStyle = halo;
       c.fillRect(mx - mr * 8, my - mr * 8, mr * 16, mr * 16);
-      c.fillStyle = "#d4dae6";
+      // a round, shaded moon with dark "seas" and craters
+      const mg = c.createRadialGradient(mx - mr * 0.35, my - mr * 0.35, mr * 0.1, mx, my, mr);
+      mg.addColorStop(0, "#f1f3f8"); mg.addColorStop(0.75, "#cfd5e0"); mg.addColorStop(1, "#9aa3b4");
+      c.fillStyle = mg;
+      c.beginPath(); c.arc(mx, my, mr, 0, Math.PI * 2); c.fill();
+      c.save(); c.beginPath(); c.arc(mx, my, mr, 0, Math.PI * 2); c.clip();
+      c.fillStyle = "rgba(110,120,140,0.35)";
+      for (const [cx2, cy2, cr] of [[-0.3, -0.2, 0.32], [0.25, 0.15, 0.26], [-0.05, 0.45, 0.2], [0.45, -0.35, 0.14], [-0.55, 0.3, 0.12], [0.1, -0.5, 0.1]]) {
+        c.beginPath(); c.arc(mx + cx2 * mr, my + cy2 * mr, cr * mr, 0, Math.PI * 2); c.fill();
+      }
+      c.restore();
+    }
+
+    // ☁ Dark clouds drifting across the sky (lit up at the edges when they pass the moon)
+    const F2 = S.forest;
+    for (let k = 0; k < F2.clouds; k++) {
+      const ca = (k * 360 / F2.clouds + o.time * F2.cloudSpeed * (0.7 + (k % 3) * 0.2)) % 360;
+      const rel = angleDiff(ca, player.angle);
+      if (Math.abs(rel) > o.fov / 2 + 30) continue;
+      const cx3 = w / 2 + Math.tan(clamp(rel, -80, 80) * DEG) * focal, cy3 = horizon * (0.18 + (k % 4) * 0.12);
+      const cw3 = w * (0.18 + (k % 3) * 0.07), ch3 = cw3 * 0.22;
+      const nearMoon = Math.max(0, 1 - Math.abs(angleDiff(ca, F2.moonAngle)) / 25);
+      c.fillStyle = `rgba(${18 + nearMoon * 50},${22 + nearMoon * 55},${32 + nearMoon * 65},${0.55 + nearMoon * 0.2})`;
       c.beginPath();
-      c.arc(mx, my, mr, 0, Math.PI * 2);
+      for (let j = 0; j < 5; j++) c.ellipse(cx3 + (j - 2) * cw3 * 0.22, cy3 + Math.sin(j * 2.3 + k) * ch3 * 0.3, cw3 * 0.25, ch3 * (0.7 + (j % 2) * 0.4), 0, 0, Math.PI * 2);
       c.fill();
-      c.fillStyle = "rgba(120,130,150,0.35)";
-      c.beginPath(); c.arc(mx - mr * 0.3, my - mr * 0.2, mr * 0.25, 0, Math.PI * 2); c.fill();
-      c.beginPath(); c.arc(mx + mr * 0.35, my + mr * 0.3, mr * 0.18, 0, Math.PI * 2); c.fill();
     }
 
     // Ground: misty far away, dark dirt up close
@@ -5319,7 +6192,8 @@ function renderScene(c, w, h, o) {
     const ground = c.createLinearGradient(0, horizon, 0, h);
     ground.addColorStop(0, fogCss);
     ground.addColorStop(0.12, `rgb(${Math.round(14 * gl)},${Math.round(15 * gl)},${Math.round(13 * gl)})`);
-    ground.addColorStop(1, `rgb(${Math.round(34 * gl)},${Math.round(30 * gl)},${Math.round(24 * gl)})`);
+    ground.addColorStop(0.5, `rgb(${Math.round(24 * gl)},${Math.round(22 * gl)},${Math.round(17 * gl)})`);
+    ground.addColorStop(1, `rgb(${Math.round(38 * gl)},${Math.round(31 * gl)},${Math.round(22 * gl)})`);
     c.fillStyle = ground;
     c.fillRect(0, horizon, w, h - horizon);
   }
@@ -5760,11 +6634,15 @@ function renderScene(c, w, h, o) {
 
   // The huge cave spider. look = "glow" (Easy), "hidden" (Normal), "dark" (Hard)
   function drawSpider(it, groundY, light, fa) {
-    const sc = it.sc, x = it.sx, S2 = S.spider.size * sc;
+    const sc = it.sc, x = it.sx, S2 = S.spider.size * sc, SP = S.spider;
     const look = finale === "chase" ? (mode === "easy" ? "glow" : "dark") : S.spiderLookByMode[mode];
     const t = o.time, walkAnim = spider.moving ? t * 14 : spider.down > 0 ? t * 22 : 0;   // (legs kick when it's on its back)
-    const body = look === "glow" ? shade([46, 24, 20], 1.1, fa * 0.4, fog)
-               : look === "dark" ? shade([22, 18, 16], light * 0.5, fa, fog) : "rgba(4,3,3,0.92)";
+    const hidden = look === "hidden";
+    // colours: a hairy brown tarantula (or a black shape on Normal, where you can't really see it)
+    const lit = look === "glow" ? 1.15 : light * 0.75, fA = look === "glow" ? fa * 0.4 : fa;
+    const col = (rgb, k) => hidden ? "rgba(4,3,3,0.92)" : shade(rgb, lit * k, fA, fog);
+    const body = col(SP.bodyColor, 1), bodyDark = col(SP.bodyColor, 0.45), bodyLight = col(SP.bodyColor, 1.7);
+    const band = col(SP.bandColor, 1), hairCol = hidden ? "rgba(4,3,3,0.9)" : col(SP.hairColor, 1);
     c.save();
     if (spider.down > 0) {                                  // 🔫 flipped on its back: draw it upside down, legs in the air
       const flip = Math.min(1, spider.down > 1 ? 1 : spider.down);   // (rolls back over in the last second)
@@ -5772,105 +6650,147 @@ function renderScene(c, w, h, o) {
       c.translate(x, py); c.rotate(Math.PI * flip); c.translate(-x, -py);
       c.translate(0, -S2 * 0.4 * flip);                     // (so its back sits on the floor)
     }
-    if (look === "glow") { c.shadowColor = "rgba(255,60,40,0.85)"; c.shadowBlur = Math.max(12, S2 * 0.15); }
-    c.strokeStyle = body;
-    c.fillStyle = body;
-    c.lineCap = "round";
-    // 8 legs: up to a high knee, then down to the floor
-    for (const side of [-1, 1]) {
-      for (let i = 0; i < 4; i++) {
+    if (look === "glow") { c.shadowColor = "rgba(255,60,40,0.6)"; c.shadowBlur = Math.max(10, S2 * 0.1); }
+    c.lineCap = "round"; c.lineJoin = "round";
+    // a dark shadow on the ground under it
+    if (!hidden) { c.fillStyle = "rgba(0,0,0,0.45)"; c.beginPath(); c.ellipse(x, groundY, S2 * 1.6, S2 * 0.18, 0, 0, Math.PI * 2); c.fill(); }
+
+    // 🦵 8 jointed legs: thick at the body, thinner at the tip, with pale bands at each joint.
+    // The back legs are drawn first (darker, they're further away), the front ones last.
+    for (const i of [3, 0, 2, 1]) {
+      for (const side of [-1, 1]) {
         const lift = Math.max(0, Math.sin(walkAnim + i * 1.6 + (side > 0 ? 0.8 : 0))) * S2 * 0.12;
-        const hipX = x + side * S2 * 0.25, hipY = groundY - S2 * 0.55;
+        const hipX = x + side * S2 * 0.22, hipY = groundY - S2 * (0.5 + i * 0.03);
         const kneeX = x + side * S2 * (0.7 + i * 0.22), kneeY = groundY - S2 * (1.05 + (i === 1 || i === 2 ? 0.1 : 0)) - lift;
         const footX = x + side * S2 * (0.9 + i * 0.38), footY = groundY - lift * 0.4;
-        c.lineWidth = Math.max(2, S2 * 0.07);
-        c.beginPath();
-        c.moveTo(hipX, hipY);
-        c.lineTo(kneeX, kneeY);
-        c.lineTo(footX, footY);
-        c.stroke();
-        c.lineWidth = Math.max(1, S2 * 0.01);            // lots of hairs on both parts of the leg
-        const nH = S.spider.legHairs;
-        for (let k = 1; k < nH; k++) {
-          const f = k / nH, upper = f < 0.4, ff = upper ? f / 0.4 : (f - 0.4) / 0.6;
-          const hx = upper ? lerp(hipX, kneeX, ff) : lerp(kneeX, footX, ff);
-          const hy = upper ? lerp(hipY, kneeY, ff) : lerp(kneeY, footY, ff);
-          const len = S2 * (0.035 + ((k * 7 + i * 3) % 5) * 0.008);
-          for (const up of [-1, 1]) {
-            c.beginPath();
-            c.moveTo(hx, hy);
-            c.lineTo(hx + side * len * 0.8, hy + up * len);
-            c.stroke();
+        const ankX = lerp(kneeX, footX, 0.5) + side * S2 * 0.06, ankY = lerp(kneeY, footY, 0.45);
+        const dim = i === 3 || i === 0 ? 0.75 : 1;                       // far legs a bit darker
+        const segs = [[hipX, hipY, kneeX, kneeY, 0.085], [kneeX, kneeY, ankX, ankY, 0.065], [ankX, ankY, footX, footY, 0.04]];
+        for (const [x1, y1, x2, y2, wd] of segs) {
+          c.strokeStyle = hidden ? body : col(SP.bodyColor, dim * 0.8);
+          c.lineWidth = Math.max(1.5, S2 * wd);
+          c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke();
+          if (!hidden && S2 * wd > 4) {                                   // a lighter top edge = the leg looks round
+            c.strokeStyle = col(SP.bodyColor, dim * 1.5); c.lineWidth = Math.max(1, S2 * wd * 0.3);
+            c.beginPath(); c.moveTo(x1, y1 - S2 * wd * 0.25); c.lineTo(x2, y2 - S2 * wd * 0.25); c.stroke();
           }
         }
-      }
-    }
-    // big hairy abdomen behind, head in front
-    c.beginPath();
-    c.ellipse(x, groundY - S2 * 0.95, S2 * 0.62, S2 * 0.5, 0, 0, Math.PI * 2);
-    c.fill();
-    c.beginPath();
-    c.ellipse(x, groundY - S2 * 0.5, S2 * 0.36, S2 * 0.3, 0, 0, Math.PI * 2);
-    c.fill();
-    c.shadowBlur = 0;
-    if (look !== "hidden") {
-      // shaggy hair all over its body: a thick fringe round the edge, and tufts all over
-      c.strokeStyle = look === "glow" ? "rgba(110,62,48,0.9)" : "rgba(48,38,32,0.9)";
-      c.lineWidth = Math.max(1, S2 * 0.009);
-      const nHair = S.spider.hairs;
-      for (const [cy2, rx2, ry2, n] of [[S2 * 0.95, S2 * 0.62, S2 * 0.5, nHair], [S2 * 0.5, S2 * 0.36, S2 * 0.3, nHair * 0.4]]) {
-        for (let i = 0; i < n; i++) {
-          const a = (i / n) * Math.PI * 2 + Math.sin(i * 12.9) * 0.05;
-          const len = S2 * (0.05 + (Math.sin(i * 7.7) * 0.5 + 0.5) * 0.07);
-          const bx2 = x + Math.cos(a) * rx2 * 0.92, by2 = groundY - cy2 + Math.sin(a) * ry2 * 0.92;
-          c.beginPath(); c.moveTo(bx2, by2);
-          c.quadraticCurveTo(bx2 + Math.cos(a) * len * 0.6, by2 + Math.sin(a) * len * 0.6 - len * 0.2, bx2 + Math.cos(a + 0.3) * len, by2 + Math.sin(a + 0.3) * len);
-          c.stroke();
+        if (!hidden) {                                                    // pale joint bands
+          c.strokeStyle = band;
+          for (const [jx, jy, wd, nx, ny] of [[kneeX, kneeY, 0.07, ankX, ankY], [ankX, ankY, 0.05, footX, footY]]) {
+            const L2 = Math.hypot(nx - jx, ny - jy) || 1, ux = (nx - jx) / L2, uy = (ny - jy) / L2;
+            c.lineWidth = Math.max(1.5, S2 * wd * 0.95); c.lineCap = "butt";
+            c.beginPath(); c.moveTo(jx + ux * S2 * 0.02, jy + uy * S2 * 0.02); c.lineTo(jx + ux * S2 * 0.045, jy + uy * S2 * 0.045); c.stroke();
+            c.lineCap = "round";
+          }
         }
-      }
-      for (let i = 0; i < nHair * 0.8; i++) {                     // tufts on its back
-        const rr = Math.sqrt((Math.sin(i * 3.1) * 0.5 + 0.5)) * 0.85, a = i * 2.39996;
-        const bx2 = x + Math.cos(a) * S2 * 0.62 * rr, by2 = groundY - S2 * 0.95 + Math.sin(a) * S2 * 0.5 * rr;
-        const len = S2 * 0.04;
-        c.beginPath(); c.moveTo(bx2, by2); c.lineTo(bx2 + Math.cos(a) * len * 0.5, by2 - len); c.stroke();
-      }
-      // a pale skull marking on its back
-      c.fillStyle = look === "glow" ? "rgba(210,190,160,0.55)" : "rgba(120,110,95,0.4)";
-      const kx = x, ky = groundY - S2 * 1.05;
-      c.beginPath(); c.ellipse(kx, ky, S2 * 0.14, S2 * 0.12, 0, 0, Math.PI * 2); c.fill();
-      c.fillRect(kx - S2 * 0.07, ky + S2 * 0.08, S2 * 0.14, S2 * 0.06);
-      c.fillStyle = body;
-      for (const k of [-1, 1]) { c.beginPath(); c.arc(kx + k * S2 * 0.05, ky, S2 * 0.035, 0, Math.PI * 2); c.fill(); }
-    }
-    // fangs
-    c.fillStyle = look === "hidden" ? "rgba(10,8,8,0.95)" : shade([30, 24, 20], light, fa, fog);
-    for (const k of [-1, 1]) {
-      c.beginPath();
-      c.moveTo(x + k * S2 * 0.06, groundY - S2 * 0.32);
-      c.quadraticCurveTo(x + k * S2 * 0.14, groundY - S2 * 0.18, x + k * S2 * 0.04, groundY - S2 * 0.1);
-      c.lineTo(x + k * S2 * 0.12, groundY - S2 * 0.3);
-      c.fill();
-      if (look !== "hidden") {                                    // venom dripping from the fangs
-        const drip = ((o.time * 0.8 + (k > 0 ? 0.5 : 0)) % 1);
-        c.fillStyle = "rgba(150,170,60,0.8)";
-        c.beginPath(); c.ellipse(x + k * S2 * 0.04, groundY - S2 * 0.1 + drip * S2 * 0.12, S2 * 0.012, S2 * 0.02, 0, 0, Math.PI * 2); c.fill();
-      }
-    }
-    // 8 eyes (they glow on Easy and Hard; on Normal you can't see it at all)
-    if (look !== "hidden") {
-      c.fillStyle = look === "glow" ? "#ff3a2a" : "rgba(200,30,20,0.7)";
-      c.shadowColor = "#ff2010";
-      c.shadowBlur = look === "glow" ? 14 : 6;
-      // …lots of eyes: 2 big ones, and a cluster of smaller ones all over its head
-      const eyes = [[-0.12, -0.6, 0.05], [0.12, -0.6, 0.05], [-0.05, -0.64, 0.035], [0.05, -0.64, 0.035],
-                    [-0.2, -0.55, 0.028], [0.2, -0.55, 0.028], [-0.16, -0.66, 0.022], [0.16, -0.66, 0.022],
-                    [0, -0.69, 0.025], [-0.09, -0.7, 0.018], [0.09, -0.7, 0.018], [-0.24, -0.62, 0.018], [0.24, -0.62, 0.018],
-                    [-0.26, -0.5, 0.016], [0.26, -0.5, 0.016], [-0.2, -0.7, 0.014], [0.2, -0.7, 0.014], [0, -0.58, 0.02]];
-      for (const [ex, ey, er] of eyes) {
+        // bristly hairs sticking out of the legs (all in one go, so it's fast)
+        c.strokeStyle = hairCol; c.lineWidth = Math.max(0.8, S2 * 0.008);
         c.beginPath();
-        c.arc(x + ex * S2, groundY + ey * S2, Math.max(1, er * S2), 0, Math.PI * 2);
-        c.fill();
+        const nH = SP.legHairs;
+        for (const [x1, y1, x2, y2] of segs) {
+          for (let k = 1; k < nH / 2; k++) {
+            const f = k / (nH / 2), hx = lerp(x1, x2, f), hy = lerp(y1, y2, f), len = S2 * (0.03 + ((k * 7 + i * 3) % 5) * 0.007);
+            c.moveTo(hx, hy); c.lineTo(hx + side * len * 0.7, hy - len);
+            c.moveTo(hx, hy); c.lineTo(hx + side * len, hy + len * 0.5);
+          }
+        }
+        c.stroke();
       }
+    }
+
+    // 🫧 the big round abdomen at the back: shiny and shaded, with tarantula stripes
+    const ax = x, ay = groundY - S2 * 0.98, arx = S2 * 0.62, ary = S2 * 0.52;
+    if (hidden) c.fillStyle = body;
+    else {
+      const g = c.createRadialGradient(ax - arx * 0.3, ay - ary * 0.35, arx * 0.05, ax, ay, arx * 1.05);
+      g.addColorStop(0, bodyLight); g.addColorStop(0.55, body); g.addColorStop(1, bodyDark);
+      c.fillStyle = g;
+    }
+    c.beginPath(); c.ellipse(ax, ay, arx, ary, 0, 0, Math.PI * 2); c.fill();
+    c.shadowBlur = 0;
+    if (!hidden) {
+      c.save(); c.globalAlpha = 0.4;
+      c.strokeStyle = col(SP.bandColor, 0.6); c.lineWidth = Math.max(1, S2 * 0.03);    // soft chevron stripes down its back
+      for (let k = 0; k < 4; k++) {
+        const yy = ay - ary * 0.45 + k * ary * 0.28, ww = arx * (0.45 - k * 0.07);
+        c.beginPath(); c.moveTo(ax - ww, yy - ary * 0.1); c.quadraticCurveTo(ax - ww * 0.3, yy + ary * 0.02, ax, yy + ary * 0.06); c.quadraticCurveTo(ax + ww * 0.3, yy + ary * 0.02, ax + ww, yy - ary * 0.1); c.stroke();
+      }
+      c.restore();
+      c.fillStyle = "rgba(255,240,220,0.12)";                                            // a soft shine
+      c.beginPath(); c.ellipse(ax - arx * 0.3, ay - ary * 0.45, arx * 0.25, ary * 0.12, -0.4, 0, Math.PI * 2); c.fill();
+    }
+    // the head (it's joined to the chest)
+    const hx = x, hy = groundY - S2 * 0.5, hrx = S2 * 0.36, hry = S2 * 0.3;
+    if (hidden) c.fillStyle = body;
+    else {
+      const g = c.createRadialGradient(hx - hrx * 0.25, hy - hry * 0.4, hrx * 0.05, hx, hy, hrx);
+      g.addColorStop(0, bodyLight); g.addColorStop(0.6, body); g.addColorStop(1, bodyDark);
+      c.fillStyle = g;
+    }
+    c.beginPath(); c.ellipse(hx, hy, hrx, hry, 0, 0, Math.PI * 2); c.fill();
+    if (!hidden) {                                                                         // lines spreading out from the middle of its head
+      c.save(); c.globalAlpha = 0.35;
+      c.strokeStyle = col(SP.bodyColor, 0.4); c.lineWidth = Math.max(1, S2 * 0.008);
+      c.beginPath();
+      for (let k = 0; k < 8; k++) { const a = (k + 0.5) / 8 * Math.PI * 2; c.moveTo(hx + Math.cos(a) * hrx * 0.25, hy + Math.sin(a) * hry * 0.25); c.lineTo(hx + Math.cos(a) * hrx * 0.7, hy + Math.sin(a) * hry * 0.7); }
+      c.stroke(); c.restore();
+    }
+    // shaggy hair round the edge of both body parts, and short fuzz all over (one path each = fast)
+    c.strokeStyle = hairCol; c.lineWidth = Math.max(0.8, S2 * 0.009);
+    c.beginPath();
+    const nHair = SP.hairs;
+    for (const [cx2, cy2, rx2, ry2, n] of [[ax, ay, arx, ary, nHair], [hx, hy, hrx, hry, nHair * 0.4]]) {
+      for (let i = 0; i < n; i++) {
+        const a = (i / n) * Math.PI * 2 + Math.sin(i * 12.9) * 0.05;
+        const len = S2 * (0.04 + (Math.sin(i * 7.7) * 0.5 + 0.5) * 0.06);
+        const bx2 = cx2 + Math.cos(a) * rx2 * 0.93, by2 = cy2 + Math.sin(a) * ry2 * 0.93;
+        c.moveTo(bx2, by2);
+        c.quadraticCurveTo(bx2 + Math.cos(a) * len * 0.6, by2 + Math.sin(a) * len * 0.6 - len * 0.2, bx2 + Math.cos(a + 0.3) * len, by2 + Math.sin(a + 0.3) * len);
+      }
+    }
+    if (!hidden) for (let i = 0; i < nHair * 0.6; i++) {
+      const rr = Math.sqrt(Math.sin(i * 3.1) * 0.5 + 0.5) * 0.85, a = i * 2.39996;
+      const bx2 = ax + Math.cos(a) * arx * rr, by2 = ay + Math.sin(a) * ary * rr, len = S2 * 0.03;
+      c.moveTo(bx2, by2); c.lineTo(bx2 + Math.cos(a) * len * 0.5, by2 - len);
+    }
+    c.stroke();
+
+    // 🦷 feelers (pedipalps) in front, twitching
+    for (const k of [-1, 1]) {
+      const tw2 = Math.sin(t * 6 + k) * S2 * 0.03;
+      c.strokeStyle = col(SP.bodyColor, 0.9); c.lineWidth = Math.max(1.5, S2 * 0.045);
+      c.beginPath(); c.moveTo(x + k * S2 * 0.12, groundY - S2 * 0.32);
+      c.quadraticCurveTo(x + k * S2 * 0.3, groundY - S2 * 0.38 + tw2, x + k * S2 * 0.28, groundY - S2 * 0.14 + tw2); c.stroke();
+    }
+    // big hairy jaws (chelicerae) with curved, shiny black fangs
+    for (const k of [-1, 1]) {
+      c.fillStyle = col(SP.bodyColor, 0.7);
+      c.beginPath(); c.ellipse(x + k * S2 * 0.075, groundY - S2 * 0.3, S2 * 0.075, S2 * 0.1, k * 0.15, 0, Math.PI * 2); c.fill();
+      c.fillStyle = hidden ? "rgba(10,8,8,0.95)" : "#0d0a09";
+      c.beginPath();
+      c.moveTo(x + k * S2 * 0.09, groundY - S2 * 0.24);
+      c.quadraticCurveTo(x + k * S2 * 0.13, groundY - S2 * 0.13, x + k * S2 * 0.03, groundY - S2 * 0.09);
+      c.quadraticCurveTo(x + k * S2 * 0.09, groundY - S2 * 0.15, x + k * S2 * 0.05, groundY - S2 * 0.23);
+      c.fill();
+      if (!hidden) {
+        c.strokeStyle = "rgba(255,255,255,0.25)"; c.lineWidth = Math.max(0.8, S2 * 0.008);   // shine on the fang
+        c.beginPath(); c.moveTo(x + k * S2 * 0.095, groundY - S2 * 0.21); c.quadraticCurveTo(x + k * S2 * 0.115, groundY - S2 * 0.15, x + k * S2 * 0.07, groundY - S2 * 0.12); c.stroke();
+        const drip = ((t * 0.8 + (k > 0 ? 0.5 : 0)) % 1);                                // venom dripping from the fangs
+        c.fillStyle = "rgba(150,170,60,0.8)";
+        c.beginPath(); c.ellipse(x + k * S2 * 0.035, groundY - S2 * 0.09 + drip * S2 * 0.12, S2 * 0.012, S2 * 0.02, 0, 0, Math.PI * 2); c.fill();
+      }
+    }
+    // 👀 8 shiny eyes like a real spider: 2 big ones in the middle, the rest round them (they glow on Easy and Hard)
+    if (!hidden) {
+      const eyes = [[-0.06, -0.6, 0.045], [0.06, -0.6, 0.045], [-0.15, -0.58, 0.025], [0.15, -0.58, 0.025],
+                    [-0.09, -0.68, 0.022], [0.09, -0.68, 0.022], [-0.19, -0.66, 0.02], [0.19, -0.66, 0.02]];
+      c.fillStyle = look === "glow" ? "#ff3a2a" : "rgba(170,24,18,0.85)";
+      c.shadowColor = "#ff2010"; c.shadowBlur = look === "glow" ? 14 : 5;
+      for (const [ex, ey, er] of eyes) { c.beginPath(); c.arc(x + ex * S2, groundY + ey * S2, Math.max(1, er * S2), 0, Math.PI * 2); c.fill(); }
+      c.shadowBlur = 0;
+      c.fillStyle = "rgba(255,255,255,0.7)";                                                // a little glint in each eye
+      for (const [ex, ey, er] of eyes) { if (er * S2 > 2) { c.beginPath(); c.arc(x + (ex - er * 0.3) * S2, groundY + (ey - er * 0.3) * S2, er * S2 * 0.3, 0, Math.PI * 2); c.fill(); } }
     }
     c.restore();
   }
@@ -6135,6 +7055,49 @@ function renderScene(c, w, h, o) {
     c.shadowBlur = 0;
     c.fillStyle = "#ffd84a"; c.beginPath(); c.ellipse(x, y, Math.max(0.5, r * 0.8 * spin), r * 0.8, 0, 0, Math.PI * 2); c.fill();
     if (spin > 0.4) { c.fillStyle = "#c89a20"; c.font = `bold ${Math.max(6, r * 1.1)}px system-ui`; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("D", x, y + 1); c.textBaseline = "alphabetic"; c.textAlign = "start"; }
+    c.restore();
+  }
+  // 👥 A teammate: a person in a coloured hoodie holding a phone, with their name floating above
+  function drawBuddy(it, groundY, light, fa) {
+    const b = it.obj, sc = it.sc, L = Math.max(light, 0.45);
+    let x = it.sx;
+    const H = (b.crouch ? 1.2 : 1.75) * sc, sw = b.down ? 0 : Math.sin(b.walk) * 0.12 * sc;
+    const gY = groundY;
+    const hex = mpColor(b.name);
+    const rgb = (h) => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16));
+    const who = charOf(b.ch, b.name);                                               // 🧍 their character
+    const look = who.look.map(h => shade(rgb(h), L, fa, fog));
+    c.save();
+    if (b.down) { c.translate(x + H / 2, groundY - 0.15 * sc); c.rotate(-Math.PI / 2); x = 0; groundY = 0; }   // 💀 lying on the ground
+    drawPerson(c, x, groundY, H, look, { swing: sw, eyes: who.eyes, hat: b.hat, victory: b.victory || b.name === CH.crownName, victoryColor: shade(rgb(victoryColorOf(b.name)), L, fa, fog), crown: b.name === CH.crownName });   // (👑 for ADMIN)
+    if (b.phone) {                                                                   // 📱 phone up (and its light)
+      c.fillStyle = "#111"; c.fillRect(x + 0.18 * sc, groundY - H * 0.74, 0.09 * sc, 0.16 * sc);
+      if (b.light) { c.shadowColor = "#fff8d0"; c.shadowBlur = 20; c.fillStyle = "#fffbe0";
+        c.beginPath(); c.arc(x + 0.225 * sc, groundY - H * 0.7, 0.035 * sc + 2, 0, Math.PI * 2); c.fill(); c.shadowBlur = 0; }
+    }
+    if (b.down) { c.restore(); c.save(); x = it.sx; groundY = gY; }
+    // the name tag (always easy to read, even in the dark)
+    const fs = clamp(0.22 * sc, 11, 22), ty = groundY - (b.down ? 0.9 : (MP.nameHeight + (b.name === CH.crownName ? 0.1 : 0) + (b.hat ? 0.2 : 0)) * (b.crouch ? 0.75 : 1)) * sc;   // (higher for the 👑)
+    c.font = "bold " + fs + "px system-ui, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
+    const tag = (b.down ? MP.downTag : "") + b.name;
+    const tw = c.measureText(tag).width + fs * 0.8;
+    const special = !b.down && MP.specialTags[b.name];        // 🖤 some names get their own tag colours (like NIGHTMARE)
+    c.fillStyle = b.down ? "rgba(120,0,0,0.75)" : special ? special.bg : "rgba(0,0,0,0.6)"; c.beginPath(); c.roundRect(x - tw / 2, ty - fs * 0.7, tw, fs * 1.4, fs * 0.4); c.fill();
+    if (special && special.drip) {                               // 🩸 blood dripping off the bottom of the tag
+      c.fillStyle = special.drip;
+      const bottom = ty + fs * 0.7;
+      for (let k = 0; k < 5; k++) {
+        const dx = x - tw * 0.4 + k * tw * 0.2 + Math.sin(k * 7.1) * tw * 0.04, wd = Math.max(1.5, fs * (0.1 + (k % 2) * 0.05));
+        const cycle = (o.time * 0.5 + k * 0.37) % 1, len = fs * (0.25 + (k % 3) * 0.2) * Math.min(1, cycle * 2.5);   // the drip grows…
+        drawDrip(c, dx, bottom - 1, len, wd * 1.6, special.drip, "rgba(255,190,190,0.4)");
+        c.fillStyle = special.drip;
+        if (cycle > 0.4) {                                        // …then a drop falls off it
+          const fall = (cycle - 0.4) / 0.6;
+          c.beginPath(); c.arc(dx, bottom + len + fall * fs * 2.2, wd * 0.6, 0, Math.PI * 2); c.fill();
+        }
+      }
+    }
+    c.fillStyle = b.down ? "#fff" : special ? special.text : hex; c.fillText(tag, x, ty);
     c.restore();
   }
   function drawDaveProp(it, groundY, light, fa) {      // Dave himself (his mouth moves while he talks)
@@ -6617,16 +7580,25 @@ function renderScene(c, w, h, o) {
     const sc = focal / z, gy = horizon + eyeH() * sc;
     const light = lightAt(sx, z) * gb.tone, fa = fogAt(z);
     if (gb.kind === "grass") {
+      const sway = Math.sin(o.time * S.forest.windSpeed * 2 + gb.x * 0.7) * S.forest.windSway;   // 🌬 swaying in the wind
       c.strokeStyle = shade([46, 58, 36], light, fa, fog);
       c.lineWidth = Math.max(1, 0.015 * sc);
       c.beginPath();
-      for (let k = -1; k <= 1; k++) {
-        c.moveTo(sx + k * 0.03 * sc, gy);
-        c.lineTo(sx + (k * 0.07 + gb.tilt * 0.04) * sc, gy - (0.14 + 0.05 * Math.abs(k - gb.tilt)) * sc);
+      for (let k = -2; k <= 2; k++) {
+        const bx = sx + k * 0.025 * sc, tx = sx + (k * 0.06 + gb.tilt * 0.04 + sway) * sc, ty = gy - (0.13 + 0.06 * Math.abs(k * 0.5 - gb.tilt)) * sc;
+        c.moveTo(bx, gy);
+        c.quadraticCurveTo(bx, (gy + ty) / 2, tx, ty);
       }
       c.stroke();
+    } else if (gb.kind === "twig") {
+      c.strokeStyle = shade([60, 46, 34], light, fa, fog);
+      c.lineWidth = Math.max(1, 0.012 * sc);
+      c.beginPath();
+      c.moveTo(sx - 0.12 * sc, gy + gb.tilt * 0.02 * sc); c.lineTo(sx + 0.12 * sc, gy - gb.tilt * 0.02 * sc);
+      c.moveTo(sx + 0.02 * sc, gy); c.lineTo(sx + 0.07 * sc, gy - 0.03 * sc);
+      c.stroke();
     } else {
-      c.fillStyle = shade([70, 48, 30], light, fa, fog);
+      c.fillStyle = shade(gb.leafColor || [70, 48, 30], light, fa, fog);
       c.beginPath();
       c.ellipse(sx, gy, 0.07 * sc, 0.022 * sc, gb.tilt * 0.4, 0, Math.PI * 2);
       c.fill();
@@ -6787,6 +7759,7 @@ function renderScene(c, w, h, o) {
       }
     }
   }
+  if (mp.inGame && !o.forceOutside) { const zn = myZone(); for (const name in mp.others) if (mp.others[name].zone === zn) place(mp.others[name]); }   // 👥 your teammates
   list.sort((p, q) => q.z - p.z);            // far things first
 
   for (const it of list) {
@@ -6829,6 +7802,8 @@ function renderScene(c, w, h, o) {
       drawArm(it, groundY, light, fa);
     } else if (kind === "zombie") {
       drawZombie(it, groundY, light, fa);
+    } else if (kind === "buddy") {
+      drawBuddy(it, groundY, light, fa);
     } else if (kind === "gun") {
       drawGunProp(it, groundY, light, fa);
     } else if (kind === "ammo") {
@@ -6885,27 +7860,14 @@ function renderScene(c, w, h, o) {
     } else if (kind === "pine") {
       drawPine(c, it, horizon, groundY, light, fa, fog);
     } else if (kind === "bush") {
-      const b = it.obj, sc = it.sc;
-      for (let k = -1; k <= 1; k++) {
-        c.fillStyle = shade([26, 36, 24], light * b.shade * (1 - Math.abs(k) * 0.2), fa, fog);
-        c.beginPath();
-        c.ellipse(it.sx + k * b.r * 0.55 * sc, groundY - b.h * sc * (0.45 - Math.abs(k) * 0.1),
-                  b.r * 0.65 * sc, b.h * sc * 0.55, 0, 0, Math.PI * 2);
-        c.fill();
-      }
+      drawBush(c, it, groundY, light, fa, fog, o.time);
     } else if (kind === "rock") {
-      const r = it.obj, sc = it.sc;
-      const rg = c.createLinearGradient(0, groundY - r.h * sc, 0, groundY);
-      rg.addColorStop(0, shade([78, 80, 84], light * r.shade, fa, fog));
-      rg.addColorStop(1, shade([30, 31, 33], light * r.shade, fa, fog));
-      c.fillStyle = rg;
-      c.beginPath();
-      c.ellipse(it.sx, groundY - r.h * sc * 0.35, r.r * sc, r.h * sc * 0.7, 0, Math.PI, 0);
-      c.lineTo(it.sx + r.r * sc, groundY);
-      c.lineTo(it.sx - r.r * sc, groundY);
-      c.fill();
+      drawRock(c, it, groundY, light, fa, fog);
     }
   }
+
+  // 🌫 Fog creeping along the ground (moves slowly, and slides when you turn)
+  if (!inside && S.forest.mistStrength > 0) drawGroundMist(c, w, h, horizon, o.time, fog);
 
   // Flashlight beam glowing in the mist, with floating dust
   if (flashPower > 0) {
@@ -6934,55 +7896,86 @@ function renderScene(c, w, h, o) {
   c.fillRect(0, 0, w, h);
 }
 
-// A bare, dead tree with a round trunk and bark
+// A bare, dead tree with a round trunk, bark, moss and branches that sway in the wind
 function drawTree(c, it, horizon, groundY, light, fa, fog) {
-  const t = it.obj, sc = it.sc, x = it.sx;
-  const base = [64, 60, 58], L = light * t.shade;
+  const t = it.obj, sc = it.sc, x = it.sx, F = S.forest;
+  const base = F.barkColor, L = light * t.shade;
   const half = Math.max(0.5, t.r * sc);
   const topY = horizon - (t.h - eyeH()) * sc;
+  const wind = Math.sin(windTime * F.windSpeed + t.x * 0.37 + t.y * 0.21) * F.windSway;
+
+  // a soft dark shadow where the tree meets the ground
+  if (half > 5) {
+    c.fillStyle = "rgba(0,0,0,0.22)";
+    c.beginPath(); c.ellipse(x, groundY, half * 1.9, half * 0.3, 0, 0, Math.PI * 2); c.fill();
+  }
 
   // Trunk, lit from one side so it looks round
   if (half > 2) {
     const g = c.createLinearGradient(x - half, 0, x + half, 0);
-    g.addColorStop(0, shade(base, L * 0.35, fa, fog));
-    g.addColorStop(0.4, shade(base, L, fa, fog));
-    g.addColorStop(0.75, shade(base, L * 0.6, fa, fog));
-    g.addColorStop(1, shade(base, L * 0.25, fa, fog));
+    g.addColorStop(0, shade(base, L * 0.3, fa, fog));
+    g.addColorStop(0.35, shade(base, L * 1.05, fa, fog));
+    g.addColorStop(0.7, shade(base, L * 0.6, fa, fog));
+    g.addColorStop(1, shade(base, L * 0.2, fa, fog));
     c.fillStyle = g;
   } else {
     c.fillStyle = shade(base, L * 0.7, fa, fog);
   }
   c.beginPath();
-  c.moveTo(x - half * 0.55, topY);
-  c.lineTo(x + half * 0.55, topY);
+  c.moveTo(x - half * 0.45, topY);
+  c.lineTo(x + half * 0.45, topY);
   c.lineTo(x + half, groundY - half * 1.5);
-  c.quadraticCurveTo(x + half * 1.05, groundY, x + half * 1.6, groundY);   // roots
-  c.lineTo(x - half * 1.6, groundY);
+  c.quadraticCurveTo(x + half * 1.05, groundY, x + half * 1.7, groundY);   // roots
+  c.lineTo(x - half * 1.7, groundY);
   c.quadraticCurveTo(x - half * 1.05, groundY, x - half, groundY - half * 1.5);
   c.closePath();
   c.fill();
 
-  // Bark cracks on close trees
-  if (half > 6) {
-    c.strokeStyle = "rgba(0,0,0,0.3)";
-    c.lineWidth = Math.max(1, half * 0.06);
-    for (const bl of t.barkLines) {
-      const y1 = groundY - (groundY - topY) * bl.start;
-      const y2 = y1 - (groundY - topY) * bl.len;
+  if (half > S.forest.detailSize) {        // (only close trees get the fine detail, so the game stays fast)
+    // 🪵 rough bark: lots of long dark grooves and a few light ridges
+    const rnd = makeRandom(Math.floor(t.x * 131 + t.y * 71));
+    const height = groundY - topY;
+    for (const light2 of [false, true]) {
       c.beginPath();
-      c.moveTo(x + bl.off * half * 0.6, y1);
-      c.quadraticCurveTo(x + bl.off * half * 0.6 + half * 0.1, (y1 + y2) / 2, x + bl.off * half * 0.6, y2);
+      for (let j = 0; j < (light2 ? 4 : 12); j++) {
+        const y1 = groundY - half * 1.5 - (height - half * 1.5) * rnd() * 0.8, len = height * (0.05 + rnd() * 0.15);
+        const wAt = half * (1 - 0.55 * (groundY - y1) / height);        // how wide the trunk is there (it gets thinner going up)
+        const bx = x + (rnd() * 2 - 1) * wAt * 0.75;
+        c.moveTo(bx, y1);
+        c.bezierCurveTo(bx + half * 0.1, y1 - len * 0.3, bx - half * 0.1, y1 - len * 0.7, bx, y1 - len);
+      }
+      c.strokeStyle = light2 ? `rgba(255,255,255,${0.06 * L})` : "rgba(0,0,0,0.35)";
+      c.lineWidth = Math.max(1, half * (light2 ? 0.04 : 0.07));
       c.stroke();
+    }
+    // 🌿 moss creeping up the bottom of the trunk on one side
+    const mh = half * 1.5 + height * (0.04 + (t.shade % 0.1));
+    const mg = c.createLinearGradient(0, groundY - mh, 0, groundY);
+    mg.addColorStop(0, shade(F.mossColor, L * 0.9, fa, fog).replace("rgb", "rgba").replace(")", ",0)"));
+    mg.addColorStop(1, shade(F.mossColor, L * 0.9, fa, fog));
+    c.fillStyle = mg;
+    c.beginPath();                                          // moss on the left (moon) side of the trunk and roots
+    c.moveTo(x - half * 1.7, groundY); c.quadraticCurveTo(x - half * 1.05, groundY, x - half, groundY - half * 1.5);
+    c.lineTo(x - half * 0.97, groundY - mh); c.lineTo(x + half * 0.1, groundY - mh * 0.7); c.lineTo(x + half * 0.2, groundY);
+    c.closePath(); c.fill();
+    // a knot hole on some trees
+    if (t.shade > 1.05 && half > 8) {
+      c.fillStyle = "rgba(0,0,0,0.6)";
+      c.beginPath(); c.ellipse(x + half * 0.2, groundY - height * 0.32, half * 0.18, half * 0.28, 0, 0, Math.PI * 2); c.fill();
     }
   }
 
-  // Branches (some split in two)
+  // 🩸 Blood smeared and splattered on the trunk, dripping down (on about 1 in 20 trees)
+  if (t.blood && half > 1.5) drawTreeBlood(c, t, x, half, groundY, topY, L, fa, fog);
+
+  // Branches (some split in two) with little twigs, swaying gently
   c.strokeStyle = shade(base, L * 0.5, fa, fog);
   c.lineCap = "round";
   for (const b of t.branches) {
     const y = groundY - (groundY - topY) * b.h;
     const x0 = x + b.side * half * 0.5;
-    const x1 = x + b.side * (half * 0.5 + b.len * sc), y1 = y - b.rise * sc;
+    const sway = wind * b.len * sc * b.h;
+    const x1 = x + b.side * (half * 0.5 + b.len * sc) + sway, y1 = y - b.rise * sc;
     c.lineWidth = Math.max(1, half * 0.4);
     c.beginPath();
     c.moveTo(x0, y);
@@ -6992,7 +7985,14 @@ function drawTree(c, it, horizon, groundY, light, fa, fog) {
       c.lineWidth = Math.max(1, half * 0.2);
       c.beginPath();
       c.moveTo((x0 + x1) / 2, y - b.rise * sc * 0.35);
-      c.lineTo((x0 + x1) / 2 + b.side * b.len * sc * 0.3, y1 - b.rise * sc * 0.8);
+      c.lineTo((x0 + x1) / 2 + b.side * b.len * sc * 0.3 + sway * 1.3, y1 - b.rise * sc * 0.8);
+      c.stroke();
+    }
+    if (half > S.forest.detailSize * 0.5) {               // thin twigs at the end
+      c.lineWidth = Math.max(0.7, half * 0.08);
+      c.beginPath();
+      c.moveTo(x1, y1); c.lineTo(x1 + b.side * b.len * sc * 0.25 + sway * 0.5, y1 - b.rise * sc * 0.35);
+      c.moveTo(x1, y1); c.lineTo(x1 + b.side * b.len * sc * 0.18 + sway * 0.5, y1 + b.rise * sc * 0.15);
       c.stroke();
     }
   }
@@ -7079,6 +8079,43 @@ function drawPoster(c, it, groundY, light, fa, fog) {
     c.fillText(info.line, 0, ph * 0.31);
     c.fillText(info.line2, 0, ph * 0.39);
   }
+  // 🔪 scratched up: deep claw-like gouges and little scrapes all over (always the same ones on the same poster)
+  if (pw > 8) {
+    const rnd = makeRandom(Math.floor(it.obj.x * 37 + it.obj.y * 59));
+    c.save(); c.beginPath(); c.rect(-pw / 2, -ph / 2, pw, ph); c.clip();                          // (scratches stay on the paper)
+    c.lineCap = "round";
+    for (let k = 0; k < P.scratches; k++) {
+      const x1 = (rnd() - 0.5) * pw * 0.9, y1 = (rnd() - 0.5) * ph * 0.9, len = (0.2 + rnd() * 0.5) * ph, a = 0.6 + rnd() * 0.9;
+      const x2 = x1 + Math.cos(a) * len * 0.5, y2 = y1 + Math.sin(a) * len;
+      c.strokeStyle = shade([40, 30, 22], L, fa, fog); c.lineWidth = Math.max(0.7, pw * 0.012);    // dark groove…
+      c.beginPath(); c.moveTo(x1, y1); c.quadraticCurveTo((x1 + x2) / 2 + pw * 0.03, (y1 + y2) / 2, x2, y2); c.stroke();
+      c.strokeStyle = shade([235, 225, 200], L, fa, fog); c.lineWidth = Math.max(0.5, pw * 0.006); // …with a pale torn edge
+      c.beginPath(); c.moveTo(x1 + pw * 0.012, y1); c.quadraticCurveTo((x1 + x2) / 2 + pw * 0.042, (y1 + y2) / 2, x2 + pw * 0.012, y2); c.stroke();
+    }
+    c.restore();
+    if (info.bloody) {                                     // 🩸 a bloody poster: splats, a smeared handprint and drips running off the bottom
+      const B = S.forest.bloodColor, wet = shade(B, L, fa, fog), deep = shade(B.map((v) => v * 0.5), L, fa, fog), shine = `rgba(255,190,190,${0.3 * (1 - fa)})`;
+      for (const [sx2, sy2, sr] of [[-0.25, -0.12, 0.16], [0.28, 0.1, 0.12], [0.05, 0.32, 0.1]]) {
+        c.fillStyle = deep; c.beginPath();
+        for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2, rr = sr * pw * (0.6 + rnd() * 0.6); c.lineTo(sx2 * pw + Math.cos(a) * rr, sy2 * ph + Math.sin(a) * rr); }
+        c.closePath(); c.fill();
+        c.fillStyle = wet; c.beginPath();                    // a wetter, brighter patch inside (uneven, off to one side)
+        for (let k = 0; k < 10; k++) { const a = k / 10 * Math.PI * 2, rr = sr * pw * (0.25 + rnd() * 0.3); c.lineTo(sx2 * pw - sr * pw * 0.15 + Math.cos(a) * rr, sy2 * ph - sr * pw * 0.1 + Math.sin(a) * rr); }
+        c.closePath(); c.fill();
+        for (let k = 0; k < 6; k++) { c.beginPath(); c.arc(sx2 * pw + (rnd() - 0.5) * sr * pw * 3, sy2 * ph + (rnd() - 0.5) * sr * pw * 3, Math.max(0.6, pw * 0.012), 0, Math.PI * 2); c.fill(); }
+      }
+      // a smeared bloody handprint dragged down the side
+      c.fillStyle = deep;
+      const hx2 = pw * 0.22, hy2 = -ph * 0.18;
+      c.beginPath(); c.ellipse(hx2, hy2, pw * 0.07, pw * 0.08, 0, 0, Math.PI * 2); c.fill();
+      for (let f = 0; f < 4; f++) c.fillRect(hx2 - pw * 0.065 + f * pw * 0.035, hy2 - pw * 0.17, pw * 0.025, pw * 0.1);
+      for (let f = 0; f < 4; f++) c.fillRect(hx2 - pw * 0.06 + f * pw * 0.035, hy2 + pw * 0.05, pw * 0.02, ph * 0.18 * (0.5 + rnd() * 0.5));
+      for (let k = 0; k < 5; k++) drawDrip(c, (rnd() - 0.5) * pw * 0.8, ph * (0.2 + rnd() * 0.2), ph * (0.15 + rnd() * 0.35), Math.max(1.5, pw * 0.03), k % 2 ? wet : deep, shine);
+    }
+    c.fillStyle = shade([64, 60, 58], light, fa, fog);                                              // a ripped notch in the edge
+    const ny = (rnd() - 0.5) * ph * 0.6;
+    c.beginPath(); c.moveTo(-pw / 2, ny); c.lineTo(-pw / 2 + pw * 0.08, ny + ph * 0.03); c.lineTo(-pw / 2, ny + ph * 0.08); c.fill();
+  }
   c.restore();
 }
 
@@ -7117,7 +8154,7 @@ function drawPosterPerson(c, p, hx, hy, r, by, bw, bh) {
   for (const k of [-1, 1]) {                            // eyes
     c.fillStyle = "#fff";
     c.beginPath(); c.ellipse(hx + k * r * 0.32, hy - r * 0.05, r * 0.13, r * 0.1, 0, 0, Math.PI * 2); c.fill();
-    c.fillStyle = "#3a5a80";
+    c.fillStyle = p.eyeColor || "#3a5a80";
     c.beginPath(); c.arc(hx + k * r * 0.32, hy - r * 0.04, Math.max(0.5, r * 0.07), 0, Math.PI * 2); c.fill();
     c.fillStyle = "#fff";
     c.beginPath(); c.arc(hx + k * r * 0.3, hy - r * 0.07, Math.max(0.3, r * 0.022), 0, Math.PI * 2); c.fill();
@@ -7142,40 +8179,201 @@ function drawPosterPerson(c, p, hx, hy, r, by, bw, bh) {
     c.strokeStyle = "#8a4a40"; c.lineWidth = Math.max(0.5, r * 0.06);   // small smile
     c.beginPath(); c.arc(hx, hy + r * 0.48, r * 0.16, Math.PI * 0.2, Math.PI * 0.8); c.stroke();
   }
+  if (p.eyeBar) {                                       // ⬛ a black bar over the eyes
+    c.fillStyle = "#000";
+    c.fillRect(hx - r * 0.75, hy - r * 0.22, r * 1.5, r * 0.3);
+  }
 }
 
 // A dark pine tree with layers of needles
 function drawPine(c, it, horizon, groundY, light, fa, fog) {
-  const t = it.obj, sc = it.sc, x = it.sx;
+  const t = it.obj, sc = it.sc, x = it.sx, F = S.forest;
   const L = light * t.shade;
   const topY = horizon - (t.h - eyeH()) * sc;
   const height = groundY - topY;
   const half = Math.max(0.5, t.r * sc);
-  c.fillStyle = shade([50, 42, 36], L * 0.6, fa, fog);
+  const wind = Math.sin(windTime * F.windSpeed * 0.8 + t.x * 0.29 + t.y * 0.17) * F.windSway;
+  if (half > 5) {                                          // shadow at the bottom
+    c.fillStyle = "rgba(0,0,0,0.22)";
+    c.beginPath(); c.ellipse(x, groundY, half * 3, half * 0.4, 0, 0, Math.PI * 2); c.fill();
+  }
+  c.fillStyle = shade([50, 40, 32], L * 0.6, fa, fog);
   c.fillRect(x - half, topY + height * 0.1, half * 2, height * 0.9);
 
   const lowest = groundY - height * 0.22;
+  const close = half > S.forest.detailSize * 0.4;          // add needle detail only when it's close
+  let pg = null;
+  if (close) {                                             // lit on the moon side, dark on the other (one colour fade for the whole tree)
+    const sw = t.spread * sc;
+    pg = c.createLinearGradient(x - sw, 0, x + sw, 0);
+    pg.addColorStop(0, shade(F.pineTipColor, L, fa, fog));
+    pg.addColorStop(0.45, shade(F.pineColor, L * 0.95, fa, fog));
+    pg.addColorStop(1, shade(F.pineColor, L * 0.4, fa, fog));
+  }
   for (let k = 0; k < t.layers; k++) {
     const f = k / (t.layers - 1);
     const yBase = lerp(lowest, topY + height * 0.12, f);
     const width = t.spread * sc * (1 - f * 0.8);
     const layerH = height * 0.24;
-    c.fillStyle = shade([20, 32, 24], L * (0.75 + 0.35 * f), fa, fog);
-    c.beginPath();
-    c.moveTo(x - width, yBase);
-    for (let j = 1; j <= 5; j++) {   // ragged left edge
-      const p = j / 6;
-      c.lineTo(x - width * (1 - p) - (j % 2) * width * 0.12, yBase - layerH * p + (j % 2) * layerH * 0.06);
+    const lean = wind * height * 0.04 * f;                 // the top sways more than the bottom
+    const cx = x + lean;
+    const shape = () => {
+      c.beginPath();
+      c.moveTo(cx - width, yBase);
+      const E = close ? 8 : 6;
+      for (let j = 1; j < E; j++) {   // ragged left edge
+        const p = j / E;
+        c.lineTo(cx - width * (1 - p) - (j % 2) * width * 0.12, yBase - layerH * p + (j % 2) * layerH * 0.07);
+      }
+      c.lineTo(cx, yBase - layerH);
+      for (let j = E - 1; j >= 1; j--) {   // ragged right edge
+        const p = j / E;
+        c.lineTo(cx + width * (1 - p) + (j % 2) * width * 0.12, yBase - layerH * p + (j % 2) * layerH * 0.07);
+      }
+      c.lineTo(cx + width, yBase);
+      // a jagged, droopy bottom edge of needles
+      const n = close ? 12 : 2;
+      for (let j = n; j >= 0; j--) c.lineTo(cx - width + (j / n) * width * 2, yBase + (j % 2 ? layerH * 0.1 : -layerH * 0.02));
+      c.closePath();
+    };
+    if (pg) {
+      c.fillStyle = pg;
+    } else {
+      c.fillStyle = shade(F.pineColor, L * (0.75 + 0.35 * f), fa, fog);
     }
-    c.lineTo(x, yBase - layerH);
-    for (let j = 5; j >= 1; j--) {   // ragged right edge
-      const p = j / 6;
-      c.lineTo(x + width * (1 - p) + (j % 2) * width * 0.12, yBase - layerH * p + (j % 2) * layerH * 0.06);
-    }
-    c.lineTo(x + width, yBase);
-    c.quadraticCurveTo(x, yBase + layerH * 0.12, x - width, yBase);
-    c.fill();
+    shape(); c.fill();
   }
+}
+
+// 🩸 One realistic drip: thin at the top, getting fatter, with a round drop at the bottom and a wet shine
+function drawDrip(c, x, top, len, wd, col, shine) {
+  c.fillStyle = col;
+  c.beginPath();
+  c.moveTo(x - wd * 0.25, top);
+  c.quadraticCurveTo(x - wd * 0.35, top + len * 0.7, x - wd * 0.55, top + len);
+  c.arc(x, top + len, wd * 0.6, Math.PI, 0, true);
+  c.quadraticCurveTo(x + wd * 0.35, top + len * 0.7, x + wd * 0.25, top);
+  c.closePath(); c.fill();
+  if (shine && wd > 2.5) {
+    c.fillStyle = shine;
+    c.beginPath(); c.arc(x - wd * 0.2, top + len - wd * 0.15, wd * 0.18, 0, Math.PI * 2); c.fill();
+  }
+}
+function drawTreeBlood(c, t, x, half, groundY, topY, L, fa, fog) {
+  const rnd = makeRandom(Math.floor(t.x * 53 + t.y * 89)), B = S.forest.bloodColor;
+  const height = groundY - topY, cy = groundY - Math.min(height * 0.35, half * 9);   // about chest height
+  const lit = Math.max(L, 0.5);
+  const wet = shade(B, lit, fa, fog), deep = shade(B.map((v) => v * 0.5), lit, fa, fog);
+  const dried = shade([70, 22, 14], lit, fa, fog), shine = `rgba(255,190,190,${0.35 * (1 - fa)})`;
+  // dried brown smear around the edge (older blood)
+  c.fillStyle = dried;
+  c.beginPath();
+  for (let k = 0; k < 16; k++) { const a = k / 16 * Math.PI * 2, r = half * (0.5 + rnd() * 0.5); c.lineTo(x + Math.cos(a) * r * 0.85, cy + Math.sin(a) * r * 1.1); }
+  c.closePath(); c.fill();
+  // the fresh, wet splat: dark in the middle, brighter red at the edge
+  const g = c.createRadialGradient(x, cy, 0, x, cy, half * 0.8);
+  g.addColorStop(0, deep); g.addColorStop(1, wet);
+  c.fillStyle = g;
+  c.beginPath();
+  for (let k = 0; k < 14; k++) { const a = k / 14 * Math.PI * 2, r = half * (0.3 + rnd() * 0.4); c.lineTo(x + Math.cos(a) * r * 0.8, cy + Math.sin(a) * r); }
+  c.closePath(); c.fill();
+  // a wet shine on it
+  c.fillStyle = shine;
+  c.beginPath(); c.ellipse(x - half * 0.2, cy - half * 0.2, half * 0.15, half * 0.08, -0.5, 0, Math.PI * 2); c.fill();
+  // drips running down the bark (different lengths)
+  for (let k = 0; k < 6; k++) {
+    const dx = x + (rnd() * 1.2 - 0.6) * half * 0.7, len = (groundY - cy) * (0.15 + rnd() * 0.7), wd = Math.max(1.5, half * (0.08 + rnd() * 0.08));
+    drawDrip(c, dx, cy, len, wd, k % 3 === 0 ? deep : wet, shine);
+  }
+  // splatter: tiny droplets flung outward (smaller further away)
+  c.fillStyle = wet;
+  for (let k = 0; k < 14; k++) {
+    const a = rnd() * Math.PI * 2, d = half * (0.7 + rnd() * 1.2);
+    c.beginPath(); c.arc(x + Math.cos(a) * d * 0.8, cy + Math.sin(a) * d, Math.max(0.7, half * 0.07 * (1.3 - d / (half * 2))), 0, Math.PI * 2); c.fill();
+  }
+  // a pool soaking into the dirt at the roots (dark, with a shiny edge)
+  c.fillStyle = dried;
+  c.beginPath(); c.ellipse(x + half * 0.3, groundY, half * 1.3, half * 0.22, 0, 0, Math.PI * 2); c.fill();
+  c.fillStyle = deep;
+  c.beginPath(); c.ellipse(x + half * 0.25, groundY, half * 0.9, half * 0.14, 0, 0, Math.PI * 2); c.fill();
+  c.fillStyle = shine;
+  c.beginPath(); c.ellipse(x, groundY - half * 0.04, half * 0.3, half * 0.03, 0, 0, Math.PI * 2); c.fill();
+}
+
+// 🌿 A leafy bush made of lots of little clumps (lighter on top, dark underneath)
+function drawBush(c, it, groundY, light, fa, fog, time) {
+  const b = it.obj, sc = it.sc, F = S.forest;
+  const rnd = makeRandom(Math.floor(b.x * 97 + b.y * 53));
+  const sway = Math.sin(time * F.windSpeed + b.x) * F.windSway * b.h * sc * 0.3;
+  c.fillStyle = "rgba(0,0,0,0.3)";
+  c.beginPath(); c.ellipse(it.sx, groundY, b.r * sc * 1.1, b.r * sc * 0.18, 0, 0, Math.PI * 2); c.fill();
+  const n = b.r * sc > 30 ? 11 : 5;
+  for (let k = 0; k < n; k++) {
+    const u = rnd() * 2 - 1, v = rnd();                  // where in the bush (v = how high)
+    const r = b.r * sc * (0.25 + rnd() * 0.25);
+    const px = it.sx + u * b.r * sc * 0.8 + sway * v, py = groundY - b.h * sc * (0.2 + v * 0.65);
+    const lit = light * b.shade * (0.55 + v * 0.6);
+    if (r > 6) {
+      const g = c.createRadialGradient(px - r * 0.3, py - r * 0.4, r * 0.1, px, py, r);
+      g.addColorStop(0, shade(F.bushColor.map((x) => x * 1.5), lit, fa, fog));
+      g.addColorStop(1, shade(F.bushColor, lit * 0.5, fa, fog));
+      c.fillStyle = g;
+    } else c.fillStyle = shade(F.bushColor, lit, fa, fog);
+    c.beginPath(); c.ellipse(px, py, r, r * 0.8, 0, 0, Math.PI * 2); c.fill();
+  }
+}
+
+// 🪨 A lumpy rock (not a perfect half-circle), with a bit of moss on top
+function drawRock(c, it, groundY, light, fa, fog) {
+  const r = it.obj, sc = it.sc, F = S.forest;
+  const rnd = makeRandom(Math.floor(r.x * 113 + r.y * 61));
+  const W = r.r * sc, H = r.h * sc;
+  c.fillStyle = "rgba(0,0,0,0.35)";
+  c.beginPath(); c.ellipse(it.sx, groundY, W * 1.15, W * 0.15, 0, 0, Math.PI * 2); c.fill();
+  const pts = [];
+  for (let k = 0; k <= 8; k++) {
+    const a = Math.PI + (k / 8) * Math.PI, bump = 0.8 + rnd() * 0.35;
+    pts.push([it.sx + Math.cos(a) * W * bump, groundY + Math.sin(a) * H * bump]);
+  }
+  const g = c.createLinearGradient(it.sx - W, groundY - H, it.sx + W, groundY);
+  g.addColorStop(0, shade(F.rockColor, light * r.shade * 1.1, fa, fog));
+  g.addColorStop(1, shade(F.rockColor.map((x) => x * 0.35), light * r.shade, fa, fog));
+  c.fillStyle = g;
+  c.beginPath(); c.moveTo(pts[0][0], groundY);
+  for (const [px, py] of pts) c.lineTo(px, py);
+  c.lineTo(pts[pts.length - 1][0], groundY); c.closePath(); c.fill();
+  if (W > 10) {
+    c.save(); c.clip();
+    c.fillStyle = shade(F.mossColor, light * r.shade * 0.9, fa, fog);     // moss on top
+    c.beginPath(); c.ellipse(it.sx - W * 0.15, groundY - H * 0.95, W * 0.55, H * 0.28, -0.1, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = "rgba(0,0,0,0.35)"; c.lineWidth = Math.max(1, W * 0.03);   // a crack
+    c.beginPath(); c.moveTo(it.sx + W * 0.2, groundY - H * 0.8); c.lineTo(it.sx + W * 0.05, groundY - H * 0.45); c.lineTo(it.sx + W * 0.25, groundY - H * 0.1); c.stroke();
+    c.restore();
+  }
+}
+
+// 🌫 Slow drifting fog low over the ground (one soft white blob, drawn stretched many times = fast)
+const mistBlob = document.createElement("canvas");
+mistBlob.width = mistBlob.height = 64;
+{
+  const m = mistBlob.getContext("2d"), g = m.createRadialGradient(32, 32, 0, 32, 32, 32);
+  g.addColorStop(0, "rgba(150,160,180,1)"); g.addColorStop(1, "rgba(150,160,180,0)");
+  m.fillStyle = g; m.fillRect(0, 0, 64, 64);
+}
+function drawGroundMist(c, w, h, horizon, time, fog) {
+  const F = S.forest;
+  c.save();
+  for (let k = 0; k < F.mistBands; k++) {
+    const y = horizon + h * (0.02 + k * 0.06);
+    const bandH = h * (0.1 + k * 0.04);
+    const shift = ((time * F.mistSpeed * (20 + k * 12) - player.angle * w / 90 * (1 + k * 0.3)) % (w * 0.6) + w * 0.6) % (w * 0.6);
+    c.globalAlpha = F.mistStrength * (1 - k * 0.25);
+    for (let j = -1; j < 3; j++) {
+      const cx = j * w * 0.6 + shift + w * 0.15 * k;
+      c.drawImage(mistBlob, cx - w * 0.4, y - bandH / 2, w * 0.8, bandH);
+    }
+  }
+  c.restore();
 }
 
 // ==========================================================
@@ -7618,6 +8816,7 @@ function drawZombieScare(time) {
 
 // The jump scare, on your whole screen
 function drawScare(time) {
+  if (scare.kind === "admin") { drawAdminScare(time); return; }
   if (scare.kind === "zombie") { drawZombieScare(time); return; }
   if (scare.kind === "spider") { drawSpiderScare(time); return; }
   if (scare.kind === "grinner") { drawGrinnerScare(time); return; }
@@ -8600,58 +9799,154 @@ function cutReveal(c, w, h, t, time) {
 function drawZombieShape(c, x, groundY, H, o) {
     const { skin, skinDark, shirt, pants, blood, hair, lie, walking, walkT } = o, t = o.time;
     const sway = walking ? Math.sin(walkT * 3.2) * 0.06 : 0;
+    // shading helper: darken the sides of the shape you just made (so it looks round, not flat)
+    const roundShade = (x0, x1, dark) => {
+      c.save(); c.clip();
+      const g = c.createLinearGradient(x0, 0, x1, 0);
+      g.addColorStop(0, `rgba(0,0,0,${dark})`); g.addColorStop(0.35, "rgba(0,0,0,0)"); g.addColorStop(0.6, "rgba(0,0,0,0)"); g.addColorStop(1, `rgba(0,0,0,${dark * 1.2})`);
+      c.fillStyle = g; c.fillRect(x0, -H * 1.2, x1 - x0, H * 1.3);
+      c.restore();
+    };
     c.save();
     c.translate(x, groundY);
+    if (!lie) { c.fillStyle = "rgba(0,0,0,0.35)"; c.beginPath(); c.ellipse(0, 0, H * 0.2, H * 0.03, 0, 0, Math.PI * 2); c.fill(); }   // shadow
     c.rotate(-(o.fallDir || 1) * lie * Math.PI / 2 + sway);   // (fallDir -1 = falls to the right)
-    c.lineCap = "round";
+    c.lineCap = "round"; c.lineJoin = "round";
     const step = walking ? Math.sin(walkT * 3.2) * H * 0.03 : 0;
-    // legs (one drags)
-    c.fillStyle = pants;
-    c.fillRect(-H * 0.11, -H * 0.47 + step, H * 0.09, H * 0.47 - step);
-    c.fillRect(H * 0.02, -H * 0.47 - step, H * 0.09, H * 0.47 + step);
-    c.fillStyle = skinDark;                                            // bare torn ankle
-    c.fillRect(H * 0.03, -H * 0.12, H * 0.07, H * 0.06);
-    // torso: torn shirt
+
+    // 🦵 legs: torn trousers, one leg dragging, one bare rotting foot
+    for (const [lx, st, torn] of [[-H * 0.065, step, false], [H * 0.065, -step, true]]) {
+      c.fillStyle = pants;
+      c.beginPath();
+      c.moveTo(lx - H * 0.055, -H * 0.47); c.lineTo(lx + H * 0.055, -H * 0.47);
+      c.lineTo(lx + H * 0.042, -H * 0.24 + st * 0.5); c.lineTo(lx + H * 0.04, torn ? -H * 0.16 : -H * 0.03 + st);
+      if (torn) for (let k = 0; k <= 4; k++) c.lineTo(lx + H * (0.04 - k * 0.02), -H * (0.16 - (k % 2) * 0.03));   // ripped hem
+      c.lineTo(lx - H * 0.045, -H * 0.03 + st); c.closePath(); c.fill();
+      roundShade(lx - H * 0.06, lx + H * 0.06, 0.45);
+      if (torn) {                                                         // a thin, grey, rotting shin and a bare foot
+        c.fillStyle = skinDark; c.fillRect(lx - H * 0.028, -H * 0.17, H * 0.05, H * 0.15);
+        c.fillStyle = "rgba(230,220,190,0.8)"; c.fillRect(lx - H * 0.004, -H * 0.13, H * 0.01, H * 0.07);   // a bit of bone showing
+        c.fillStyle = skinDark; c.beginPath(); c.ellipse(lx + H * 0.01, -H * 0.012, H * 0.045, H * 0.016, 0, 0, Math.PI * 2); c.fill();
+      } else {                                                            // an old muddy shoe
+        c.fillStyle = "#1d1814"; c.beginPath(); c.ellipse(lx, -H * 0.015 + st, H * 0.05, H * 0.02, 0, 0, Math.PI * 2); c.fill();
+      }
+    }
+
+    // 👕 hunched torso: torn, filthy shirt with ribs showing through a big rip
+    c.save(); c.translate(0, -H * 0.46); c.rotate(0.08);                 // (leans forward a bit)
     c.fillStyle = shirt;
     c.beginPath();
-    c.moveTo(-H * 0.15, -H * 0.8); c.lineTo(H * 0.15, -H * 0.8); c.lineTo(H * 0.13, -H * 0.45);
-    for (let k = 0; k <= 5; k++) c.lineTo(H * (0.13 - k * 0.052), -H * (0.45 - (k % 2) * 0.04));   // ragged bottom
-    c.closePath(); c.fill();
-    c.fillStyle = skin;                                                // rip showing skin
-    c.beginPath(); c.ellipse(H * 0.05, -H * 0.6, H * 0.04, H * 0.07, 0.3, 0, Math.PI * 2); c.fill();
+    c.moveTo(-H * 0.17, -H * 0.33); c.quadraticCurveTo(0, -H * 0.37, H * 0.17, -H * 0.33);   // hunched shoulders
+    c.lineTo(H * 0.13, -H * 0.12); c.lineTo(H * 0.12, 0);
+    for (let k = 0; k <= 6; k++) c.lineTo(H * (0.12 - k * 0.04), (k % 2) * H * 0.035);          // ragged bottom
+    c.lineTo(-H * 0.13, -H * 0.12); c.closePath(); c.fill();
+    roundShade(-H * 0.18, H * 0.18, 0.5);
+    // the rip: grey skin with ribs
+    c.fillStyle = skinDark;
+    c.beginPath(); c.moveTo(-H * 0.02, -H * 0.26); c.lineTo(H * 0.09, -H * 0.22); c.lineTo(H * 0.1, -H * 0.1); c.lineTo(H * 0.03, -H * 0.06); c.lineTo(-H * 0.03, -H * 0.14); c.closePath(); c.fill();
+    c.strokeStyle = "rgba(0,0,0,0.5)"; c.lineWidth = Math.max(1, H * 0.008);
+    for (let k = 0; k < 4; k++) { const ry = -H * (0.22 - k * 0.035); c.beginPath(); c.moveTo(H * 0.0, ry); c.quadraticCurveTo(H * 0.05, ry - H * 0.012, H * 0.09, ry + H * 0.005); c.stroke(); }
+    c.strokeStyle = "rgba(230,215,180,0.35)";
+    for (let k = 0; k < 4; k++) { const ry = -H * (0.215 - k * 0.035); c.beginPath(); c.moveTo(H * 0.005, ry); c.quadraticCurveTo(H * 0.05, ry - H * 0.012, H * 0.085, ry + H * 0.005); c.stroke(); }
+    // blood soaked into the shirt, dripping down, and dirt
     c.fillStyle = blood;
-    c.beginPath(); c.ellipse(-H * 0.06, -H * 0.68, H * 0.035, H * 0.05, -0.4, 0, Math.PI * 2); c.fill();
-    // arms: both stretched out in front, reaching for YOU (foreshortened), hands up near its chest
+    c.beginPath(); c.ellipse(-H * 0.07, -H * 0.25, H * 0.05, H * 0.035, -0.4, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.ellipse(-H * 0.05, -H * 0.2, H * 0.03, H * 0.05, 0.2, 0, Math.PI * 2); c.fill();
+    if (typeof drawDrip === "function" && H > 60) { drawDrip(c, -H * 0.06, -H * 0.16, H * 0.12, H * 0.015, blood, null); drawDrip(c, -H * 0.09, -H * 0.2, H * 0.08, H * 0.012, blood, null); }
+    c.fillStyle = "rgba(40,30,20,0.25)";
+    c.beginPath(); c.ellipse(H * 0.06, -H * 0.03, H * 0.06, H * 0.03, 0, 0, Math.PI * 2); c.fill();
+
+    // 💪 arms reaching for YOU: torn sleeves, thin grey forearms (bone poking out of one), long clawing fingers
     for (const k of [-1, 1]) {
       const reach = Math.sin(walkT * 2 + k) * H * 0.015;
-      c.strokeStyle = shirt; c.lineWidth = H * 0.07;
-      c.beginPath(); c.moveTo(k * H * 0.14, -H * 0.77); c.lineTo(k * H * 0.2, -H * 0.66 + reach); c.stroke();
-      c.strokeStyle = skin; c.lineWidth = H * 0.055;
-      c.beginPath(); c.moveTo(k * H * 0.2, -H * 0.66 + reach); c.lineTo(k * H * 0.16, -H * 0.6 + reach); c.stroke();
-      c.fillStyle = skin;                                              // a big grabbing hand
-      c.beginPath(); c.ellipse(k * H * 0.15, -H * 0.58 + reach, H * 0.05, H * 0.045, 0, 0, Math.PI * 2); c.fill();
-      c.strokeStyle = skinDark; c.lineWidth = Math.max(1, H * 0.012);
-      for (let f = -1; f <= 1; f++) { c.beginPath(); c.moveTo(k * H * 0.15 + f * H * 0.02, -H * 0.56 + reach); c.lineTo(k * H * 0.15 + f * H * 0.025, -H * 0.52 + reach); c.stroke(); }
+      const sx2 = k * H * 0.155, sy2 = -H * 0.31, ex = k * H * 0.22, ey = -H * 0.19 + reach, hx = k * H * 0.17, hy = -H * 0.1 + reach;
+      c.strokeStyle = shirt; c.lineWidth = H * 0.075;
+      c.beginPath(); c.moveTo(sx2, sy2); c.lineTo(ex, ey); c.stroke();
+      c.strokeStyle = "rgba(0,0,0,0.3)"; c.lineWidth = H * 0.025;           // shadow on the sleeve
+      c.beginPath(); c.moveTo(sx2 + k * H * 0.025, sy2); c.lineTo(ex + k * H * 0.025, ey); c.stroke();
+      c.strokeStyle = skin; c.lineWidth = H * 0.042;                        // bony forearm
+      c.beginPath(); c.moveTo(ex, ey); c.lineTo(hx, hy); c.stroke();
+      c.strokeStyle = skinDark; c.lineWidth = H * 0.014;
+      c.beginPath(); c.moveTo(ex + k * H * 0.012, ey); c.lineTo(hx + k * H * 0.01, hy); c.stroke();
+      if (k > 0) {                                                          // a torn wound with bone showing
+        c.fillStyle = blood; c.beginPath(); c.ellipse((ex + hx) / 2, (ey + hy) / 2, H * 0.022, H * 0.03, 0.3, 0, Math.PI * 2); c.fill();
+        c.fillStyle = "#e6dcc0"; c.beginPath(); c.ellipse((ex + hx) / 2, (ey + hy) / 2, H * 0.008, H * 0.02, 0.3, 0, Math.PI * 2); c.fill();
+      }
+      c.fillStyle = skin;                                                   // palm
+      c.beginPath(); c.ellipse(hx, hy, H * 0.035, H * 0.03, 0, 0, Math.PI * 2); c.fill();
+      c.strokeStyle = skin; c.lineWidth = Math.max(1.2, H * 0.013);          // long bent fingers, clawing
+      for (let f = -2; f <= 2; f++) {
+        const fx = hx + f * H * 0.014, curl = Math.sin(t * 3 + f + k) * H * 0.006;
+        c.beginPath(); c.moveTo(fx, hy + H * 0.015); c.quadraticCurveTo(fx + f * H * 0.006, hy + H * 0.05, fx + f * H * 0.004 + curl, hy + H * 0.07); c.stroke();
+      }
+      c.strokeStyle = "#2a2418"; c.lineWidth = Math.max(0.8, H * 0.006);    // dirty broken nails
+      for (let f = -2; f <= 2; f++) { const fx = hx + f * H * 0.014 + f * H * 0.004; c.beginPath(); c.moveTo(fx, hy + H * 0.064); c.lineTo(fx, hy + H * 0.072); c.stroke(); }
     }
-    // head: tilted, rotting, glowing eyes, jaw hanging open
+    c.restore();
+
+    // 🧟 neck (thin, with stringy tendons) and head: skull-shaped, sunken eyes, torn cheek, hanging jaw
     c.save();
-    c.translate(0, -H * 0.88); c.rotate(-0.15);
+    c.translate(H * 0.015, -H * 0.86); c.rotate(-0.22 + Math.sin(t * 1.3) * 0.04);   // (head lolls to one side)
+    c.fillStyle = skinDark; c.fillRect(-H * 0.03, H * 0.06, H * 0.06, H * 0.08);
+    c.strokeStyle = "rgba(0,0,0,0.35)"; c.lineWidth = Math.max(1, H * 0.006);
+    for (const k of [-1, 1]) { c.beginPath(); c.moveTo(k * H * 0.015, H * 0.07); c.lineTo(k * H * 0.022, H * 0.14); c.stroke(); }
+    // skull shape: wide on top, hollow cheeks, narrow chin
     c.fillStyle = skin;
-    c.beginPath(); c.ellipse(0, 0, H * 0.095, H * 0.115, 0, 0, Math.PI * 2); c.fill();
-    c.fillStyle = skinDark;                                            // rotten patches
-    c.beginPath(); c.ellipse(H * 0.045, -H * 0.05, H * 0.03, H * 0.022, 0.5, 0, Math.PI * 2); c.fill();
-    c.fillStyle = "#111";                                              // sunken eye holes
-    for (const k of [-1, 1]) { c.beginPath(); c.ellipse(k * H * 0.038, -H * 0.015, H * 0.024, H * 0.02, 0, 0, Math.PI * 2); c.fill(); }
-    c.fillStyle = "#e8f070";                                           // glowing eyes (you can spot them in the dark)
-    c.shadowColor = "rgba(220,255,90,0.95)"; c.shadowBlur = Math.max(6, H * 0.06);
-    for (const k of [-1, 1]) { c.beginPath(); c.arc(k * H * 0.038, -H * 0.012, Math.max(1.2, H * 0.009), 0, Math.PI * 2); c.fill(); }
+    c.beginPath();
+    c.moveTo(-H * 0.09, -H * 0.02);
+    c.bezierCurveTo(-H * 0.1, -H * 0.15, H * 0.1, -H * 0.15, H * 0.09, -H * 0.02);
+    c.quadraticCurveTo(H * 0.085, H * 0.05, H * 0.05, H * 0.075);
+    c.lineTo(-H * 0.05, H * 0.075);
+    c.quadraticCurveTo(-H * 0.085, H * 0.05, -H * 0.09, -H * 0.02);
+    c.closePath(); c.fill();
+    roundShade(-H * 0.1, H * 0.1, 0.55);
+    c.fillStyle = "rgba(0,0,0,0.25)";                                       // hollow cheeks
+    for (const k of [-1, 1]) { c.beginPath(); c.ellipse(k * H * 0.058, H * 0.03, H * 0.02, H * 0.03, 0, 0, Math.PI * 2); c.fill(); }
+    c.fillStyle = skinDark;                                                 // rotten patches
+    c.beginPath(); c.ellipse(H * 0.045, -H * 0.075, H * 0.03, H * 0.02, 0.5, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.ellipse(-H * 0.06, -H * 0.04, H * 0.015, H * 0.02, 0, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = "rgba(60,20,40,0.45)"; c.lineWidth = Math.max(0.7, H * 0.004);   // dark veins
+    c.beginPath(); c.moveTo(-H * 0.07, -H * 0.1); c.lineTo(-H * 0.05, -H * 0.07); c.lineTo(-H * 0.055, -H * 0.05);
+    c.moveTo(H * 0.03, -H * 0.11); c.lineTo(H * 0.05, -H * 0.09); c.stroke();
+    // deep, dark eye sockets with a dull glow far inside
+    for (const k of [-1, 1]) {
+      const eg = c.createRadialGradient(k * H * 0.036, -H * 0.03, 0, k * H * 0.036, -H * 0.03, H * 0.03);
+      eg.addColorStop(0, "#050303"); eg.addColorStop(0.6, "rgba(10,5,5,0.9)"); eg.addColorStop(1, "rgba(0,0,0,0)");
+      c.fillStyle = eg; c.beginPath(); c.ellipse(k * H * 0.036, -H * 0.03, H * 0.03, H * 0.025, 0, 0, Math.PI * 2); c.fill();
+    }
+    c.fillStyle = "#d8e060";                                                // glowing eyes (you can spot them in the dark)
+    c.shadowColor = "rgba(220,255,90,0.95)"; c.shadowBlur = Math.max(6, H * 0.05);
+    for (const k of [-1, 1]) { c.beginPath(); c.arc(k * H * 0.036, -H * 0.028, Math.max(1.2, H * 0.007), 0, Math.PI * 2); c.fill(); }
     c.shadowBlur = 0;
-    c.fillStyle = "#1a0606";                                           // open mouth
-    c.beginPath(); c.ellipse(0, H * 0.055, H * 0.035, H * 0.03 + Math.abs(Math.sin(t * 2)) * H * 0.012, 0, 0, Math.PI * 2); c.fill();
-    c.fillStyle = "#d8cfa0";                                           // a few teeth
-    for (let k = -1; k <= 1; k++) c.fillRect(k * H * 0.014 - H * 0.004, H * 0.03, H * 0.008, H * 0.012);
-    c.fillStyle = hair;                                                // patchy hair
-    c.beginPath(); c.ellipse(-H * 0.02, -H * 0.1, H * 0.07, H * 0.03, -0.2, Math.PI, Math.PI * 2); c.fill();
+    c.fillStyle = "#1a0e0a";                                                // rotted-away nose (just holes)
+    c.beginPath(); c.moveTo(0, -H * 0.005); c.lineTo(-H * 0.012, H * 0.018); c.lineTo(H * 0.012, H * 0.018); c.closePath(); c.fill();
+    // the jaw hangs open, moaning
+    const open = H * (0.035 + Math.abs(Math.sin(t * 2)) * 0.015);
+    c.fillStyle = "#1a0606";
+    c.beginPath(); c.ellipse(0, H * 0.045 + open * 0.4, H * 0.035, open, 0, 0, Math.PI * 2); c.fill();
+    c.fillStyle = "#5a1a1a";                                                // gums
+    c.fillRect(-H * 0.03, H * 0.035, H * 0.06, H * 0.008);
+    c.fillStyle = "#c8bc8a";                                                // broken, yellow teeth (some missing)
+    for (const [tx, tl] of [[-0.022, 0.012], [-0.008, 0.016], [0.012, 0.01], [0.024, 0.014]]) c.fillRect(tx * H - H * 0.004, H * 0.04, H * 0.008, tl * H);
+    for (const [tx, tl] of [[-0.018, 0.01], [0.004, 0.013], [0.02, 0.009]]) c.fillRect(tx * H - H * 0.004, H * 0.045 + open * 1.3 - tl * H, H * 0.008, tl * H);
+    // torn cheek showing the teeth on one side
+    c.fillStyle = "#3a0a0a"; c.beginPath(); c.ellipse(H * 0.055, H * 0.035, H * 0.018, H * 0.012, 0.3, 0, Math.PI * 2); c.fill();
+    c.fillStyle = "#c8bc8a"; for (let k = 0; k < 3; k++) c.fillRect(H * (0.047 + k * 0.006), H * 0.03, H * 0.004, H * 0.01);
+    // blood around the mouth, dripping off the chin
+    c.fillStyle = blood;
+    c.beginPath(); c.ellipse(-H * 0.02, H * 0.075, H * 0.025, H * 0.01, 0, 0, Math.PI * 2); c.fill();
+    if (typeof drawDrip === "function" && H > 60) { const d1 = ((t * 0.6) % 1); drawDrip(c, -H * 0.02, H * 0.075, H * (0.03 + d1 * 0.05), H * 0.012, blood, null); }
+    // one ear (half torn off)
+    c.fillStyle = skinDark; c.beginPath(); c.ellipse(-H * 0.093, -H * 0.01, H * 0.012, H * 0.022, 0.2, 0, Math.PI * 2); c.fill();
+    // thin, stringy, patchy hair hanging down
+    c.strokeStyle = hair; c.lineWidth = Math.max(0.8, H * 0.006);
+    c.beginPath();
+    for (let k = 0; k < 14; k++) {
+      if (k === 6 || k === 7) continue;                                     // (a bald patch)
+      const hx2 = -H * 0.08 + k * H * 0.012, top = -H * 0.115 + Math.abs(k - 6.5) * H * 0.004;
+      c.moveTo(hx2, top); c.quadraticCurveTo(hx2 - H * 0.01, top + H * 0.05, hx2 - H * 0.015 + Math.sin(t + k) * H * 0.004, top + H * (0.03 + (k % 3) * 0.018) + (k < 3 || k > 10 ? H * 0.05 : 0));   // (long at the sides, short over the face)
+    }
+    c.stroke();
     c.restore();
     c.restore();
 }
@@ -10297,6 +11592,7 @@ function frame(now) {
   const dt = Math.min(0.1, (now - lastTime) / 1000);
   lastTime = now;
   update(dt);
+  mpTick(dt);                         // 👥 multiplayer
   draw(now / 1000);
   requestAnimationFrame(frame);
 }
