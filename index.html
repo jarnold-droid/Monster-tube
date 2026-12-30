@@ -760,6 +760,8 @@
   <button id="btnAdminKill"></button>
   <div id="adminTargets" class="hidden"></div>
   <button id="btnAdminGod"></button>
+  <button id="btnAdminFly"></button>
+  <button id="btnAdminAmmo"></button>
   <button id="btnAdminWin"></button>
 </div>
 <div id="downScreen" class="hidden"><b id="downTitle"></b><span id="downText"></span><i id="downBar"><i></i></i></div>
@@ -1292,6 +1294,14 @@ const SETTINGS = {
   admin: {
     closeSeconds: 1.5,    // the 🔐 Admin box closes by itself this long after the right code
   },
+  monsterSays: {          // 💬 type 67 in the 👥 chat and every monster gets a speech bubble saying it
+    triggers: ["67"],
+    seconds: 5,            // how long the bubble stays
+    textSize: 0.35,
+    bubbleColor: "#ffffff", borderColor: "#111111", textColor: "#111111",
+    spiderHeight: 1.0,     // where the bubble goes above each monster's head
+    zombieHeight: 1.9
+  },
   achievements: {
     endlessSubs: 1000,     // subscribers you need in Endless ("Going Viral")
     endlessSubs2: 2000,    // subscribers you need in Endless ("You're Insane")
@@ -1323,6 +1333,7 @@ const SETTINGS = {
       ["mpWin",   "🤝", "Teamwork",            "Beat a level in 👥 Multiplayer"],
       ["mpRevive","❤️", "Lifesaver",           "Revive someone in 👥 Multiplayer"],
       ["mpDie",   "💀", "Team Down",           "Die in 👥 Multiplayer"],
+      ["murderer","🔪", "Murderer",            "As the possessed in a 🔪 Monster game, everybody else dies"],
       ["all",     "🏆", "MonsterTube Legend",  "Get every other achievement"]
     ]
   },
@@ -1528,6 +1539,9 @@ const SETTINGS = {
     sending: "Sending…",
     sent: "✅ Sent! You're on the World Leaderboard.",
     badName: "❌ Please pick a different name.",
+    blockedName: "❌ You can't use that name. Pick another one!",
+    blockedNames: ["sully"],   // 🚫 nobody can pick these names (any capitals, spaces or 5-for-S tricks)
+    onlyExactNames: { admin: "ADMIN" },   // 🚫 "admin", "Admin", "a d m i n"… are blocked: only the real "ADMIN" (all capitals) is allowed
     noName: "❌ Type a name first.",
     // Names with these words ANYWHERE are not allowed (even hidden inside: "xXfuckXx")
     badWords: ["fuck", "shit", "bitch", "cunt", "pussy", "penis", "vagina", "boob", "slut", "whore", "porn", "nazi", "hitler", "nigg", "retard", "asshole", "bastard", "killyourself"],
@@ -1608,6 +1622,51 @@ const SETTINGS = {
     adminGodOn: "🛡 Invisible: ON",
     adminGodOff: "🛡 Invisible: OFF",
     adminWin: "🏆 Insta-win (everyone)",
+    grinnerTouch: 1.0,       // 👥 the shared final boss catches a teammate who gets this close
+    ghostHuntHelp: 3,        // 👥 a teammate with a full danger bar keeps the shared ghost hunting for this many seconds
+    cutFrom: "🎬 {name} started a cutscene: you're coming too!",
+    // 🔪 MONSTER GAME (the room maker picks it): one player is POSSESSED and hunts the others with a knife
+    gameLabel: "Game:",
+    games: [["normal", "👥 Normal game"], ["monster", "🔪 Monster game"], ["spread", "🦠 Spread"]],   // (🦠 Spread: anyone the murderer stabs becomes a murderer too)
+    killerTag: "🔪 ",
+    spreadStart: "🦠 SPREAD! {name} is the murderer… anyone they stab becomes a murderer too! RUN!",
+    youWereTurned: "🦠 {name} stabbed you… now YOU are a murderer! Stab the others!",
+    spreadWin: "🦠 Everyone is a murderer now… you win!",
+    someoneTurned: "🦠 {name} was turned into a murderer!",
+    killerLook: ["#07070a", "#030304", "#0a0a0d", "#060608"],   // 🖤 the possessed is pitch black (skin, hair, shirt, pants)…
+    turnedLook: ["#f2f2f0", "#e6e6e4", "#fafaf8", "#dcdcda"],   // 🦠 in Spread, the people who got TURNED are a white version
+    killerGlow: "#ff1a1a",                                        // …with glowing red eyes and mouth
+    pickKillerLabel: "👑 Who is the murderer? (only ADMIN can choose)",
+    pickKillerRandom: "🎲 Random",
+    cantStabInvisible: "🛡 {name} is invisible… your knife goes right through!",
+    killerBlood: "#8a0a0a",  // 🩸 the possessed player is dripping in blood
+    killerSpeed: 1.12,       // the possessed walks/runs a LITTLE faster than everyone (1.12 = 12% faster)
+    shotFreeze: 5,           // shoot the possessed with the gun = they can't move for this many seconds
+    youShotKiller: "💥 You shot {name}! They can't move for 5 seconds. RUN!",
+    killerShot: "💥 You got shot! You can't move for {s}s…",
+    killerToCave: "🕳 Everyone went into the cave… so did you. Hunt them down there!",
+    killerToOutside: "🌲 They all left the cave… you're back outside.",
+    killerIsBoss: "👹 The final boss is here… and it's YOU! Catch them!",
+    killerBack: 9,           // the possessed player starts this far behind everyone (9 steps ≈ 30 feet)
+    stabDistance: 1.1,       // they stab you if they get this close
+    stabCooldown: 5,         // seconds between kills
+    stabScareSeconds: 2.2,
+    youArePossessed: "🔪 You are POSSESSED! Stab them all! (You can't go into the hospital.)",
+    someoneIsPossessed: "🔪 MONSTER GAME! {name} is possessed and has a knife… RUN to the hospital!",
+    youStabbed: "🔪 You stabbed {name}!",
+    stabbedBy: "🔪 {name} stabbed you!",
+    killerWait: "🔪 Wait {s}s before your next kill",
+    killerNoHospital: "🚫 The possessed can't go into the hospital!",
+    murderWin: "🔪 Everybody is dead… you win as the possessed!",
+    adminAmmoOn: "♾ Infinite ammo: ON",
+    adminAmmoOff: "♾ Infinite ammo: OFF",
+    infiniteSign: "∞",
+    adminFlyOn: "🕊 Fly: ON (Space = up, C = down)",
+    adminFlyOff: "🕊 Fly: OFF",
+    flyStep: 1,              // how much higher/lower you go each time you press Space / C
+    flyMax: 10,              // how high you can fly outside
+    flyIndoorMax: 0.9,       // how high you can fly inside the hospital and the cave (low ceilings!)
+    flySpeed: 3,             // how quickly you float up or down to that height
     adminZapped: "⚡ ADMIN zapped you!",
     adminYouZapped: "⚡ You zapped {name}!",
     adminWinToast: "🏆 ADMIN made everyone WIN!",
@@ -1928,6 +1987,10 @@ const SETTINGS = {
     stunCooldownSeconds: 3, // she can't be stunned again right away
     stunBlockedAt: 100     // the stun doesn't work when danger is this high (full bar)
   },
+  ghostLook: {              // 👻 how the ghost woman looks
+    skin: "#7c858c", skinDark: "#555d64", hair: "rgba(3,4,6,0.96)", lips: "#2c3340", vein: "rgba(40,30,70,0.55)",
+    dressTop: "#a8a39a", dressMid: "#77726a", dressBottom: "rgba(60,56,50,0.55)", blood: "rgba(110,8,10,0.85)"
+  },
 
   clip: {
     secondsNeeded: 3,      // seconds she must be on camera
@@ -1980,6 +2043,15 @@ const SETTINGS = {
     floorColor: [62, 64, 60],
     ceilingColor: [30, 32, 31],
     floorTileSize: 2,
+    // 🏥 realistic details (all just drawing, nothing you can bump into)
+    wallTileColor: [150, 172, 158], wallTileLine: "rgba(40,50,44,0.35)", tileHeight: 1.2, tileSize: 0.3,
+    railColor: [150, 150, 140], railHeight: 0.9, baseboardColor: [40, 44, 40],
+    stainChance: 0.55, crackChance: 0.35, wallBloodChance: 0.12, peelChance: 0.3,
+    detailDistance: 14,      // walls/floors farther away than this skip the small details (keeps the game fast)
+    floorGrime: 45, floorPapers: 30, floorBloodTrails: 5, floorCheck: "rgba(0,0,0,0.13)",
+    ceilingTileSize: 1.2, ceilingLine: "rgba(0,0,0,0.35)", missingCeilingTiles: 10,
+    lightFlicker: 0.04,      // the one working light flickers off this often (per frame chance)
+    ivChance: 0.45,          // chance a bed has an IV pole next to it
     bedCount: 8,
     ceilingLights: 5,
     ghostKeepAway: 1.0,    // the ghost can't get closer than this to the hospital walls
@@ -2004,6 +2076,17 @@ const SETTINGS = {
     caveCeilingColor: [30, 24, 20],
     caveFloorColor: [58, 44, 32],
     caveFogColor: [16, 12, 9],
+    cheatWallText: "STOP CHEATING",   // 🧱 written on the brick wall that blocks the stairs in the final chase
+    stairsText: "NOTHING TO SEE HERE",        // 🪜 written up the steps (one word per step)
+    stairsTextColor: [200, 20, 20],           //    in red paint
+    cheatWallToast: "🧱 STOP CHEATING! No hiding upstairs!",
+    brickColor: [120, 46, 34], mortarColor: "rgba(40,34,30,0.8)", brickHeight: 0.22, brickLength: 0.5,
+    // 🕳 realistic cave details (just drawing)
+    caveStrata: 4,            // rock layers across each wall
+    caveWetChance: 0.45,      // chance a wall piece has water trickling down it
+    caveMossChance: 0.35,     // chance of a patch of slimy green moss
+    cavePuddles: 18, cavePebbles: 90, caveBones: 10, caveRoots: 14,
+    caveDripSpeed: 0.6,       // how fast water drips off the stalactites
     stalactiteCount: 40,   // pointy rocks hanging from the ceiling
     stalagmiteCount: 14,   // pointy rocks on the floor
     caveRockCount: 10,     // boulders
@@ -2287,6 +2370,8 @@ $("btnChat").addEventListener("click", () => toggleChatPanel());
 $("btnAdminKill").addEventListener("click", adminPickTarget);
 $("btnAdminShow").addEventListener("click", () => { mp.adminHidden = !mp.adminHidden; showAdminBox(); });
 $("btnAdminGod").addEventListener("click", () => { mp.god = !mp.god; showAdminBox(); });
+$("btnAdminAmmo").addEventListener("click", () => { mp.infAmmo = !mp.infAmmo; showAdminBox(); });   // ♾ (works once you have the gun)
+$("btnAdminFly").addEventListener("click", () => { mp.fly = !mp.fly; mp.flyZ = mp.fly ? MP.flyStep * 2 : 0; jumpV = 0; showAdminBox(); });   // 🕊 (turn it off and you fall down)
 $("btnAdminWin").addEventListener("click", () => { RT.send(mp.topic, "awin", { from: playerName() }); adminWinNow(); });
 $("btnChatSend").textContent = MP.chatSend;
 $("btnChatSend").addEventListener("click", sendChat);
@@ -2371,6 +2456,7 @@ let atCar = false;
 let commentTimer = 0;
 let crouching = false;
 let jumpZ = 0, jumpV = 0, landedNoise = false;   // jumping
+let cheatToastShown = false;                      // (so the "stop cheating" message doesn't spam)
 let armsFound = 0;
 const car = { kind: "car", x: S.player.startX + S.car.offsetX, y: S.player.startY + S.car.offsetY };
 
@@ -2447,14 +2533,22 @@ function lbHeaders() {
   return h;
 }
 // Is this name OK? (letters, numbers and spaces only, and no bad words, even spelled with numbers like "sh1t")
-function nameIsOk(name) {
+function nameIsOk(name, forChat) {
   if (!/^[A-Za-z0-9 ]+$/.test(name)) return false;
   const plain = name.toLowerCase().replace(/0/g, "o").replace(/1/g, "i").replace(/3/g, "e").replace(/4/g, "a").replace(/5/g, "s").replace(/7/g, "t").replace(/8/g, "b");
   const squashed = plain.replace(/[^a-z]/g, "");        // "F U C K" → "fuck"
   const words = plain.split(" ");
   if (LB.badWords.some(w => squashed.includes(w))) return false;
   if (LB.badWholeWords.some(w => words.includes(w) || squashed === w)) return false;
+  if (!forChat && nameIsBlocked(name)) return false;   // ("sully" is fine to SAY in chat, just not as your name)
   return true;
+}
+function nameIsBlocked(name) {
+  const squashed = name.toLowerCase().replace(/5/g, "s").replace(/1/g, "l").replace(/[^a-z]/g, "");
+  if (LB.blockedNames.includes(squashed)) return true;
+  const plain = name.toLowerCase().replace(/4/g, "a").replace(/1/g, "i").replace(/0/g, "o").replace(/[^a-z]/g, "");
+  const real = LB.onlyExactNames[plain];
+  return !!real && name !== real;
 }
 // ---------- 📡 REALTIME: a tiny connection to Supabase Realtime (sends messages between players) ----------
 // (No library: it talks the "Phoenix" websocket language that Supabase Realtime uses.)
@@ -2637,21 +2731,29 @@ function enterLobby(code, host, friendsOnly) {
   mp.topic = RT.join("mt-room-" + code, {
     people: (list) => { mp.people = list; onLobbyPeople(); },
     message: (ev, data) => {
-      if (["pos", "subs", "hosp", "mon", "hit", "revived"].includes(ev)) mpGotMessage(ev, data);
+      if (["pos", "subs", "hosp", "mon", "hit", "revived", "gho", "gstun", "ghunt", "grin", "cut"].includes(ev)) mpGotMessage(ev, data);
       else if (ev === "akill") { if (mp.inGame && adminSentIt(data) && data.to === playerName()) adminZapMe(); }
       else if (ev === "awin") { if (mp.inGame && adminSentIt(data)) adminWinNow(); }
+      else if (ev === "kshot") { if (iAmKiller() && data && data.to === playerName()) { mp.frozenT = MP.shotFreeze; showToast(MP.killerShot.replace("{s}", MP.shotFreeze), 3); } }   // 💥
+      else if (ev === "stab") {                                                       // 🔪
+        if (!mp.inGame || !data || !isKiller(data.from)) return;
+        if (mp.game === "spread") {                                                   // 🦠 they become a murderer too
+          if (!isKiller(data.to)) mp.killers.push(data.to);
+          if (data.to === playerName()) mpTurned(data.from); else if (!iAmKiller() || data.from !== playerName()) showToast(MP.someoneTurned.replace("{name}", data.to), 3);
+        } else if (data.to === playerName()) mpStabbed(data.from);
+      }
       else if (ev === "chat") { if (mp.inGame && chatEnabled() && data && data.n) addChatLine(String(data.n).slice(0, 12), cleanChat(data.t)); }
       else if (ev === "bye") { if (mp.others && mp.others[data.n]) { delete mp.others[data.n]; showToast(MP.leftGame.replace("{name}", data.n), 2.5); } }
       else if (mp.inGame) return;                          // (lobby messages don't matter once you're playing)
       else if (ev === "closed") leaveRoom(MP.hostLeft);
-      else if (ev === "mode") { mp.mode = data.mode; drawLobbyModes(); }
-      else if (ev === "start") startTogether(data.mode, data.order);
-      else if (ev === "hello" && mp.isHost) RT.send(mp.topic, "mode", { mode: mp.mode });   // (a new player asks which mode)
+      else if (ev === "mode") { mp.mode = data.mode; mp.game = data.game || "normal"; drawLobbyModes(); }
+      else if (ev === "start") { if (data.game) mp.game = data.game; startTogether(data.mode, data.order, data.killer); }
+      else if (ev === "hello" && mp.isHost) RT.send(mp.topic, "mode", { mode: mp.mode, game: mp.game });   // (a new player asks which mode)
     },
     lost: () => { if (mp.code) $("lobbyMsg").textContent = MP.offline; },
     joined: () => { if (!mp.isHost) RT.send(mp.topic, "hello", {}); },
   }, { name: playerName(), at: Date.now() });
-  mp.mode = "story:easy"; drawLobbyModes();
+  mp.mode = "story:easy"; mp.game = "normal"; drawLobbyModes();
   if (mp.isHost) {                                     // 👑 tell the room list "I'm still here" every few seconds
     clearInterval(mp.ping);
     mp.ping = setInterval(() => db("PATCH", "rooms?code=eq." + q(code), { players: Math.max(1, Object.keys(mp.people).length), updated_at: new Date().toISOString() }).catch(() => {}), MP.pingSeconds * 1000);
@@ -2678,6 +2780,7 @@ function drawLobby() {
   const st = $("btnLobbyStart");
   st.classList.toggle("hidden", !mp.isHost);
   st.disabled = order.length < 2;
+  if (mp.isHost && iAmAdmin() && killerGame()) drawLobbyModes();   // (👑 refresh the murderer list when people come and go)
   if (!$("lobbyMsg").dataset.keep) $("lobbyMsg").textContent = mp.isHost ? (order.length < 2 ? MP.needTwo : "") : MP.waitHost.replace("{host}", mp.host);
 }
 // 🎮 The room maker picks the mode
@@ -2689,7 +2792,7 @@ function drawLobbyModes() {
   const box = $("lobbyModes"); box.textContent = "";
   $("lobbyModeLabel").textContent = MP.modeLabel;
   const pick = lobbyPick();
-  const choose = (kind, level) => { mp.mode = kind + ":" + level; RT.send(mp.topic, "mode", { mode: mp.mode }); drawLobbyModes(); };
+  const choose = (kind, level) => { mp.mode = kind + ":" + level; RT.send(mp.topic, "mode", { mode: mp.mode, game: mp.game }); drawLobbyModes(); };
   const row = (list, isPicked, onClick, isOpen) => {
     const r = document.createElement("div"); r.className = "mpInline";
     for (const [id, label] of list) {
@@ -2701,10 +2804,17 @@ function drawLobbyModes() {
     }
     box.appendChild(r);
   };
+  row(MP.games, (g) => (mp.game || "normal") === g, (g) => { mp.game = g; choose(pick.kind, pick.level); }, () => true);   // 👥 normal or 🔪 monster game
   row(MP.kinds, (k) => pick.kind === k, (k) => choose(k, k === "endless" ? "easy" : pick.level), () => true);
   if (pick.kind !== "endless") {                              // (Endless has its own speed, so no level)
     const lab = document.createElement("small"); lab.textContent = MP.levelLabel; box.appendChild(lab);
     row(MP.levels, (l) => pick.level === l, (l) => choose(pick.kind, l), lobbyModeOpen);
+  }
+  if (mp.isHost && iAmAdmin() && killerGame()) {     // 👑 ADMIN's room: choose who the murderer is
+    const lab = document.createElement("small"); lab.textContent = MP.pickKillerLabel; box.appendChild(lab);
+    const names = lobbyOrder().slice(0, MP.maxPlayers).map(p => p.name);
+    if (mp.pickKiller && !names.includes(mp.pickKiller)) mp.pickKiller = null;   // (they left)
+    row([["", MP.pickKillerRandom], ...names.map(n => [n, MP.killerTag + n])], (n) => (mp.pickKiller || "") === n, (n) => { mp.pickKiller = n || null; drawLobbyModes(); }, () => true);
   }
 }
 // ▶ Start: the room maker tells everyone "GO!" with the mode and the order (so everyone stands in their own spot)
@@ -2713,10 +2823,13 @@ function hostStart() {
   const order = lobbyOrder().slice(0, MP.maxPlayers).map(p => p.name);
   if (order.length < 2) return;
   db("PATCH", "rooms?code=eq." + q(mp.code), { status: "playing", updated_at: new Date().toISOString() }).catch(() => {});
-  RT.send(mp.topic, "start", { mode: mp.mode, order });
-  startTogether(mp.mode, order);
+  const chosen = iAmAdmin() && mp.pickKiller && order.includes(mp.pickKiller) ? mp.pickKiller : null;   // (👑 ADMIN can choose)
+  const killer = killerGame() ? chosen || order[Math.floor(Math.random() * order.length)] : null;   // 🔪 pick who is possessed
+  RT.send(mp.topic, "start", { mode: mp.mode, order, killer, game: mp.game });
+  startTogether(mp.mode, order, killer);
 }
-function startTogether(m, order) {
+function startTogether(m, order, killer) {
+  mp.killer = killer || null; mp.killers = killer ? [killer] : []; mp.myKills = 0; mp.stabT = 0; mp.stabbed = {}; mp.sawOthers = false; mp.murderDone = false; mp.frozenT = 0; mp.killerBoss = false;
   mp.inGame = true; mp.order = order; mp.others = {}; mp.sendT = 0; mp.mon = null; mp.monStarted = false;
   $("lobbyScreen").classList.add("hidden");
   const pk = (mp.mode = m, lobbyPick());
@@ -2729,7 +2842,128 @@ function startTogether(m, order) {
   $("mpLeft").classList.remove("hidden");
   $("btnChat").classList.toggle("hidden", !chatEnabled());   // 💬 (only if chat is ON in the menu)
   $("chatLog").textContent = ""; toggleChatPanel(false);
-  mp.god = false; showAdminBox();                            // 👑 (only for ADMIN)
+  mp.god = false; mp.fly = false; mp.infAmmo = false; mp.pendingCut = null; mp.gho = null; mp.grin = null; showAdminBox();   // 👑 (only for ADMIN)
+  if (mp.killer) {                                          // 🔪 Monster game
+    if (iAmKiller()) {
+      player.x -= Math.cos(player.angle * DEG) * MP.killerBack; player.y -= Math.sin(player.angle * DEG) * MP.killerBack;   // start behind everyone
+      mp.kx = player.x; mp.ky = player.y;
+      showToast(MP.youArePossessed, 6);
+    } else showToast((mp.game === "spread" ? MP.spreadStart : MP.someoneIsPossessed).replace("{name}", mp.killer), 6);
+  }
+}
+// ---------- 🔪 MONSTER GAME ----------
+function killerGame() { return mp.game === "monster" || mp.game === "spread"; }
+function isKiller(name) { return !!(mp.killers && mp.killers.includes(name)); }   // (🦠 in Spread there can be lots of them)
+function iAmKiller() { return !!(mp.inGame && isKiller(playerName())); }
+function killerBossOther() { for (const n in mp.others) if (isKiller(n) && mp.others[n].boss) return mp.others[n]; return null; }
+function mpInvisible() { return mp.god || iAmKiller(); }   // (the monsters ignore 🛡 invisible ADMIN and the possessed player)
+// Every frame, if YOU are the possessed one
+function mpKillerTick(dt) {
+  battery = S.battery.start; danger = 0;                    // (the possessed can't die)
+  if (mp.frozenT > 0) mp.frozenT -= dt;
+  if (hospital && inHospitalNow() && player.level !== 0) {   // 🚫 not allowed in the hospital (the cave is OK): back you go
+    player.x = mp.kx; player.y = mp.ky; player.level = mp.kl || 1; player.floorZ = mp.kfz || 0;
+    mp.noInT = (mp.noInT || 0) - dt; if (mp.noInT <= 0) { mp.noInT = 2.5; showToast(MP.killerNoHospital, 2.5); }
+  } else { mp.kx = player.x; mp.ky = player.y; mp.kl = player.level; mp.kfz = player.floorZ; }
+  if (hospital) {
+    const alive = Object.keys(mp.others).filter(n => !mp.others[n].down && !mp.stabbed[n] && !isKiller(n));
+    const anyChase = alive.some(n => mp.others[n].chase);
+    if (anyChase && !mp.killerBoss) {                      // 👹 the final boss shows up… it's YOU now
+      mp.killerBoss = true; killerOutside(); showToast(MP.killerIsBoss, 5);
+    } else if (!mp.killerBoss) {
+      const inCave = alive.filter(n => mp.others[n].zone === "cave");
+      if (player.level !== 0 && alive.length && inCave.length === alive.length) {   // 🕳 everyone went down: you appear far away in the cave
+        const bb = hospital.bb; let ax = 0, ay = 0;
+        for (const n of inCave) { ax += mp.others[n].x / inCave.length; ay += mp.others[n].y / inCave.length; }
+        let best = null, bd = -1;
+        for (const [cx, cy] of [[bb.x0 + 2, bb.y0 + 2], [bb.x1 - 2, bb.y0 + 2], [bb.x0 + 2, bb.y1 - 2], [bb.x1 - 2, bb.y1 - 2]]) { const d = Math.hypot(cx - ax, cy - ay); if (d > bd) { bd = d; best = [cx, cy]; } }
+        player.x = best[0]; player.y = best[1]; player.level = 0; player.floorZ = -S.hospital.ceilingHeight; onStairs = false;
+        mp.kx = player.x; mp.ky = player.y; mp.kl = 0; mp.kfz = player.floorZ;
+        showToast(MP.killerToCave, 4);
+      } else if (player.level === 0 && inCave.length === 0) {   // 🌲 they all left the cave: back outside you go
+        killerOutside(); showToast(MP.killerToOutside, 4);
+      }
+    }
+  }
+  mp.stabT = Math.max(0, mp.stabT - dt);
+  if (Object.keys(mp.others).length) mp.sawOthers = true;
+  for (const n in mp.others) {
+    const o = mp.others[n];
+    if (o.god) {                                            // 🛡 invisible ADMIN can't be stabbed
+      if (Math.hypot(o.x - player.x, o.y - player.y) < MP.stabDistance) { mp.godT = (mp.godT || 0) - dt; if (mp.godT <= 0) { mp.godT = 2; showToast(MP.cantStabInvisible.replace("{name}", n), 2); } }
+      continue;
+    }
+    if (isKiller(n)) continue;                              // (🦠 don't stab other murderers)
+    if (o.down || mp.stabbed[n] || o.zone !== myZone() || !["out", "cave"].includes(o.zone)) continue;
+    if (Math.hypot(o.x - player.x, o.y - player.y) > MP.stabDistance) continue;
+    if (mp.stabT > 0) { mp.waitT = (mp.waitT || 0) - dt; if (mp.waitT <= 0) { mp.waitT = 1; showToast(MP.killerWait.replace("{s}", Math.ceil(mp.stabT)), 1); } continue; }
+    mp.stabT = MP.stabCooldown; mp.stabbed[n] = true;
+    RT.send(mp.topic, "stab", { from: playerName(), to: n });
+    if (mp.game === "spread" && !isKiller(n)) mp.killers.push(n);   // 🦠
+    mp.myKills = (mp.myKills || 0) + 1;
+    showToast(MP.youStabbed.replace("{name}", n), 3);
+    sfxNoise("bandpass", 1800, 600, 0.15, 0.5); sfxTone("sawtooth", 300, 90, 0.3, 0.3);   // SHLICK
+  }
+  // 🏆 everybody else is dead (or gone)
+  if (!mp.murderDone && mp.sawOthers && mp.myKills > 0 && (mp.order || []).every(n => n === playerName() || mp.stabbed[n] || isKiller(n) || !mp.others[n])) {
+    mp.murderDone = true; unlockAch("murderer"); showToast(mp.game === "spread" ? MP.spreadWin : MP.murderWin, 5);
+  }
+}
+// Put the possessed player outside, a little way out from the hospital's front door
+function killerOutside() {
+  const seg = hospital.segments.find((sg) => sg.hasDoor);
+  player.x = hospital.doorX + seg.nx * 8; player.y = hospital.doorY + seg.ny * 8;
+  player.level = 1; player.floorZ = 0; onStairs = false;
+  player.angle = Math.atan2(-seg.ny, -seg.nx) / DEG;          // (facing the door)
+  mp.kx = player.x; mp.ky = player.y; mp.kl = 1; mp.kfz = 0;
+}
+// 🦠 Spread: you got stabbed… now you're a murderer too
+function mpTurned(by) {
+  if (!["playing", "down", "paused", "scare"].includes(state)) return;
+  $("downScreen").classList.add("hidden"); $("pauseScreen").classList.add("hidden");
+  state = "playing"; gunHeld = false; if (phoneUp) togglePhone();
+  if (hospital && player.level !== 0 && inHospitalNow()) killerOutside();   // (murderers can't be in the hospital)
+  mp.kx = player.x; mp.ky = player.y; mp.kl = player.level; mp.kfz = player.floorZ; mp.stabT = MP.stabCooldown;
+  playShriek();
+  showToast(MP.youWereTurned.replace("{name}", by), 5);
+}
+// You got stabbed: a horrible scare, then you're out (no reviving)
+function mpStabbed(by) {
+  if (mp.god) return;                                       // 🛡 invisible = the murderer can't kill you
+  if (!["playing", "down", "paused"].includes(state)) return;
+  $("downScreen").classList.add("hidden"); $("pauseScreen").classList.add("hidden");
+  mp.safeT = 0; mp.downWhy = MP.stabbedBy.replace("{name}", by);
+  startScare("stab");
+}
+function drawStabScare(time) {
+  const c = scareCtx, w = innerWidth, h = innerHeight, t = scare.t, cx = w / 2, cy = h * 0.45, sz = Math.min(w, h) * (0.55 + Math.min(1, t / 0.3) * 0.35);
+  c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  c.fillStyle = "#000"; c.fillRect(0, 0, w, h);
+  if (t < 0.25) { if (Math.random() < 0.5) drawStatic(c, w, h, 0.4); return; }
+  const shake = Math.max(0, 1 - t / 1.2) * 22 + 3;
+  c.save(); c.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
+  // the possessed face: grey skin, black veins, white glowing eyes, a huge grin
+  c.fillStyle = "#4a4650"; c.beginPath(); c.ellipse(cx, cy, sz * 0.32, sz * 0.42, 0, 0, Math.PI * 2); c.fill();
+  c.strokeStyle = "rgba(10,0,20,0.7)"; c.lineWidth = sz * 0.006;
+  c.beginPath(); for (let k = 0; k < 10; k++) { const a = k * 0.63; c.moveTo(cx + Math.cos(a) * sz * 0.1, cy + Math.sin(a) * sz * 0.12); c.lineTo(cx + Math.cos(a + 0.2) * sz * 0.3, cy + Math.sin(a + 0.2) * sz * 0.38); } c.stroke();
+  c.shadowColor = "#fff"; c.shadowBlur = sz * 0.08; c.fillStyle = "#f4f6ff";
+  for (const k of [-1, 1]) { c.beginPath(); c.ellipse(cx + k * sz * 0.12, cy - sz * 0.08, sz * 0.07, sz * 0.045, k * 0.2, 0, Math.PI * 2); c.fill(); }
+  c.shadowBlur = 0; c.fillStyle = "#120006";
+  c.beginPath(); c.moveTo(cx - sz * 0.2, cy + sz * 0.14); c.quadraticCurveTo(cx, cy + sz * 0.36, cx + sz * 0.2, cy + sz * 0.14); c.quadraticCurveTo(cx, cy + sz * 0.22, cx - sz * 0.2, cy + sz * 0.14); c.fill();
+  c.fillStyle = "#d8d2b8"; for (let k = -5; k <= 5; k++) c.fillRect(cx + k * sz * 0.034 - sz * 0.008, cy + sz * 0.17 + Math.abs(k) * -sz * 0.004, sz * 0.016, sz * 0.03);
+  // the knife slashing down
+  const sl = Math.min(1, Math.max(0, (t - 0.45) / 0.25));
+  c.save(); c.translate(cx + sz * 0.45, cy - sz * 0.5 + sl * sz * 0.8); c.rotate(-0.6 + sl * 1.2);
+  c.fillStyle = "#c8ccd2"; c.beginPath(); c.moveTo(0, 0); c.lineTo(sz * 0.05, sz * 0.38); c.lineTo(-sz * 0.03, sz * 0.38); c.closePath(); c.fill();
+  c.fillStyle = "#8a0a0a"; c.fillRect(-sz * 0.01, sz * 0.2, sz * 0.04, sz * 0.15);
+  c.fillStyle = "#2a1a10"; c.fillRect(-sz * 0.04, sz * 0.38, sz * 0.1, sz * 0.16);
+  c.restore();
+  c.restore();
+  if (sl >= 1) {                                            // blood slashes across the screen
+    c.strokeStyle = "rgba(160,0,0,0.85)"; c.lineWidth = Math.max(6, w * 0.02); c.lineCap = "round";
+    c.beginPath(); c.moveTo(w * 0.15, h * 0.2); c.lineTo(w * 0.85, h * 0.75); c.moveTo(w * 0.2, h * 0.32); c.lineTo(w * 0.8, h * 0.86); c.stroke();
+    c.fillStyle = "rgba(120,0,0," + Math.min(0.6, (t - 0.7) * 0.8) + ")"; c.fillRect(0, 0, w, h);
+  }
 }
 // Which "space" are you in? (you only see players in the same space)
 function myZone() {
@@ -2744,12 +2978,17 @@ function mpTick(dt) {
     mp.sendT -= dt;
     if (mp.sendT <= 0) {
       mp.sendT = MP.sendEvery;
-      RT.send(mp.topic, "pos", { n: playerName(), x: +player.x.toFixed(2), y: +player.y.toFixed(2), a: Math.round(player.angle), fz: +player.floorZ.toFixed(2),
-        z: myZone(), ph: phoneUp ? 1 : 0, fl: flashlightOn ? 1 : 0, cr: crouching ? 1 : 0, dn: state === "down" ? 1 : 0, ch: Math.max(0, myChar()), hat: myHat() ? myHat().id : 0, vs: hasVictory() ? 1 : 0 });
+      RT.send(mp.topic, "pos", { n: playerName(), x: +player.x.toFixed(2), y: +player.y.toFixed(2), a: Math.round(player.angle), fz: +(player.floorZ + (mp.fly ? jumpZ : 0)).toFixed(2),
+        z: myZone(), ph: phoneUp ? 1 : 0, fl: flashlightOn ? 1 : 0, cr: crouching ? 1 : 0, dn: state === "down" ? 1 : 0, ch: Math.max(0, myChar()), hat: myHat() ? myHat().id : 0, vs: hasVictory() ? 1 : 0, cs: finale === "chase" ? 1 : 0, kb: iAmKiller() && mp.killerBoss ? 1 : 0, gd: mp.god && iAmAdmin() ? 1 : 0 });
     }
   }
   if (state === "playing") mpSendMonsters(dt);
-  if (mp.god && state === "playing") { danger = 0; ghost.hunting = false; ghost.rushLeft = 0; }   // 🛡 the ghost can't see invisible ADMIN
+  if (state === "playing" && iAmKiller()) mpKillerTick(dt);   // 🔪
+  if (mp.pendingCut && state === "playing") { const d = mp.pendingCut; mp.pendingCut = null; mpApplyCut(d); }   // 🎬
+  if (mpInvisible() && state === "playing") {                // 🛡 the ghost can't see invisible ADMIN (or the possessed)…
+    danger = 0;
+    if (mpGhostTarget() === player) { ghost.hunting = false; ghost.rushLeft = 0; }   // (…but she can still hunt the others)
+  }
   const now = performance.now() / 1000, k = Math.min(1, dt * MP.smooth);
   let hud = MP.teamTitle;
   for (const name in mp.others) {
@@ -2775,7 +3014,7 @@ function mpGotPos(d) {
   o.moving = o.tx !== undefined && Math.hypot(d.x - o.tx, d.y - o.ty) > 0.05;   // (did they move since last time? the spider can hear that)
   if (d.dn && !o.down && state === "playing") showToast(MP.buddyDown.replace("{name}", d.n), 3);
   if (!d.dn && o.down && state === "playing") showToast(MP.buddyUp.replace("{name}", d.n), 2.5);
-  Object.assign(o, { tx: d.x, ty: d.y, tfz: d.fz, ta: d.a, zone: d.z, phone: d.ph, light: d.fl, crouch: d.cr, down: !!d.dn, ch: d.ch || 0, hat: hatById(d.hat), victory: !!d.vs, heard: performance.now() / 1000 });
+  Object.assign(o, { tx: d.x, ty: d.y, tfz: d.fz, ta: d.a, zone: d.z, phone: d.ph, light: d.fl, crouch: d.cr, down: !!d.dn, ch: d.ch || 0, hat: hatById(d.hat), victory: !!d.vs, chase: !!d.cs, boss: !!d.kb, god: !!d.gd, heard: performance.now() / 1000 });
 }
 // ---------- 👥 STEP 3: sharing the game ----------
 // Run something with a "seeded" random (so every player builds exactly the same hospital)
@@ -2795,8 +3034,34 @@ function mpMaybeHospital() {
 function mpInCave(name) { return name === playerName() ? myZone() === "cave" : !!(mp.others[name] && mp.others[name].zone === "cave"); }
 function mpCaveBoss() { return ((mp.order || []).find(n => mpHere(n) && mpInCave(n)) || playerName()) === playerName(); }
 function mpOthersInCave() { if (!mp.inGame) return false; for (const n in mp.others) if (mp.others[n].zone === "cave") return true; return false; }
+// 👻 The ghost "boss" = the first player who is OUTSIDE. Their game moves the ghost for everyone.
+function mpGhostBoss() { return ((mp.order || []).find(n => mpHere(n) && (n === playerName() ? myZone() === "out" : mp.others[n].zone === "out")) || playerName()) === playerName(); }
+function mpFollowsGhost() { return mp.inGame && !mpGhostBoss() && !!mp.gho && performance.now() / 1000 - mp.ghoHeard < MP.forgetSeconds; }
+// Who should the ghost go for? The closest player who is outside (and not knocked down)
+function mpGhostTarget() {
+  let best = player, bd = mpInvisible() ? Infinity : Math.hypot(player.x - ghost.x, player.y - ghost.y);   // (🛡 she can't see invisible ADMIN)
+  if (mp.inGame) for (const n in mp.others) {
+    const o = mp.others[n];
+    if (o.zone !== "out" || o.down || isKiller(n)) continue;
+    const dd = Math.hypot(o.x - ghost.x, o.y - ghost.y);
+    if (dd < bd) { bd = dd; best = o; }
+  }
+  return best;
+}
+// Not the ghost boss: she glides to where the boss says (and she can still get YOU)
+function mpFollowGhost(dt) {
+  const d = mp.gho, k = Math.min(1, dt * MP.smooth);
+  if (Math.hypot(d[0] - ghost.x, d[1] - ghost.y) > 8) { ghost.x = d[0]; ghost.y = d[1]; }
+  else { ghost.x += (d[0] - ghost.x) * k; ghost.y += (d[1] - ghost.y) * k; }
+  if (d[2] && !ghost.hunting && myZone() === "out") ghostSeesYou();
+  ghost.hunting = !!d[2];
+  ghost.rushLeft = d[4] ? 1 : 0;
+}
+// 👹 The final-boss "boss" = the first player in the chase. Their game moves it for everyone in the chase.
+function mpChaseBoss() { return ((mp.order || []).find(n => mpHere(n) && (n === playerName() ? finale === "chase" : !!mp.others[n].chase)) || playerName()) === playerName(); }
 // The boss sends where the monsters are
 function mpSendMonsters(dt) {
+  mpSendGhost(dt);
   if (!hospital || myZone() !== "cave" || !mpCaveBoss()) return;
   mp.monT = (mp.monT || 0) - dt;
   if (mp.monT > 0) return;
@@ -2804,6 +3069,14 @@ function mpSendMonsters(dt) {
   const r2 = (v) => Math.round(v * 100) / 100;
   RT.send(mp.topic, "mon", { s: [r2(spider.x), r2(spider.y), spider.mode, r2(spider.down), spider.target || "", spider.moving ? 1 : 0],
                              z: zombies.map(z => [r2(z.x), r2(z.y), r2(z.down)]) });
+}
+function mpSendGhost(dt) {
+  if (!mpGhostBoss() || myZone() !== "out" || finale === "chase") return;
+  mp.ghoT = (mp.ghoT || 0) - dt;
+  if (mp.ghoT > 0) return;
+  mp.ghoT = MP.monsterSendEvery;
+  const r2 = (v) => Math.round(v * 100) / 100;
+  RT.send(mp.topic, "gho", { g: [r2(ghost.x), r2(ghost.y), ghost.hunting ? 1 : 0, r2(Math.max(0, ghost.stunLeft)), ghost.rushLeft > 0 ? 1 : 0] });
 }
 function mpGotMonsters(d) {
   mp.mon = d; mp.monHeard = performance.now() / 1000;
@@ -2841,6 +3114,15 @@ function mpGotMessage(ev, d) {
     subscribers = Math.max(subscribers, S.hospital.spawnAtSubscribers[mode]);
     withSeed(d.seed, () => spawnHospital({ x: d.x, y: d.y, angle: d.a }));
   } else if (ev === "mon" && mp.inGame && !(myZone() === "cave" && mpCaveBoss())) mpGotMonsters(d);   // (the boss ignores this)
+  else if (ev === "gho" && mp.inGame && d.g && !(mpGhostBoss() && myZone() === "out")) {      // 👻 where the shared ghost is
+    mp.gho = d.g; mp.ghoHeard = performance.now() / 1000; ghost.stunLeft = d.g[3];
+  } else if (ev === "gstun" && mp.inGame && mpGhostBoss() && ghost.stunLeft <= 0) {            // a teammate shone a light on her
+    ghost.stunLeft = S.ghost.stunSeconds; ghost.rushLeft = 0; showToast(S.text.stunned, 2.5);
+  } else if (ev === "ghunt" && mp.inGame && mpGhostBoss()) {                                    // a teammate's danger bar is full
+    mp.huntHelpUntil = performance.now() / 1000 + MP.ghostHuntHelp;
+    if (!ghost.hunting) { ghost.hunting = true; if (myZone() === "out") ghostSeesYou(); }
+  } else if (ev === "cut") { mpGotCut(d);                                                        // 🎬 a teammate started a cutscene
+  } else if (ev === "grin" && mp.inGame && d.g) { mp.grin = d.g; mp.grinHeard = performance.now() / 1000; }   // 👹 where the shared final boss is
   else if (ev === "revived" && mp.inGame) {
     if (mp.others[d.n]) mp.others[d.n].down = false;
     if (d.by === playerName()) { showToast(MP.youRevived.replace("{name}", d.n), 3); unlockAch("mpRevive"); }   // 🏆❤️
@@ -2859,10 +3141,13 @@ function cleanChat(text) {
   if (LB.badWords.some(w => squashed.includes(w))) return MP.chatBlocked;            // (sneaky spacing like "b a d")
   return text.split(" ").map(word => {
     const plain = word.replace(/[^A-Za-z0-9]/g, "");
-    return plain && !nameIsOk(plain) ? MP.chatBlocked : word;
+    return plain && !nameIsOk(plain, true) ? MP.chatBlocked : word;
   }).join(" ");
 }
+let monsterSaysUntil = 0, monsterSaysText = "";
 function addChatLine(name, text) {
+  const said = String(text).trim();
+  if (S.monsterSays.triggers.includes(said)) { monsterSaysText = said; monsterSaysUntil = performance.now() / 1000 + S.monsterSays.seconds; }   // 💬 67!
   const line = document.createElement("div");
   const who = document.createElement("b"); who.textContent = name + ": ";
   line.append(who, document.createTextNode(text));
@@ -2909,11 +3194,15 @@ function showAdminBox() {
   $("btnAdminShow").classList.toggle("hidden", !on);                       // 👁 the Hide/Show button (top right)
   $("btnAdminShow").textContent = mp.adminHidden ? MP.adminShow : MP.adminHide;
   $("adminPowers").classList.toggle("hidden", !on || !!mp.adminHidden);
-  if (!on) { mp.god = false; return; }
+  if (!on) { mp.god = false; mp.fly = false; mp.infAmmo = false; return; }
   $("btnAdminKill").textContent = MP.adminKill;
   $("btnAdminGod").textContent = mp.god ? MP.adminGodOn : MP.adminGodOff;
   $("btnAdminGod").classList.toggle("on", !!mp.god);
   $("btnAdminWin").textContent = MP.adminWin;
+  $("btnAdminFly").textContent = mp.fly ? MP.adminFlyOn : MP.adminFlyOff;
+  $("btnAdminAmmo").textContent = mp.infAmmo ? MP.adminAmmoOn : MP.adminAmmoOff;
+  $("btnAdminAmmo").classList.toggle("on", !!mp.infAmmo);
+  $("btnAdminFly").classList.toggle("on", !!mp.fly);
   $("btnAdminWin").classList.toggle("hidden", playMode === "endless");   // (you can't "win" Endless)
   $("adminTargets").classList.add("hidden");
 }
@@ -2933,6 +3222,30 @@ function adminPickTarget() {
     box.appendChild(b);
   }
   box.classList.remove("hidden");
+}
+// ---------- 🎬 SHARED CUTSCENES: when one player starts a cutscene, everyone watches it and is teleported to them ----------
+function mpSendCut(kind) {
+  if (!mp.inGame) return;
+  RT.send(mp.topic, "cut", { k: kind, n: playerName(), x: +player.x.toFixed(2), y: +player.y.toFixed(2), a: Math.round(player.angle), l: player.level, fz: player.floorZ });
+}
+function mpGotCut(d) {
+  if (!mp.inGame || !hospital || !d || d.n === playerName()) return;
+  if (["playing", "down", "paused"].includes(state)) mpApplyCut(d);
+  else mp.pendingCut = d;                       // (busy with something else: do it as soon as you're back to playing)
+}
+function mpApplyCut(d) {
+  if (iAmKiller()) return;                                                          // (🔪 the possessed stays outside)
+  if (d.k === "hatch" && (hospital.keyDropped || player.level === 0)) return;     // (you've already been down there)
+  if (d.k === "finale" && (finale === "chase" || state === "finale")) return;
+  $("downScreen").classList.add("hidden"); $("pauseScreen").classList.add("hidden");
+  hideGunButtons(); endMash();
+  player.x = d.x; player.y = d.y; player.angle = d.a;            // 🚀 teleport to them
+  player.level = d.l; player.floorZ = d.fz;
+  onStairs = false; crouching = false; jumpZ = 0; jumpV = 0;
+  state = "playing";
+  showToast(MP.cutFrom.replace("{name}", d.n), 4);
+  if (d.k === "hatch") startHatchCutscene(true);
+  else if (d.k === "finale") startFinale(true);
 }
 // You got zapped: the ADMIN jump scare, then you're out (no reviving)
 function adminZapMe() {
@@ -3287,7 +3600,7 @@ async function confirmName() {
   const name = $("playerNameInput").value.trim().replace(/\s+/g, " ");
   const msg = $("nameMsg");
   if (name === "") { msg.textContent = LB.noName; return; }
-  if (!nameIsOk(name)) { msg.textContent = LB.badName; return; }
+  if (!nameIsOk(name)) { msg.textContent = nameIsBlocked(name) ? LB.blockedName : LB.badName; return; }
   nameBusy = true;
   try {
     if (!nameSure) {                                 // first tap: is it free? then "are you sure?"
@@ -3402,7 +3715,7 @@ async function sendScore() {
   if (!lbPending) return;
   const name = playerName();
   const msg = $("lbSubmitMsg");
-  if (name === "" || !nameIsOk(name)) { msg.textContent = LB.badName; return; }
+  if (name === "" || !nameIsOk(name)) { msg.textContent = nameIsBlocked(name) ? LB.blockedName : LB.badName; return; }
   msg.textContent = LB.sending;
   $("btnLbSend").disabled = true;
   try {
@@ -3933,7 +4246,7 @@ function updateSpider(dt, walking) {
     if (spider.down <= 0) { spider.down = 0; spider.mode = "wander"; spider.timer = 0; pickSpiderTarget(); if (inCave) showToast(S.text.spiderUp, 2); }
     return;
   }
-  const noisy = inCave && (walking || landedNoise) && !crouching && !mp.god;   // crouching is silent (and 🛡 invisible ADMIN too)
+  const noisy = inCave && (walking || landedNoise) && !crouching && !mpInvisible();   // crouching is silent (and 🛡 invisible ADMIN too)
   const dist = Math.hypot(player.x - spider.x, player.y - spider.y);
   const hard = mode === "hard";
   if (inCave && dist < SP.touchDistance) { startScare("spider"); return; }   // touch it = jump scare (every mode)
@@ -4061,7 +4374,7 @@ function moveOneZombie(zombie, dt) {
     return false;
   }
   // shuffle straight at you (👥 or at the closest teammate in the cave)
-  let goX = player.x, goY = player.y, goD = mp.god ? Infinity : Math.hypot(player.x - zombie.x, player.y - zombie.y);   // (🛡 it can't see invisible ADMIN)
+  let goX = player.x, goY = player.y, goD = mpInvisible() ? Infinity : Math.hypot(player.x - zombie.x, player.y - zombie.y);   // (🛡 it can't see invisible ADMIN)
   if (mp.inGame) for (const n in mp.others) {
     const o = mp.others[n], od = Math.hypot(o.x - zombie.x, o.y - zombie.y);
     if (o.zone === "cave" && od < goD) { goX = o.x; goY = o.y; goD = od; }
@@ -4126,10 +4439,14 @@ function endGunCut() {
 // Would a shot hit the zombie right now? (it has to be standing, in front of you, close enough)
 // (gives back WHICH zombie you'd hit — the closest one under the + — or null)
 function gunOnTarget() {
-  if (!hospital || player.level !== 0) return null;
+  if (!hospital) return null;
   let target = null, bestD = Infinity;
-  const targets = activeZombies().slice();
-  if (spider.down <= 0) targets.push(spider);       // 🕷 you can shoot the spider too
+  const targets = player.level === 0 ? activeZombies().slice() : [];
+  if (spider.down <= 0 && player.level === 0) targets.push(spider);       // 🕷 you can shoot the spider too
+  if (mp.inGame && !iAmKiller()) for (const n in mp.others) {        // 🔪 …and the possessed player(s)!
+    const k = mp.others[n];
+    if (isKiller(n) && k.zone === myZone() && !k.down) targets.push(k);
+  }
   for (const z of targets) {
     if (z.down > 0) continue;
     const dx = z.x - player.x, dy = z.y - player.y, d = Math.hypot(dx, dy);
@@ -4143,30 +4460,37 @@ function gunOnTarget() {
 // BANG! One shot… then you drop the gun
 function shootGun() {
   if (state !== "playing" || !hasGun || !gunHeld) return;   // (you have to be HOLDING it)
-  if (bullets <= 0) { sfxTone("square", 500, 300, 0.04, 0.15); showToast(S.text.noAmmo, 2); return; }   // *click*
-  bullets--;
+  const infinite = mp.infAmmo && mp.inGame && iAmAdmin();     // ♾ ADMIN's infinite ammo
+  if (bullets <= 0 && !infinite) { sfxTone("square", 500, 300, 0.04, 0.15); showToast(S.text.noAmmo, 2); return; }   // *click*
+  if (!infinite) bullets--;
+  const left = infinite ? MP.infiniteSign : bullets;
   playGunshot();
   $("muzzle").classList.remove("hidden"); setTimeout(() => $("muzzle").classList.add("hidden"), 90);
   const hit = gunOnTarget();
-  if (hit === spider) {
+  if (hit && hit.kind === "buddy") {                                 // 💥 you shot the possessed: they freeze
+    RT.send(mp.topic, "kshot", { from: playerName(), to: hit.name });
+    showToast(MP.youShotKiller.replace("{name}", hit.name), 3.5);
+    sfxTone("sawtooth", 900, 200, 0.3, 0.2);
+  } else if (hit === spider) {
     const downFor = S.spider.gunDownByMode[mode] || S.spider.gunDownByMode.normal;
     spider.down = downFor; spider.mode = "wander"; spider.moving = false;
     if (mp.inGame) RT.send(mp.topic, "hit", { s: downFor });          // 👥 tell the team
-    showToast(S.text.gunHitSpider.replace("{down}", downFor) + S.text.bulletsLeft + bullets, 3.5);
+    showToast(S.text.gunHitSpider.replace("{down}", downFor) + S.text.bulletsLeft + left, 3.5);
     sfxTone("sawtooth", 1600, 400, 0.4, 0.2);                       // it SHRIEKS
     setTimeout(() => sfxNoise("lowpass", 400, 80, 0.4, 0.5), 250);   // THUD
   } else if (hit) {
     hit.down = S.zombie.downSeconds;
     if (mp.inGame) RT.send(mp.topic, "hit", { z: zombies.indexOf(hit), down: S.zombie.downSeconds });   // 👥
-    showToast(S.text.gunHit.replace("{down}", S.zombie.downSeconds) + S.text.bulletsLeft + bullets, 3.5);
+    showToast(S.text.gunHit.replace("{down}", S.zombie.downSeconds) + S.text.bulletsLeft + left, 3.5);
     setTimeout(() => sfxNoise("lowpass", 300, 80, 0.4, 0.5), 250);   // THUD (it hits the ground)
   } else {
-    showToast(S.text.gunMiss + S.text.bulletsLeft + bullets, 2.5);
+    showToast(S.text.gunMiss + S.text.bulletsLeft + left, 2.5);
   }
 }
 
 // Crouch (C key or 🧎): quieter and slower. Not allowed on Hard.
 function toggleCrouch() {
+  if (mp.fly && state === "playing") { mp.flyZ = Math.max(0, (mp.flyZ || 0) - MP.flyStep); return; }       // 🕊 flying ADMIN: go down
   if (state !== "playing") return;
   if (!tutAllows("crouch")) return;
   if (!S.crouchByMode[mode]) return;              // (no crouching: C does nothing)
@@ -4177,6 +4501,7 @@ function eyeH() { return (crouching ? S.crouch.eyeHeight : S.player.eyeHeight) +
 
 // Jump! (landing makes a thud the spider can hear)
 function doJump() {
+  if (mp.fly && state === "playing") { mp.flyZ = Math.min(MP.flyMax, (mp.flyZ || 0) + MP.flyStep); return; }   // 🕊 flying ADMIN: go up
   if (state !== "playing" || jumpZ > 0 || onStairs) return;
   if (!tutAllows("jump")) return;
   jumpV = S.jump.power;
@@ -4700,6 +5025,10 @@ function update(dt) {
     scare.t += dt;
     if (!scare.shrieked && scare.t >= MP.adminScareDark) { scare.shrieked = true; playShriek(); }
     if (scare.t >= MP.adminScareSeconds) gameOver("admin");
+  } else if (state === "scare" && scare.kind === "stab") {     // 🔪 stabbed by the possessed
+    scare.t += dt;
+    if (!scare.shrieked && scare.t >= 0.25) { scare.shrieked = true; playShriek(); }
+    if (scare.t >= MP.stabScareSeconds) gameOver("stab");
   } else if (state === "scare" && scare.kind === "grinner") {
     scare.t += dt;
     if (scare.t >= S.grinScare.seconds) gameOver("grinner");
@@ -4751,7 +5080,8 @@ function updatePlaying(dt) {
   }
   if (walk !== 0) {
     const a = player.angle * DEG;
-    const speed = S.player.moveSpeed * (sprinting ? S.player.sprintMultiplier : 1) * (crouching ? S.crouch.speed : 1);
+    const speed = S.player.moveSpeed * (sprinting ? S.player.sprintMultiplier : 1) * (crouching ? S.crouch.speed : 1)
+                * (iAmKiller() ? (mp.frozenT > 0 ? 0 : MP.killerSpeed) : 1);   // 🔪 the possessed is a little faster (and frozen after getting shot)
     movePlayer(Math.cos(a) * walk * speed * dt, Math.sin(a) * walk * speed * dt);
     updateStairs();
     const before = Math.floor(bobPhase / Math.PI);
@@ -4764,7 +5094,12 @@ function updatePlaying(dt) {
 
   // 1b. Jumping
   landedNoise = false;
-  if (jumpZ > 0) {
+  if (mp.fly) {                                    // 🕊 ADMIN is flying: float to the height they picked (no falling)
+    const top = (inHospitalNow() || player.level === 0) ? MP.flyIndoorMax : MP.flyMax;
+    mp.flyZ = Math.min(mp.flyZ || 0, top);
+    jumpZ += (Math.max(0.001, mp.flyZ) - jumpZ) * Math.min(1, dt * MP.flySpeed);
+    jumpV = 0;
+  } else if (jumpZ > 0) {
     jumpZ += jumpV * dt;
     jumpV -= S.jump.gravity * dt;
     if (jumpZ <= 0) { jumpZ = 0; jumpV = 0; landedNoise = true; playStep(); playStep(); }
@@ -4791,16 +5126,22 @@ function updatePlaying(dt) {
   // Full danger = she starts chasing you. Calm down and she gives up.
   // Inside the hospital she stops chasing (and rushing) until you go back out.
   const playerInside = inHospitalNow();
-  const safeFromGhost = playerInside;   // inside the hospital AND in the basement, the ghost can't get you
+  const safeFromGhost = playerInside;
+  const followG = mpFollowsGhost();     // 👥 someone else's game moves the ghost   // inside the hospital AND in the basement, the ghost can't get you
   ghost.fz = 0;                        // (she never goes down into the basement)
-  if (safeFromGhost) {
+  if (safeFromGhost && !followG) {
     if (ghost.hunting || ghost.rushLeft > 0) showToast(S.text.chaseStopped, 3);
     ghost.hunting = false;
     ghost.rushLeft = 0;
     ghost.rushTimer = 0;
   }
-  if (danger >= 100 && !ghost.hunting && !safeFromGhost) { ghost.hunting = true; ghostSeesYou(); }
-  if (ghost.hunting && danger < S.ghost.huntStopsAt && finale !== "chase") {
+  if (followG && danger >= 100 && !safeFromGhost) {      // 👥 tell the ghost boss: she should come for us!
+    mp.huntT = (mp.huntT || 0) - dt;
+    if (mp.huntT <= 0) { mp.huntT = 1; RT.send(mp.topic, "ghunt", { n: playerName() }); }
+  }
+  if (!followG && danger >= 100 && !ghost.hunting && !safeFromGhost) { ghost.hunting = true; ghostSeesYou(); }
+  const teamWantsHunt = mp.inGame && (mp.huntHelpUntil || 0) > performance.now() / 1000;
+  if (!followG && ghost.hunting && danger < S.ghost.huntStopsAt && !teamWantsHunt && finale !== "chase") {
     ghost.hunting = false;
     showToast(S.text.huntOver, 2.5);
   }
@@ -4833,6 +5174,7 @@ function updatePlaying(dt) {
   const stunBlocked = danger >= S.ghost.stunBlockedAt;
   lightBlocked = aimingAtHer && stunBlocked && ghost.stunLeft <= 0;
   if (ghost.stunLeft <= 0 && ghost.stunCooldown <= 0 && aimingAtHer && !stunBlocked) {
+    if (followG) RT.send(mp.topic, "gstun", { n: playerName() });   // 👥 tell the ghost boss you stunned her
     ghost.stunLeft = S.ghost.stunSeconds;
     ghost.rushLeft = 0;
     showToast(S.text.stunned, 2.5);
@@ -4841,7 +5183,9 @@ function updatePlaying(dt) {
   // 4. The ghost circles you and comes closer as danger rises.
   //    When she's hunting, she walks straight at you.
   //    Sometimes (half the time) she suddenly RUNS at you.
-  if (ghost.stunLeft <= 0 && !(finale === "chase" && chaseT < S.finale.headStart)) {   // frozen while stunned (or at the start of the chase)
+  const tgt = mpGhostTarget();          // (in Multiplayer she goes for whoever is closest)
+  if (followG) mpFollowGhost(dt);
+  else if (ghost.stunLeft <= 0 && !(finale === "chase" && chaseT < S.finale.headStart)) {   // frozen while stunned (or at the start of the chase)
     if (!ghost.hunting && ghost.rushLeft <= 0 && !safeFromGhost) {
       ghost.rushTimer += dt;
       if (ghost.rushTimer >= S.ghost.rushEverySeconds) {
@@ -4850,7 +5194,7 @@ function updatePlaying(dt) {
       }
     }
     if (ghost.rushLeft > 0 && !ghost.hunting) {
-      const rx = player.x - ghost.x, ry = player.y - ghost.y, rd = Math.hypot(rx, ry);
+      const rx = tgt.x - ghost.x, ry = tgt.y - ghost.y, rd = Math.hypot(rx, ry);
       if (rd > 0.001) {
         ghost.x += (rx / rd) * S.ghost.rushSpeed * monsterSpeed * dt;
         ghost.y += (ry / rd) * S.ghost.rushSpeed * monsterSpeed * dt;
@@ -4858,7 +5202,7 @@ function updatePlaying(dt) {
       ghost.rushLeft -= dt;
       if (ghost.rushLeft <= 0) placeGhostAway();   // she vanishes
     } else if (ghost.hunting) {
-      const hx = player.x - ghost.x, hy = player.y - ghost.y, hd = Math.hypot(hx, hy);
+      const hx = tgt.x - ghost.x, hy = tgt.y - ghost.y, hd = Math.hypot(hx, hy);
       if (hd > 0.001) {
         const hs = finale === "chase" ? S.finale.ghostSpeed : S.ghost.huntSpeed;
         ghost.x += (hx / hd) * hs * monsterSpeed * dt;
@@ -5134,6 +5478,11 @@ function movePlayer(dx, dy) {
       if (stairAt(st, player.x, player.y, 0) === null) {
         if (player.level === 2) pushOutOfLine(st.bottomLine);   // don't fall down the hole
         else pushOutOfLine(st.topLine);                         // can't walk under the top of the stairs
+      }
+      if (finale === "chase" && player.level === 1 && !onStairs) {   // 🧱 the final chase: a brick wall blocks the stairs
+        const bx = player.x, by = player.y;
+        pushOutOfLine(st.bottomLine);
+        if ((bx !== player.x || by !== player.y) && !cheatToastShown) { cheatToastShown = true; showToast(S.hospital.cheatWallToast, 2.5); setTimeout(() => cheatToastShown = false, 3000); }
       }
     }
     const myFloor = player.level === 2 ? S.hospital.ceilingHeight : player.level === 0 ? -S.hospital.ceilingHeight : 0;
@@ -5564,7 +5913,7 @@ function vossLine(txt) {
 function vossSays(name) { if (S.vossVoice.on) playVoice(name, S.vossVoice.volume); }
 
 function startScare(kind = "ghost") {
-  if (mp.inGame && (mp.safeT > 0 || mp.god) && kind !== "admin") return;   // 👥 (just revived, or 🛡 ADMIN is invisible)
+  if (mp.inGame && (mp.safeT > 0 || mpInvisible()) && kind !== "admin" && kind !== "stab") return;   // (🔪 the possessed can't die either)   // 👥 (just revived, or 🛡 ADMIN is invisible)
   setTalking(false);
   state = "scare";
   scare = { t: 0, shrieked: false, kind };
@@ -6018,7 +6367,7 @@ function updateUI() {
   $("btnKey").classList.toggle("on", keyHeld);
   $("btnShoot").classList.toggle("on", gunHeld);
   $("btnFire").classList.toggle("hidden", !(gunHeld && hasGun && state === "playing"));
-  $("ammoBadge").textContent = bullets;
+  $("ammoBadge").textContent = mp.infAmmo && mp.inGame && iAmAdmin() ? MP.infiniteSign : bullets;
   if (finale === "chase") {
     legText = "";
     const hint = S.legHintsByMode[mode];                 // Easy: distance + arrow, Normal: distance, Hard: nothing
@@ -6255,6 +6604,7 @@ function renderScene(c, w, h, o) {
   function drawWall(seg) {
     const L = S.hospital;
     if (seg.dave) { drawDaveWall(seg); return; }
+    if (seg.brick) { drawCheatWall(seg); return; }
     if (seg.cave) {
       // a rocky cave wall with lumps and a jagged top
       const mc2 = toCam(seg.mx, seg.my, 0), zc2 = Math.max(0.3, mc2.z);
@@ -6268,7 +6618,11 @@ function renderScene(c, w, h, o) {
         quad([wallRect(seg, lp.u - lu, lp.u - lu, lh, lh, -0.03)[0], wallRect(seg, lp.u, lp.u, lh - lp.r * 0.8, lh - lp.r * 0.8, -0.03)[0],
               wallRect(seg, lp.u + lu, lp.u + lu, lh, lh, -0.03)[0], wallRect(seg, lp.u, lp.u, lh + lp.r * 0.7, lh + lp.r * 0.7, -0.03)[0]],
              shade(L.caveRockColor, light2 * lp.tone, fa2, fog));
+        quad([wallRect(seg, lp.u - lu * 0.7, lp.u - lu * 0.7, lh + lp.r * 0.3, lh + lp.r * 0.3, -0.035)[0], wallRect(seg, lp.u, lp.u, lh + lp.r * 0.65, lh + lp.r * 0.65, -0.035)[0],
+              wallRect(seg, lp.u + lu * 0.7, lp.u + lu * 0.7, lh + lp.r * 0.3, lh + lp.r * 0.3, -0.035)[0], wallRect(seg, lp.u, lp.u, lh + lp.r * 0.4, lh + lp.r * 0.4, -0.035)[0]],
+             shade(L.caveRockColor, light2 * lp.tone * 1.35, fa2, fog));          // light catching the top of the lump
       }
+      if (zc2 < L.detailDistance) drawCaveWallDetails(seg, top2, light2, fa2);
       return;
     }
     const side = inside ? -1 : 1;                       // details go on the side you're looking at
@@ -6290,9 +6644,9 @@ function renderScene(c, w, h, o) {
       else { quad(wallRect(seg, 0.5 - dw, 0.5 + dw, 0.9, L.doorHeight, 0), "#0c111b"); quad(wallRect(seg, 0.5 - dw, 0.5 + dw, 0, 0.9, 0), "#090a08"); }
     } else {
       quad(wallRect(seg, 0, 1, bottom, top, 0), shade(color, light, fa, fog));
-      if (inside) quad(wallRect(seg, 0, 1, bottom, bottom + 1.2, side * 0.01), shade([88, 104, 96], light, fa, fog));  // tiles
-      else quad(wallRect(seg, 0, 1, 0, 0.7, 0.01), shade([40, 42, 36], light, fa, fog));                             // dirt
+      if (!inside) quad(wallRect(seg, 0, 1, 0, 0.7, 0.01), shade([40, 42, 36], light, fa, fog));                     // dirt
     }
+    if (inside) drawWallDetails(seg, bottom, top, side, light, fa, zc, doorway ? 0.5 - dw : 1, doorway ? 0.5 + dw : 1);
 
     // Windows (inside you only see the ones on your floor)
     for (const [h0, h1] of L.windowFloors) {
@@ -6352,6 +6706,141 @@ function renderScene(c, w, h, o) {
     }
   }
 
+  // 🧱 A brick wall over the stairs (final chase only), with "STOP CHEATING" sprayed on it
+  function drawCheatWall(seg) {
+    const L = S.hospital, top = L.ceilingHeight;
+    const mc = toCam(seg.mx, seg.my, 0), zc = Math.max(0.3, mc.z);
+    const light = lightAt(clamp(w / 2 + (mc.s / zc) * focal, 0, w), zc) * 1.3, fa = fogAt(zc);
+    quad(wallRect(seg, 0, 1, 0, top, 0), shade(L.brickColor, light, fa, fog));
+    c.strokeStyle = L.mortarColor; c.lineWidth = 1.5;
+    const du = L.brickLength / seg.len;
+    for (let row = 0, hh = 0; hh < top; row++, hh += L.brickHeight) {
+      const q = wallRect(seg, 0, 1, hh, hh, 0); line3(q[0], q[1]);
+      for (let u = (row % 2) * du / 2; u < 1; u += du) { const v = wallRect(seg, u, u, hh, Math.min(top, hh + L.brickHeight), 0); line3(v[0], v[3]); }
+    }
+    for (let i = 0; i < 9; i++) {                       // some darker bricks so it doesn't look painted
+      const u = ((i * 0.37) % 1) * (1 - du), hh = Math.floor((i * 0.61 % 1) * top / L.brickHeight) * L.brickHeight;
+      quad(wallRect(seg, u, u + du, hh, hh + L.brickHeight, 0.002), "rgba(0,0,0,0.18)");
+    }
+    // the words, sprayed on in white with drips (squished to fit the wall the way you see it)
+    const q = wallRect(seg, 0.04, 0.96, top * 0.4, top * 0.72, 0.004);
+    if (q.every((p) => p.z > 0.3)) {
+      const P = q.map((p) => [w / 2 + (p.s / p.z) * focal, horizon + ((eye - p.h) * focal) / p.z]);
+      const left = clamp(Math.min(P[0][0], P[1][0]), 0, w), right = clamp(Math.max(P[0][0], P[1][0]), 0, w);
+      const wide = right - left;                        // (only the part of the wall you can see on screen)
+      if (wide > 40) {
+        const midH = (Math.abs(P[3][1] - P[0][1]) + Math.abs(P[2][1] - P[1][1])) / 2;
+        const size = Math.min(midH * 0.7, wide / (seg.text.length * 0.62));
+        const X = (left + right) / 2, Y = (P[0][1] + P[1][1] + P[2][1] + P[3][1]) / 4;
+        quad(wallRect(seg, 0, 1, 0, top, 0.003), "rgba(0,0,0,0)");   // (just to clip to the wall)
+        c.save(); c.clip();
+        c.font = `900 ${Math.max(1, size)}px sans-serif`; c.textAlign = "center"; c.textBaseline = "middle";
+        c.fillStyle = shade([245, 245, 240], Math.max(1.1, light), fa, fog);
+        c.fillText(seg.text, X, Y);
+        for (const [dx, dl] of [[-0.35, 0.6], [0.1, 0.9], [0.32, 0.5]]) c.fillRect(X + dx * wide, Y + size * 0.35, Math.max(1, size * 0.07), size * dl);
+        c.restore();
+        c.textAlign = "start"; c.textBaseline = "alphabetic";
+      }
+    }
+  }
+
+  // 🕳 Cave wall: rock layers, dark cracks, slimy moss and water trickling down (shiny when your light hits it)
+  function drawCaveWallDetails(seg, top, light, fa) {
+    const L = S.hospital, ob = -0.02;
+    if (!seg.cdeco) {
+      const r = makeRandom(Math.floor(Math.abs(seg.mx * 91.7 + seg.my * 53.9)) + 11);
+      const strata = []; for (let i = 0; i < L.caveStrata; i++) strata.push([base + 0.4 + r() * (L.ceilingHeight - 0.8), r() * 0.25, r()]);
+      seg.cdeco = { strata, wet: r() < L.caveWetChance ? [0.15 + r() * 0.7, 0.03 + r() * 0.05] : null, moss: r() < L.caveMossChance ? [r(), r() * 1.2, 0.08 + r() * 0.1] : null,
+                    crack: [r(), 0.5 + r() * 1.5, r()] };
+    }
+    const D = seg.cdeco;
+    for (const [hh, wob, k] of D.strata) {               // rock layers (wavy darker lines)
+      const pts = [];
+      for (let i = 0; i <= 4; i++) { const u = i / 4, y = hh + Math.sin(u * 6 + k * 9) * wob * 0.5; pts.push(wallRect(seg, u, u, y, y, ob)[0]); }
+      for (let i = 4; i >= 0; i--) { const u = i / 4, y = hh + Math.sin(u * 6 + k * 9) * wob * 0.5 - 0.06 - k * 0.05; pts.push(wallRect(seg, u, u, y, y, ob)[0]); }
+      quad(pts, shade(L.caveRockColor, light * 0.55, fa, fog));
+    }
+    { const [u, hh, k] = D.crack; c.strokeStyle = "rgba(0,0,0,0.55)"; c.lineWidth = 1.5;   // a deep crack
+      let pu = u, ph = base + hh;
+      for (let i = 0; i < 5; i++) { const nu = pu + ((i % 2 ? 1 : -1) * (0.03 + k * 0.04)), nh = ph + 0.3; line3(wallRect(seg, pu, pu, ph, ph, ob)[0], wallRect(seg, nu, nu, nh, nh, ob)[0]); pu = nu; ph = nh; } }
+    if (D.moss) {                                         // slimy green moss
+      const [u, hh, wd] = D.moss;
+      quad([wallRect(seg, u - wd, u - wd, base, base, ob)[0], wallRect(seg, u + wd, u + wd, base, base, ob)[0],
+            wallRect(seg, u + wd * 0.6, u + wd * 0.6, base + hh + 0.3, base + hh + 0.3, ob)[0], wallRect(seg, u - wd * 0.4, u - wd * 0.4, base + hh + 0.5, base + hh + 0.5, ob)[0]], shade([46, 64, 30], light, fa, fog));
+    }
+    if (D.wet) {                                          // 💧 water trickling down the rock (glistens in your light)
+      const [u, wd] = D.wet, shine = Math.min(0.55, 0.12 + light * 0.5);
+      quad([wallRect(seg, u - wd, u - wd, top, top, ob - 0.005)[0], wallRect(seg, u + wd, u + wd, top, top, ob - 0.005)[0],
+            wallRect(seg, u + wd * 1.4, u + wd * 1.4, base, base, ob - 0.005)[0], wallRect(seg, u - wd * 0.6, u - wd * 0.6, base, base, ob - 0.005)[0]], "rgba(10,8,6,0.35)");
+      quad(wallRect(seg, u - wd * 0.15, u + wd * 0.15, base + 0.1, top, ob - 0.01), `rgba(190,200,205,${shine})`);
+      const t2 = (((o.time * 0.5 + u * 3) % 1) + 1) % 1, dh = top - t2 * (top - base);          // a drop sliding down
+      quad(wallRect(seg, u - wd * 0.3, u + wd * 0.3, dh - 0.08, dh, ob - 0.015), `rgba(220,230,235,${shine + 0.2})`);
+    }
+  }
+
+  // 🏥 Old hospital wall: tiles on the bottom half, a handrail, a baseboard, water stains, cracks, peeling paint and blood
+  function drawWallDetails(seg, bottom, top, side, light, fa, zc, gapA, gapB) {
+    const L = S.hospital, o1 = side * 0.01, o2 = side * 0.02, o3 = side * 0.035;
+    if (!seg.deco) {                                   // (made once per wall, the same for every player)
+      const r = makeRandom(Math.floor(Math.abs(seg.mx * 137.1 + seg.my * 71.3)) + 7);
+      seg.deco = { stain: r() < L.stainChance ? [0.1 + r() * 0.7, 0.05 + r() * 0.1, 0.8 + r() * 1.2] : null,
+                   crack: r() < L.crackChance ? [r(), 1.6 + r() * 1.2, r()] : null,
+                   blood: r() < L.wallBloodChance ? [0.15 + r() * 0.6, 0.9 + r() * 0.6, r()] : null,
+                   peel: r() < L.peelChance ? [0.1 + r() * 0.75, 1.5 + r() * 1.2, 0.05 + r() * 0.08] : null };
+    }
+    const parts = gapA < 1 ? [[0, gapA], [gapB, 1]] : [[0, 1]];
+    for (const [u0, u1] of parts) {
+      quad(wallRect(seg, u0, u1, bottom, bottom + L.tileHeight, o1), shade(L.wallTileColor, light, fa, fog));      // tiles
+      quad(wallRect(seg, u0, u1, bottom, bottom + 0.12, o2), shade(L.baseboardColor, light, fa, fog));             // baseboard
+      quad(wallRect(seg, u0, u1, bottom + 0.12, bottom + 0.45, o2), "rgba(30,26,16,0.22)");                         // dirt near the floor
+      quad(wallRect(seg, u0, u1, bottom + L.tileHeight - 0.03, bottom + L.tileHeight + 0.05, o2), shade(L.railColor, light * 0.8, fa, fog));   // top strip
+      quad(wallRect(seg, u0, u1, bottom + L.railHeight - 0.03, bottom + L.railHeight + 0.04, o3), shade(L.railColor, light * 1.1, fa, fog));  // handrail
+      quad(wallRect(seg, u0, u1, bottom + L.railHeight - 0.04, bottom + L.railHeight - 0.03, o3), "rgba(0,0,0,0.4)");
+    }
+    if (zc > L.detailDistance) return;
+    // tile lines
+    c.strokeStyle = L.wallTileLine; c.lineWidth = 1;
+    for (let hh = bottom + 0.12 + L.tileSize; hh < bottom + L.tileHeight - 0.05; hh += L.tileSize)
+      for (const [u0, u1] of parts) { const q = wallRect(seg, u0, u1, hh, hh, o1); line3(q[0], q[1]); }
+    const du = L.tileSize / seg.len;
+    for (let u = du; u < 1; u += du) {
+      if (u > gapA && u < gapB) continue;
+      const q = wallRect(seg, u, u, bottom + 0.12, bottom + L.tileHeight - 0.03, o1); line3(q[0], q[3]);
+    }
+    const D = seg.deco;
+    if (D.stain) {                                     // brown water stain running down from the ceiling
+      const [u, wd, len] = D.stain;
+      quad([wallRect(seg, u - wd, u - wd, top, top, o1)[0], wallRect(seg, u + wd, u + wd, top, top, o1)[0],
+            wallRect(seg, u + wd * 0.4, u + wd * 0.4, top - len, top - len, o1)[0], wallRect(seg, u - wd * 0.3, u - wd * 0.3, top - len * 0.8, top - len * 0.8, o1)[0]], "rgba(28,24,12,0.4)");
+      quad([wallRect(seg, u - wd * 1.6, u - wd * 1.6, top, top, o1)[0], wallRect(seg, u + wd * 1.6, u + wd * 1.6, top, top, o1)[0],
+            wallRect(seg, u + wd, u + wd, top - 0.35, top - 0.35, o1)[0], wallRect(seg, u - wd, u - wd, top - 0.3, top - 0.3, o1)[0]], "rgba(24,20,10,0.3)");
+    }
+    if (D.peel) {                                      // a patch of peeling paint
+      const [u, hh, wd] = D.peel;
+      quad([wallRect(seg, u, u, bottom + hh, bottom + hh, o1)[0], wallRect(seg, u + wd, u + wd, bottom + hh + 0.05, bottom + hh + 0.05, o1)[0],
+            wallRect(seg, u + wd * 0.8, u + wd * 0.8, bottom + hh + 0.3, bottom + hh + 0.3, o1)[0], wallRect(seg, u + wd * 0.1, u + wd * 0.1, bottom + hh + 0.25, bottom + hh + 0.25, o1)[0]],
+           shade([90, 92, 80], light, fa, fog));
+    }
+    if (D.crack) {                                     // a zig-zag crack in the plaster
+      const [u, hh, k] = D.crack;
+      c.strokeStyle = "rgba(20,20,18,0.6)"; c.lineWidth = 1.2;
+      let pu = u, ph = bottom + hh;
+      for (let i = 0; i < 5; i++) {
+        const nu = pu + ((i % 2 ? 1 : -1) * (0.02 + k * 0.03)) * (1.5 / seg.len), nh = ph + 0.22;
+        line3(wallRect(seg, pu, pu, ph, ph, o1)[0], wallRect(seg, nu, nu, nh, nh, o1)[0]); pu = nu; ph = nh;
+      }
+    }
+    if (D.blood) {                                     // 🩸 a bloody handprint smear with drips running down
+      const [u, hh, k] = D.blood, wd = 0.25 / seg.len;
+      quad([wallRect(seg, u, u, bottom + hh, bottom + hh, o2)[0], wallRect(seg, u + wd, u + wd, bottom + hh + 0.08, bottom + hh + 0.08, o2)[0],
+            wallRect(seg, u + wd * 1.3, u + wd * 1.3, bottom + hh + 0.3, bottom + hh + 0.3, o2)[0], wallRect(seg, u + wd * 0.2, u + wd * 0.2, bottom + hh + 0.28, bottom + hh + 0.28, o2)[0]], "rgba(110,8,8,0.8)");
+      for (let i = 0; i < 4; i++) {
+        const du2 = u + wd * (0.15 + i * 0.28), len = 0.2 + ((k * 7 + i * 3.3) % 1) * 0.5, wd2 = 0.012 / seg.len;
+        quad(wallRect(seg, du2 - wd2, du2 + wd2, bottom + hh - len, bottom + hh + 0.05, o2), "rgba(100,6,6,0.8)");
+      }
+    }
+  }
+
   // ----- The stairs -----
   // A point on the stairs: along = up the stairs, across = away from the wall, hgt = height
   function stairPt(along, across, hgt) {
@@ -6364,7 +6853,7 @@ function renderScene(c, w, h, o) {
     for (let k = 0; k < N; k++) {
       const a0 = (st.len * k) / N, a1 = (st.len * (k + 1)) / N;
       const mid = stairPt((a0 + a1) / 2, st.wid / 2, 0);
-      steps.push({ a0, a1, top: (H * (k + 1)) / N, z: mid.z, s: mid.s });
+      steps.push({ k, a0, a1, top: (H * (k + 1)) / N, z: mid.z, s: mid.s });
     }
     steps.sort((p, q) => Math.hypot(q.z, q.s) - Math.hypot(p.z, p.s));   // far steps first
     for (const sp of steps) {
@@ -6372,6 +6861,22 @@ function renderScene(c, w, h, o) {
       // front of the step
       quad([stairPt(sp.a0, 0, sp.top - H / N), stairPt(sp.a0, st.wid, sp.top - H / N),
             stairPt(sp.a0, st.wid, sp.top), stairPt(sp.a0, 0, sp.top)], shade(L.stairColor, light * 0.6, 0, fog));
+      // 🪜 "NOTHING TO SEE HERE" painted up the steps, one word on each step (read from the top down)
+      const words = L.stairsText.split(" "), wi = words.length - 1 - sp.k;
+      if (wi >= 0) {
+        const q = [stairPt(sp.a0, 0, sp.top - H / N), stairPt(sp.a0, st.wid, sp.top - H / N), stairPt(sp.a0, st.wid, sp.top), stairPt(sp.a0, 0, sp.top)];
+        if (q.every((p) => p.z > 0.3)) {
+          const P = q.map((p) => [w / 2 + (p.s / p.z) * focal, horizon + ((eye - p.h) * focal) / p.z]);
+          const wide = Math.abs(P[1][0] - P[0][0]), tall = Math.abs(P[0][1] - P[3][1]);
+          const size = Math.min(tall * 0.62, wide / (words[wi].length * 0.7));
+          if (size > 4) {
+            c.font = `900 ${size}px sans-serif`; c.textAlign = "center"; c.textBaseline = "middle";
+            c.fillStyle = shade(L.stairsTextColor, Math.max(light, 0.85), 0, fog);
+            c.fillText(words[wi], (P[0][0] + P[1][0] + P[2][0] + P[3][0]) / 4, (P[0][1] + P[1][1] + P[2][1] + P[3][1]) / 4);
+            c.textAlign = "start"; c.textBaseline = "alphabetic";
+          }
+        }
+      }
       // top of the step
       quad([stairPt(sp.a0, 0, sp.top), stairPt(sp.a0, st.wid, sp.top),
             stairPt(sp.a1, st.wid, sp.top), stairPt(sp.a1, 0, sp.top)], shade(L.stairColor, light, 0, fog));
@@ -7058,6 +7563,21 @@ function renderScene(c, w, h, o) {
     c.restore();
   }
   // 👥 A teammate: a person in a coloured hoodie holding a phone, with their name floating above
+  // 💬 "67": a speech bubble above a monster's head (for a few seconds after someone types 67 in the chat)
+  function drawMonsterSays(x, topY, sc) {
+    const M = S.monsterSays;
+    if (performance.now() / 1000 > monsterSaysUntil) return;
+    const fs = clamp(M.textSize * sc, 12, 60);
+    c.save();
+    c.font = "900 " + fs + "px system-ui, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
+    const bw = c.measureText(monsterSaysText).width + fs * 1.0, bh = fs * 1.6, by = topY - fs * 0.6 - bh;
+    c.fillStyle = M.bubbleColor; c.strokeStyle = M.borderColor; c.lineWidth = Math.max(2, fs * 0.1);
+    c.beginPath(); c.roundRect(x - bw / 2, by, bw, bh, bh * 0.45); c.fill(); c.stroke();
+    c.beginPath(); c.moveTo(x - fs * 0.3, by + bh - 1); c.lineTo(x, by + bh + fs * 0.55); c.lineTo(x + fs * 0.3, by + bh - 1); c.closePath(); c.fill();   // the little tail
+    c.beginPath(); c.moveTo(x - fs * 0.3, by + bh); c.lineTo(x, by + bh + fs * 0.55); c.lineTo(x + fs * 0.3, by + bh); c.stroke();
+    c.fillStyle = M.textColor; c.fillText(monsterSaysText, x, by + bh / 2);
+    c.restore();
+  }
   function drawBuddy(it, groundY, light, fa) {
     const b = it.obj, sc = it.sc, L = Math.max(light, 0.45);
     let x = it.sx;
@@ -7066,10 +7586,50 @@ function renderScene(c, w, h, o) {
     const hex = mpColor(b.name);
     const rgb = (h) => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16));
     const who = charOf(b.ch, b.name);                                               // 🧍 their character
-    const look = who.look.map(h => shade(rgb(h), L, fa, fog));
+    const possessed = isKiller(b.name) && !b.down;
+    const turned = possessed && mp.game === "spread" && b.name !== mp.killer;     // 🦠 people who got turned in Spread are WHITE
+    const look = possessed ? (turned ? MP.turnedLook : MP.killerLook) : who.look.map(h => shade(rgb(h), L, fa, fog));   // (🔪 the possessed is pitch black)
     c.save();
     if (b.down) { c.translate(x + H / 2, groundY - 0.15 * sc); c.rotate(-Math.PI / 2); x = 0; groundY = 0; }   // 💀 lying on the ground
-    drawPerson(c, x, groundY, H, look, { swing: sw, eyes: who.eyes, hat: b.hat, victory: b.victory || b.name === CH.crownName, victoryColor: shade(rgb(victoryColorOf(b.name)), L, fa, fog), crown: b.name === CH.crownName });   // (👑 for ADMIN)
+    if (possessed) {                                                                  // 🔪 a dark, smoky aura around the possessed
+      const ag = c.createRadialGradient(x, groundY - H * 0.55, 0, x, groundY - H * 0.55, H * 0.7);
+      ag.addColorStop(0, "rgba(40,0,30,0.5)"); ag.addColorStop(1, "rgba(40,0,30,0)");
+      c.fillStyle = ag; c.fillRect(x - H * 0.7, groundY - H * 1.25, H * 1.4, H * 1.4);
+    }
+    drawPerson(c, x, groundY, H, look, possessed ? { swing: sw, hat: b.hat } : { swing: sw, eyes: who.eyes, hat: b.hat, victory: b.victory || b.name === CH.crownName, victoryColor: shade(rgb(victoryColorOf(b.name)), L, fa, fog), crown: b.name === CH.crownName });   // (👑 for ADMIN)
+    if (possessed) {                                                                  // glowing red eyes, a red grin, and a bloody knife in their hand
+      const hy = groundY - H * 0.92, ex = 0.05 * sc;
+      c.shadowColor = MP.killerGlow; c.shadowBlur = Math.max(6, 0.08 * sc); c.fillStyle = MP.killerGlow;
+      for (const k of [-1, 1]) {                                                    // eyes (angry slants)
+        c.beginPath(); c.moveTo(x + k * ex * 0.3, hy - 0.005 * sc); c.lineTo(x + k * ex * 1.6, hy - 0.03 * sc); c.lineTo(x + k * ex * 1.3, hy + 0.012 * sc); c.lineTo(x + k * ex * 0.4, hy + 0.01 * sc); c.closePath(); c.fill();
+      }
+      c.beginPath();                                                                // a wide, jagged red grin
+      const my = hy + 0.06 * sc, mw = 0.085 * sc;
+      c.moveTo(x - mw, my - 0.012 * sc);
+      for (let k = 0; k <= 6; k++) c.lineTo(x - mw + (k * 2 * mw) / 6, my + (k % 2 ? 0.03 : 0.012) * sc);
+      c.lineTo(x + mw, my - 0.012 * sc); c.quadraticCurveTo(x, my + 0.005 * sc, x - mw, my - 0.012 * sc); c.fill();
+      c.shadowBlur = 0;
+      const kx = x + 0.245 * sc, ky = groundY - H * 0.52 + 0.035 * sc;              // the knife, gripped in the right hand
+      c.fillStyle = "#c8ccd2"; c.beginPath(); c.moveTo(kx - 0.03 * sc, ky - 0.04 * sc); c.lineTo(kx + 0.03 * sc, ky - 0.04 * sc); c.lineTo(kx, ky - 0.36 * sc); c.closePath(); c.fill();   // blade, pointing up
+      c.fillStyle = "#8a0a0a"; c.beginPath(); c.moveTo(kx - 0.022 * sc, ky - 0.07 * sc); c.lineTo(kx + 0.018 * sc, ky - 0.07 * sc); c.lineTo(kx, ky - 0.25 * sc); c.closePath(); c.fill();   // blood on it
+      c.fillStyle = "#555"; c.fillRect(kx - 0.05 * sc, ky - 0.05 * sc, 0.1 * sc, 0.018 * sc);                      // guard
+      c.fillStyle = "#3a2414"; c.fillRect(kx - 0.018 * sc, ky - 0.035 * sc, 0.036 * sc, 0.13 * sc);               // handle
+      c.fillStyle = look[0]; c.fillRect(kx - 0.05 * sc, ky - 0.035 * sc, 0.1 * sc, 0.07 * sc);           // the fingers wrapped around it
+      // 🩸 dripping in blood: splats on the clothes, and drips running off the face, hands and knife
+      const bl = MP.killerBlood;
+      c.fillStyle = bl;
+      for (const [ux, uy, rr] of [[-0.08, 0.72, 0.07], [0.06, 0.62, 0.09], [-0.03, 0.5, 0.06], [0.1, 0.4, 0.05], [-0.1, 0.3, 0.05]]) {
+        c.beginPath(); c.ellipse(x + ux * sc, groundY - H * uy, rr * sc, rr * sc * 0.8, ux * 5, 0, Math.PI * 2); c.fill();
+      }
+      const drips = [[-0.05, 0.86, 0.12], [0.04, 0.85, 0.09], [-0.08, 0.7, 0.2], [0.07, 0.6, 0.25], [-0.03, 0.47, 0.18], [0.26, 0.5, 0.15], [-0.22, 0.48, 0.12]];
+      drips.forEach(([ux, uy, len], k) => {
+        const cyc = (o.time * 0.45 + k * 0.31) % 1, grow = Math.min(1, cyc * 2), top = groundY - H * uy;
+        drawDrip(c, x + ux * sc, top, len * sc * grow, Math.max(1.5, 0.025 * sc), bl, null);
+        if (cyc > 0.5) { c.fillStyle = bl; c.beginPath(); c.arc(x + ux * sc, top + len * sc + (cyc - 0.5) * 2 * (groundY - top - len * sc), Math.max(1, 0.012 * sc), 0, Math.PI * 2); c.fill(); }   // a drop falls…
+      });
+      c.fillStyle = "rgba(90,0,0,0.6)";                                                // …and a pool on the ground
+      c.beginPath(); c.ellipse(x + 0.05 * sc, groundY, 0.3 * sc, 0.05 * sc, 0, 0, Math.PI * 2); c.fill();
+    }
     if (b.phone) {                                                                   // 📱 phone up (and its light)
       c.fillStyle = "#111"; c.fillRect(x + 0.18 * sc, groundY - H * 0.74, 0.09 * sc, 0.16 * sc);
       if (b.light) { c.shadowColor = "#fff8d0"; c.shadowBlur = 20; c.fillStyle = "#fffbe0";
@@ -7079,7 +7639,7 @@ function renderScene(c, w, h, o) {
     // the name tag (always easy to read, even in the dark)
     const fs = clamp(0.22 * sc, 11, 22), ty = groundY - (b.down ? 0.9 : (MP.nameHeight + (b.name === CH.crownName ? 0.1 : 0) + (b.hat ? 0.2 : 0)) * (b.crouch ? 0.75 : 1)) * sc;   // (higher for the 👑)
     c.font = "bold " + fs + "px system-ui, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
-    const tag = (b.down ? MP.downTag : "") + b.name;
+    const tag = (b.down ? MP.downTag : "") + (isKiller(b.name) ? MP.killerTag : "") + b.name;   // (🔪 for the possessed)
     const tw = c.measureText(tag).width + fs * 0.8;
     const special = !b.down && MP.specialTags[b.name];        // 🖤 some names get their own tag colours (like NIGHTMARE)
     c.fillStyle = b.down ? "rgba(120,0,0,0.75)" : special ? special.bg : "rgba(0,0,0,0.6)"; c.beginPath(); c.roundRect(x - tw / 2, ty - fs * 0.7, tw, fs * 1.4, fs * 0.4); c.fill();
@@ -7337,6 +7897,20 @@ function renderScene(c, w, h, o) {
     c.lineTo(x - r * 0.25, ceilY + len * 0.75);
     c.closePath();
     c.fill();
+    if (sc > 25) {
+      c.strokeStyle = shade(S.hospital.caveRockColor, light * 0.35, fa, fog); c.lineWidth = Math.max(0.7, sc * 0.006);   // rings of old rock
+      c.beginPath();
+      for (const f of [0.2, 0.42, 0.62]) { const hw = r * (1 - f * 0.85); c.moveTo(x - hw, ceilY + len * f); c.quadraticCurveTo(x, ceilY + len * f + hw * 0.3, x + hw * 0.9, ceilY + len * f); }
+      c.stroke();
+      c.strokeStyle = `rgba(200,210,215,${Math.min(0.5, 0.1 + light * 0.4)})`; c.lineWidth = Math.max(1, r * 0.15);      // wet shine
+      c.beginPath(); c.moveTo(x - r * 0.35, ceilY); c.lineTo(x - r * 0.05, ceilY + len * 0.85); c.stroke();
+    }
+    // 💧 a water drop forming at the tip… and falling
+    const t2 = (((o.time * S.hospital.caveDripSpeed + it.obj.x * 3.7) % 1) + 1) % 1;   // (always 0 to 1)
+    c.fillStyle = `rgba(200,215,225,${Math.min(0.8, 0.3 + light * 0.5)})`;
+    const dropY = t2 < 0.6 ? ceilY + len : ceilY + len + (t2 - 0.6) / 0.4 * (groundY - ceilY - len);
+    const dr = Math.max(1, sc * 0.012) * (t2 < 0.6 ? t2 / 0.6 : 1);
+    c.beginPath(); c.ellipse(x, dropY, dr, dr * 1.4, 0, 0, Math.PI * 2); c.fill();
   }
   // A pointy rock growing up from the floor
   function drawStalagmite(it, groundY, light, fa) {
@@ -7353,6 +7927,16 @@ function renderScene(c, w, h, o) {
     c.quadraticCurveTo(x + r * 0.55, groundY - hgt * 0.45, x + r, groundY);
     c.closePath();
     c.fill();
+    if (sc > 25) {
+      c.strokeStyle = shade(S.hospital.caveRockColor, light * 0.3, fa, fog); c.lineWidth = Math.max(0.7, sc * 0.006);   // layers
+      c.beginPath();
+      for (const f of [0.15, 0.33, 0.52, 0.7]) { const hw = r * (1 - f) * 0.95; c.moveTo(x - hw, groundY - hgt * f); c.quadraticCurveTo(x, groundY - hgt * f + hw * 0.25, x + hw, groundY - hgt * f); }
+      c.stroke();
+      c.strokeStyle = `rgba(200,210,215,${Math.min(0.45, 0.08 + light * 0.4)})`; c.lineWidth = Math.max(1, r * 0.12);   // wet tip
+      c.beginPath(); c.moveTo(x - r * 0.05, groundY - hgt * 0.95); c.quadraticCurveTo(x - r * 0.3, groundY - hgt * 0.5, x - r * 0.55, groundY - hgt * 0.1); c.stroke();
+    }
+    c.fillStyle = "rgba(0,0,0,0.35)";                                     // shadow at its base
+    c.beginPath(); c.ellipse(x, groundY, r * 1.3, r * 0.2, 0, 0, Math.PI * 2); c.fill();
   }
   // A dusty cobweb near the ceiling
   function drawCobweb(it, groundY, light, fa) {
@@ -7472,13 +8056,28 @@ function renderScene(c, w, h, o) {
 
   // An old hospital bed
   function drawBed(it, groundY, light, fa) {
-    const sc = it.sc, x = it.sx, len = 1.9 * sc;
-    c.fillStyle = shade([90, 95, 100], light, fa, fog);
-    for (const k of [-0.46, 0.46]) c.fillRect(x + k * len - 0.02 * sc, groundY - 0.5 * sc, 0.04 * sc, 0.5 * sc);
-    c.fillRect(x - len * 0.5 - 0.03 * sc, groundY - 1.05 * sc, 0.05 * sc, 1.05 * sc);   // headboard post
-    c.fillRect(x - len * 0.5 - 0.03 * sc, groundY - 1.05 * sc, 0.3 * sc, 0.05 * sc);
-    c.fillStyle = shade([172, 168, 156], light, fa, fog);                               // mattress
-    c.fillRect(x - len / 2, groundY - 0.72 * sc, len, 0.2 * sc);
+    const sc = it.sc, x = it.sx, len = 1.9 * sc, L = S.hospital, bed = it.obj;
+    if (bed.iv === undefined) bed.iv = makeRandom(Math.floor(Math.abs(bed.x * 53 + bed.y * 29)) + 1)() < L.ivChance;
+    const metal = shade([120, 124, 128], light, fa, fog), metalDark = shade([60, 62, 66], light, fa, fog), rust = shade([96, 60, 36], light, fa, fog);
+    c.fillStyle = "rgba(0,0,0,0.3)";                                                    // shadow under the bed
+    c.beginPath(); c.ellipse(x, groundY, len * 0.55, 0.06 * sc, 0, 0, Math.PI * 2); c.fill();
+    // legs with little black wheels
+    c.fillStyle = metalDark;
+    for (const k of [-0.46, 0.46]) {
+      c.fillRect(x + k * len - 0.02 * sc, groundY - 0.55 * sc, 0.04 * sc, 0.5 * sc);
+      c.fillStyle = "#111"; c.beginPath(); c.arc(x + k * len, groundY - 0.04 * sc, 0.045 * sc, 0, Math.PI * 2); c.fill(); c.fillStyle = metalDark;
+    }
+    c.fillStyle = metal; c.fillRect(x - len * 0.5, groundY - 0.56 * sc, len, 0.05 * sc);          // frame
+    c.fillStyle = rust; c.fillRect(x + len * 0.1, groundY - 0.56 * sc, len * 0.12, 0.03 * sc);       // a bit of rust
+    // headboard and footboard (metal tubes)
+    c.strokeStyle = metal; c.lineWidth = Math.max(1, 0.035 * sc); c.lineCap = "round";
+    c.beginPath();
+    c.moveTo(x - len * 0.5, groundY - 0.5 * sc); c.lineTo(x - len * 0.5, groundY - 1.1 * sc); c.lineTo(x - len * 0.36, groundY - 1.1 * sc); c.lineTo(x - len * 0.36, groundY - 0.75 * sc);
+    c.moveTo(x + len * 0.5, groundY - 0.5 * sc); c.lineTo(x + len * 0.5, groundY - 0.85 * sc); c.lineTo(x + len * 0.38, groundY - 0.85 * sc);
+    c.stroke();
+    c.fillStyle = shade([172, 168, 156], light, fa, fog);                               // stained mattress
+    c.fillRect(x - len / 2, groundY - 0.72 * sc, len, 0.18 * sc);
+    c.fillStyle = "rgba(90,70,30,0.35)"; c.beginPath(); c.ellipse(x + len * 0.12, groundY - 0.64 * sc, 0.25 * sc, 0.06 * sc, 0, 0, Math.PI * 2); c.fill();
     c.fillStyle = shade([146, 142, 130], light, fa, fog);                               // sheet hanging off
     c.beginPath();
     c.moveTo(x - len * 0.2, groundY - 0.52 * sc);
@@ -7490,6 +8089,23 @@ function renderScene(c, w, h, o) {
     c.beginPath();
     c.ellipse(x - len * 0.36, groundY - 0.78 * sc, 0.22 * sc, 0.07 * sc, 0, 0, Math.PI * 2);
     c.fill();
+    // a side rail (half of it folded down)
+    c.strokeStyle = metal; c.lineWidth = Math.max(1, 0.025 * sc);
+    c.beginPath(); c.moveTo(x - len * 0.32, groundY - 0.9 * sc); c.lineTo(x + len * 0.05, groundY - 0.9 * sc);
+    for (const k of [-0.3, -0.15, 0, 0.04]) { c.moveTo(x + k * len, groundY - 0.9 * sc); c.lineTo(x + k * len, groundY - 0.72 * sc); }
+    c.stroke();
+    if (bed.iv) {                                                                        // 💧 an IV pole with an old drip bag
+      const px = x - len * 0.58;
+      c.strokeStyle = metal; c.lineWidth = Math.max(1, 0.02 * sc);
+      c.beginPath(); c.moveTo(px, groundY - 0.02 * sc); c.lineTo(px, groundY - 1.9 * sc);
+      c.moveTo(px - 0.15 * sc, groundY - 1.85 * sc); c.lineTo(px + 0.15 * sc, groundY - 1.85 * sc);
+      c.moveTo(px - 0.18 * sc, groundY - 0.02 * sc); c.lineTo(px + 0.18 * sc, groundY - 0.02 * sc); c.stroke();
+      c.fillStyle = "rgba(200,190,150,0.55)";
+      c.beginPath(); c.ellipse(px + 0.12 * sc, groundY - 1.65 * sc, 0.07 * sc, 0.13 * sc, 0, 0, Math.PI * 2); c.fill();
+      c.fillStyle = "rgba(120,20,20,0.6)"; c.fillRect(px + 0.07 * sc, groundY - 1.62 * sc, 0.1 * sc, 0.08 * sc);   // (dark stuff inside…)
+      c.strokeStyle = "rgba(200,200,190,0.5)"; c.lineWidth = Math.max(0.6, 0.006 * sc);
+      c.beginPath(); c.moveTo(px + 0.12 * sc, groundY - 1.52 * sc); c.quadraticCurveTo(px + 0.1 * sc, groundY - 0.9 * sc, x - len * 0.3, groundY - 0.75 * sc); c.stroke();   // tube to the bed
+    }
     if (it.obj.patient) drawDeadPatient(it.obj.patient, x, groundY, sc, len, light, fa);
   }
   // 💀 A dead patient lying in a bed: under a stained sheet, grey face on the pillow, an arm hanging off
@@ -7620,7 +8236,10 @@ function renderScene(c, w, h, o) {
     const L = S.hospital;
     c.strokeStyle = shade([36, 38, 36], 1, 0, fog);
     c.lineWidth = 1;
+    if (basement) drawCaveFloorAndCeiling(L, base);
     if (!basement) {                                 // tiles (the cave has a dirt floor)
+      drawHospitalFloorAndCeiling(L, base, upstairs);
+      c.strokeStyle = shade([36, 38, 36], 1, 0, fog); c.lineWidth = 1;
       for (let x = hospital.x0; x <= hospital.x1 + 0.01; x += L.floorTileSize) line3(toCam(x, hospital.y0, base), toCam(x, hospital.y1, base));
       for (let y = hospital.y0; y <= hospital.y1 + 0.01; y += L.floorTileSize) line3(toCam(hospital.x0, y, base), toCam(hospital.x1, y, base));
     }
@@ -7696,11 +8315,115 @@ function renderScene(c, w, h, o) {
           c.fill();
         }
       } else {
-        if (on) { c.shadowColor = "#cfeedd"; c.shadowBlur = 20; }
-        quad([toCam(lt.x - 0.8, lt.y - 0.25, ch), toCam(lt.x + 0.8, lt.y - 0.25, ch),
-              toCam(lt.x + 0.8, lt.y + 0.25, ch), toCam(lt.x - 0.8, lt.y + 0.25, ch)], on ? "#cfe8d8" : "#2a2d2b");
+        const lit = on && Math.random() > L.lightFlicker;          // (it flickers…)
+        quad([toCam(lt.x - 0.9, lt.y - 0.33, ch), toCam(lt.x + 0.9, lt.y - 0.33, ch),
+              toCam(lt.x + 0.9, lt.y + 0.33, ch), toCam(lt.x - 0.9, lt.y + 0.33, ch)], "#3a3d3b");   // metal fixture
+        if (lit) { c.shadowColor = "#cfeedd"; c.shadowBlur = 20; }
+        for (const k of [-0.13, 0.13])                             // two long tubes
+          quad([toCam(lt.x - 0.8, lt.y + k - 0.06, ch - 0.02), toCam(lt.x + 0.8, lt.y + k - 0.06, ch - 0.02),
+                toCam(lt.x + 0.8, lt.y + k + 0.06, ch - 0.02), toCam(lt.x - 0.8, lt.y + k + 0.06, ch - 0.02)], lit ? "#e4f4ea" : "#222523");
       }
       c.restore();
+    }
+  }
+
+  // 🕳 Cave floor and ceiling: muddy puddles (shiny), pebbles, old bones, and roots hanging down from the rock above
+  function drawCaveFloorAndCeiling(L, base) {
+    const H = hospital, bb = H.bb;
+    if (!H.caveDecor) {                                 // (made once, the same for every player)
+      const r = makeRandom(Math.floor(Math.abs(bb.x0 * 23 + bb.y0 * 41)) + 5), inX = () => lerp(bb.x0 + 1, bb.x1 - 1, r()), inY = () => lerp(bb.y0 + 1, bb.y1 - 1, r());
+      H.caveDecor = [];
+      for (let i = 0; i < L.cavePuddles; i++) { const pts = []; for (let k = 0; k < 8; k++) pts.push(0.4 + r() * 0.6); H.caveDecor.push({ t: "puddle", x: inX(), y: inY(), s: 0.4 + r() * 0.9, pts }); }
+      for (let i = 0; i < L.cavePebbles; i++) H.caveDecor.push({ t: "pebble", x: inX(), y: inY(), s: 0.04 + r() * 0.08, tone: 0.6 + r() * 0.7 });
+      for (let i = 0; i < L.caveBones; i++) H.caveDecor.push({ t: "bone", x: inX(), y: inY(), ang: r() * 6, len: 0.2 + r() * 0.25, skull: r() < 0.25 });
+      for (let i = 0; i < L.caveRoots; i++) H.caveDecor.push({ t: "root", x: inX(), y: inY(), len: 0.4 + r() * 1.1, k: r() });
+    }
+    const near = L.detailDistance, ch = base + L.ceilingHeight;
+    for (const d of H.caveDecor) {
+      if (Math.abs(d.x - player.x) > near || Math.abs(d.y - player.y) > near) continue;
+      if (d.t === "puddle") {
+        const pts = d.pts.map((rr, k) => { const a = (k / d.pts.length) * Math.PI * 2; return toCam(d.x + Math.cos(a) * rr * d.s, d.y + Math.sin(a) * rr * d.s * 0.7, base + 0.005); });
+        quad(pts, "rgba(8,7,6,0.75)");                                                  // dark water
+        const shine = flashPower > 0 ? 0.25 : 0.08;
+        quad([toCam(d.x - d.s * 0.45, d.y - d.s * 0.05, base + 0.006), toCam(d.x + d.s * 0.2, d.y - d.s * 0.12, base + 0.006),
+              toCam(d.x + d.s * 0.3, d.y - d.s * 0.04, base + 0.006), toCam(d.x - d.s * 0.35, d.y + d.s * 0.04, base + 0.006)], `rgba(170,180,190,${shine})`);   // a glint on the water
+      } else if (d.t === "pebble") {
+        const q = toCam(d.x, d.y, base); if (q.z < 0.3) continue;
+        const sx = w / 2 + (q.s / q.z) * focal, sy = horizon + ((eye - q.h) * focal) / q.z, rr = (d.s * focal) / q.z;
+        c.fillStyle = shade(L.caveRockColor, lightAt(clamp(sx, 0, w), q.z) * d.tone, fogAt(q.z), fog);
+        c.beginPath(); c.ellipse(sx, sy - rr * 0.3, rr, rr * 0.55, 0, 0, Math.PI * 2); c.fill();
+      } else if (d.t === "bone") {                                                      // 🦴 old bones…
+        const q = toCam(d.x, d.y, base); if (q.z < 0.3) continue;
+        const sx = w / 2 + (q.s / q.z) * focal, sy = horizon + ((eye - q.h) * focal) / q.z, sc = focal / q.z;
+        c.fillStyle = shade([196, 186, 160], lightAt(clamp(sx, 0, w), q.z), fogAt(q.z), fog);
+        if (d.skull) {
+          c.beginPath(); c.ellipse(sx, sy - 0.09 * sc, 0.11 * sc, 0.09 * sc, 0, 0, Math.PI * 2); c.fill();
+          c.fillRect(sx - 0.06 * sc, sy - 0.04 * sc, 0.12 * sc, 0.05 * sc);
+          c.fillStyle = "#0a0806";
+          for (const k of [-1, 1]) { c.beginPath(); c.ellipse(sx + k * 0.04 * sc, sy - 0.09 * sc, 0.025 * sc, 0.03 * sc, 0, 0, Math.PI * 2); c.fill(); }
+        } else {
+          const dx = Math.cos(d.ang) * d.len * sc * 0.5, dy = Math.sin(d.ang) * d.len * sc * 0.12;
+          c.strokeStyle = c.fillStyle; c.lineWidth = Math.max(1, 0.035 * sc); c.lineCap = "round";
+          c.beginPath(); c.moveTo(sx - dx, sy - dy); c.lineTo(sx + dx, sy + dy); c.stroke();
+          for (const e of [-1, 1]) { c.beginPath(); c.arc(sx + e * dx, sy + e * dy, 0.03 * sc, 0, Math.PI * 2); c.fill(); }
+        }
+      } else if (d.t === "root") {                                                      // roots poking through the ceiling
+        const top = toCam(d.x, d.y, ch), bot = toCam(d.x + 0.1, d.y, ch - d.len);
+        if (top.z < 0.3 || bot.z < 0.3) continue;
+        const X1 = w / 2 + (top.s / top.z) * focal, Y1 = horizon + ((eye - top.h) * focal) / top.z, X2 = w / 2 + (bot.s / bot.z) * focal, Y2 = horizon + ((eye - bot.h) * focal) / bot.z;
+        c.strokeStyle = shade([60, 44, 30], lightAt(clamp(X1, 0, w), top.z), fogAt(top.z), fog); c.lineWidth = Math.max(1, (0.03 * focal) / top.z);
+        const sway = Math.sin(o.time * 0.8 + d.k * 9) * (0.05 * focal) / top.z;
+        c.beginPath(); c.moveTo(X1, Y1); c.quadraticCurveTo((X1 + X2) / 2 + (d.k - 0.5) * 30 / top.z, (Y1 + Y2) / 2, X2 + sway, Y2);
+        c.moveTo((X1 * 2 + X2) / 3, (Y1 * 2 + Y2) / 3); c.lineTo((X1 * 2 + X2) / 3 + (d.k < 0.5 ? -1 : 1) * 0.15 * focal / top.z + sway, (Y1 + Y2 * 2) / 3); c.stroke();
+      }
+    }
+  }
+
+  // 🏥 Checkered dirty floor tiles, grime, scattered papers, blood drag marks, and a ceiling with tiles (some missing)
+  function drawHospitalFloorAndCeiling(L, base, upstairs) {
+    const H = hospital;
+    if (!H.decor) {                                    // (made once, the same for every player)
+      const r = makeRandom(Math.floor(Math.abs(H.x0 * 31 + H.y0 * 17)) + 3), inX = () => lerp(H.x0 + 0.5, H.x1 - 0.5, r()), inY = () => lerp(H.y0 + 0.5, H.y1 - 0.5, r());
+      H.decor = [];
+      for (const fz of [0, L.ceilingHeight]) {
+        for (let i = 0; i < L.floorGrime; i++) { const pts = []; for (let k = 0; k < 7; k++) pts.push(0.3 + r() * 0.9); H.decor.push({ t: "grime", fz, x: inX(), y: inY(), pts, a: 0.08 + r() * 0.14 }); }
+        for (let i = 0; i < L.floorPapers; i++) H.decor.push({ t: "paper", fz, x: inX(), y: inY(), ang: r() * 6, s: 0.12 + r() * 0.08 });
+        for (let i = 0; i < L.missingCeilingTiles; i++) H.decor.push({ t: "hole", fz, x: Math.floor(inX() / L.ceilingTileSize) * L.ceilingTileSize, y: Math.floor(inY() / L.ceilingTileSize) * L.ceilingTileSize, hang: r() < 0.4 });
+      }
+      for (let i = 0; i < L.floorBloodTrails; i++) H.decor.push({ t: "drag", fz: 0, x: inX(), y: inY(), ang: r() * 6, len: 2 + r() * 4 });
+    }
+    const near = L.detailDistance, ch = base + L.ceilingHeight - 0.01;
+    // checkered tiles around you
+    const ts = L.floorTileSize, ix0 = Math.floor((player.x - near) / ts), iy0 = Math.floor((player.y - near) / ts);
+    for (let ix = ix0; ix <= ix0 + (2 * near) / ts; ix++) for (let iy = iy0; iy <= iy0 + (2 * near) / ts; iy++) {
+      if ((ix + iy) % 2) continue;
+      const x0 = Math.max(H.x0, ix * ts), x1 = Math.min(H.x1, ix * ts + ts), y0 = Math.max(H.y0, iy * ts), y1 = Math.min(H.y1, iy * ts + ts);
+      if (x1 <= x0 || y1 <= y0) continue;
+      quad([toCam(x0, y0, base + 0.002), toCam(x1, y0, base + 0.002), toCam(x1, y1, base + 0.002), toCam(x0, y1, base + 0.002)], L.floorCheck);
+    }
+    // ceiling tile grid
+    c.strokeStyle = L.ceilingLine; c.lineWidth = 1;
+    for (let x = H.x0; x <= H.x1; x += L.ceilingTileSize) line3(toCam(x, H.y0, ch), toCam(x, H.y1, ch));
+    for (let y = H.y0; y <= H.y1; y += L.ceilingTileSize) line3(toCam(H.x0, y, ch), toCam(H.x1, y, ch));
+    const fz = upstairs ? L.ceilingHeight : 0;
+    for (const d of H.decor) {
+      if (d.fz !== fz || Math.abs(d.x - player.x) > near || Math.abs(d.y - player.y) > near) continue;
+      if (d.t === "grime") {
+        quad(d.pts.map((rr, k) => { const a = (k / d.pts.length) * Math.PI * 2; return toCam(d.x + Math.cos(a) * rr, d.y + Math.sin(a) * rr * 0.7, base + 0.004); }), `rgba(25,22,12,${d.a})`);
+      } else if (d.t === "paper") {
+        const cs = Math.cos(d.ang) * d.s, sn = Math.sin(d.ang) * d.s;
+        quad([toCam(d.x - cs + sn * 1.3, d.y - sn - cs * 1.3, base + 0.01), toCam(d.x + cs + sn * 1.3, d.y + sn - cs * 1.3, base + 0.01),
+              toCam(d.x + cs - sn * 1.3, d.y + sn + cs * 1.3, base + 0.01), toCam(d.x - cs - sn * 1.3, d.y - sn + cs * 1.3, base + 0.01)], shade([170, 168, 150], 0.8, 0, fog));
+      } else if (d.t === "drag") {                      // 🩸 a long smear: something was dragged across the floor…
+        const ex = d.x + Math.cos(d.ang) * d.len, ey = d.y + Math.sin(d.ang) * d.len, nx = -Math.sin(d.ang), ny = Math.cos(d.ang);
+        quad([toCam(d.x + nx * 0.25, d.y + ny * 0.25, base + 0.012), toCam(ex + nx * 0.08, ey + ny * 0.08, base + 0.012),
+              toCam(ex - nx * 0.06, ey - ny * 0.06, base + 0.012), toCam(d.x - nx * 0.25, d.y - ny * 0.25, base + 0.012)], "rgba(80,6,6,0.75)");
+      } else if (d.t === "hole") {                      // a missing ceiling tile (pitch black up there)
+        const s2 = L.ceilingTileSize;
+        quad([toCam(d.x, d.y, ch - 0.005), toCam(d.x + s2, d.y, ch - 0.005), toCam(d.x + s2, d.y + s2, ch - 0.005), toCam(d.x, d.y + s2, ch - 0.005)], "#030303");
+        if (d.hang) quad([toCam(d.x, d.y, ch - 0.01), toCam(d.x + s2, d.y, ch - 0.01), toCam(d.x + s2, d.y + s2 * 0.3, ch - 0.9), toCam(d.x, d.y + s2 * 0.3, ch - 0.9)], shade(L.ceilingColor.map((v) => v * 1.6), 1, 0, fog));   // hanging down
+        if (d.hang) { c.strokeStyle = "#111"; line3(toCam(d.x + s2 * 0.5, d.y, ch), toCam(d.x + s2 * 0.6, d.y + s2 * 0.4, ch - 1.3)); }   // a loose wire
+      }
     }
   }
 
@@ -7728,6 +8451,19 @@ function renderScene(c, w, h, o) {
       const z = (seg.mx - player.x) * fx + (seg.my - player.y) * fy;
       if (z < -seg.len || z > o.fogDist + 10) continue;
       list.push({ obj: seg, z: Math.max(z, 0.3), sx: w / 2, sc: 0 });
+    }
+    if (finale === "chase" && inside && !upstairs && !basement && !daveRoom) {   // 🧱 the brick wall over the stairs
+      const st = hospital.stairs;
+      if (!hospital.cheatWalls) {                    // the front of the stairs AND the railing side, bricked up
+        const mk = ([ax, ay, bx, by], nx, ny, text) => ({ kind: "wall", brick: true, text, ax, ay, bx, by, nx, ny, mx: (ax + bx) / 2, my: (ay + by) / 2, len: Math.hypot(bx - ax, by - ay), shade: 1 });
+        const T = S.hospital;
+        hospital.cheatWalls = [mk(st.bottomLine, st.ux, st.uy, T.cheatWallText), mk(st.railLine, -st.ix, -st.iy, T.cheatWallText)];
+      }
+      for (const seg of hospital.cheatWalls) {
+        const facing = (player.x - seg.mx) * seg.nx + (player.y - seg.my) * seg.ny;
+        const z = (seg.mx - player.x) * fx + (seg.my - player.y) * fy;
+        if (facing < 0 && z > -seg.len) list.push({ obj: seg, z: Math.max(z, 0.3), sx: w / 2, sc: 0 });
+      }
     }
     if (S.hospital.stackHeight > 0 && !inside) place(hospital.stack);
     if (inside) for (const bed of hospital.beds) if (bed.fz === base) place(bed);
@@ -7759,7 +8495,7 @@ function renderScene(c, w, h, o) {
       }
     }
   }
-  if (mp.inGame && !o.forceOutside) { const zn = myZone(); for (const name in mp.others) if (mp.others[name].zone === zn) place(mp.others[name]); }   // 👥 your teammates
+  if (mp.inGame && !o.forceOutside) { const zn = myZone(); for (const name in mp.others) if (mp.others[name].zone === zn && !(mp.others[name].boss && finale === "chase")) place(mp.others[name]); }   // 👥 your teammates
   list.sort((p, q) => q.z - p.z);            // far things first
 
   for (const it of list) {
@@ -7771,6 +8507,7 @@ function renderScene(c, w, h, o) {
       if (finale === "chase") alpha = Math.max(alpha, 0.85);                 // bright in the final chase
       const jitter = ghost.stunLeft > 0 ? (Math.random() - 0.5) * it.sc * 0.2 : 0;
       if (Math.random() > 0.04) drawGhostWoman(c, it.sx + jitter, groundY, S.ghost.height * it.sc * (finale === "chase" ? S.finale.ghostScale : 1), alpha, o.time);
+      drawMonsterSays(it.sx, groundY - S.ghost.height * it.sc * (finale === "chase" ? S.finale.ghostScale : 1), it.sc);
     } else if (kind === "wall") {
       drawWall(it.obj);
     } else if (kind === "stack") {
@@ -7796,12 +8533,15 @@ function renderScene(c, w, h, o) {
       c.restore();
     } else if (kind === "grinner") {
       drawGrinnerBody(c, it.sx, groundY, S.finale.grinnerHeight * it.sc, shade([168, 162, 150], Math.max(light, 0.85), fa, fog), o.time, grinner.run);
+      drawMonsterSays(it.sx, groundY - S.finale.grinnerHeight * it.sc, it.sc);
     } else if (kind === "spider") {
       drawSpider(it, groundY, light, fa);
+      drawMonsterSays(it.sx, groundY - S.monsterSays.spiderHeight * it.sc, it.sc);
     } else if (kind === "arm") {
       drawArm(it, groundY, light, fa);
     } else if (kind === "zombie") {
       drawZombie(it, groundY, light, fa);
+      drawMonsterSays(it.sx, groundY - S.monsterSays.zombieHeight * it.sc, it.sc);
     } else if (kind === "buddy") {
       drawBuddy(it, groundY, light, fa);
     } else if (kind === "gun") {
@@ -8381,127 +9121,182 @@ function drawGroundMist(c, w, h, horizon, time, fog) {
 // ==========================================================
 function drawGhostWoman(c, x, footY, hp, alpha, time) {
   if (hp < 4) return;
-  const headR = hp * 0.085;
-  const headY = footY - hp + headR * 1.1;
-  const shoulderY = headY + headR * 1.9;
-  const sw = hp * 0.12;
+  const G = S.ghostLook;
+  const Y = (f) => footY - hp * f;                 // a height on her body (0 = feet, 1 = top of her head)
   const sway = Math.sin(time * 1.3) * hp * 0.008;
+  const skin = G.skin, skinDark = G.skinDark;
+  const shoulderY = Y(0.81), sh = hp * 0.1, waistY = Y(0.56), hipY = Y(0.47), hemY = Y(0.13);
+  const headCX = x + sway * 0.5, headCY = Y(0.915), hrx = hp * 0.048, hry = hp * 0.066;
+  const tilt = 0.12 + Math.sin(time * 0.9) * 0.03;  // (her head hangs to one side)
   c.save();
   c.globalAlpha = alpha;
+  c.lineCap = "round"; c.lineJoin = "round";
 
-  // Hair behind her
-  c.fillStyle = "#030405";
+  // a faint cold mist around her feet
+  const mg = c.createRadialGradient(x, footY, 0, x, footY, hp * 0.25);
+  mg.addColorStop(0, "rgba(150,170,180,0.18)"); mg.addColorStop(1, "rgba(150,170,180,0)");
+  c.fillStyle = mg; c.fillRect(x - hp * 0.25, footY - hp * 0.12, hp * 0.5, hp * 0.2);
+
+  // Long wet hair down her back (behind everything)
+  c.fillStyle = G.hair;
   c.beginPath();
-  c.moveTo(x - headR * 1.05, headY);
-  c.quadraticCurveTo(x - headR * 1.2, headY - headR * 1.5, x, headY - headR * 1.25);
-  c.quadraticCurveTo(x + headR * 1.2, headY - headR * 1.5, x + headR * 1.05, headY);
-  c.lineTo(x + sw * 1.2 + sway, footY - hp * 0.4);
-  c.lineTo(x - sw * 1.2 + sway, footY - hp * 0.4);
-  c.closePath();
-  c.fill();
+  c.moveTo(headCX - hrx * 1.15, headCY - hry * 0.2);
+  c.quadraticCurveTo(headCX - hrx * 1.3, headCY - hry * 1.3, headCX, headCY - hry * 1.15);
+  c.quadraticCurveTo(headCX + hrx * 1.3, headCY - hry * 1.3, headCX + hrx * 1.15, headCY - hry * 0.2);
+  c.lineTo(x + sh * 0.95 + sway, Y(0.52));
+  c.lineTo(x - sh * 0.95 + sway, Y(0.5));
+  c.closePath(); c.fill();
 
-  // Ragged white dress (glows faintly)
-  c.shadowColor = "rgba(120,140,150,0.35)";
+  // (no legs: her torn dress just fades away into the mist)
+  // 👗 a torn old white nightgown that follows her body (shoulders, thin waist, hips)
+  c.shadowColor = "rgba(150,175,190,0.4)";
   c.shadowBlur = hp * 0.06;
-  const dg = c.createLinearGradient(0, shoulderY, 0, footY);
-  dg.addColorStop(0, "#9c968c");
-  dg.addColorStop(0.6, "#6a645c");
-  dg.addColorStop(1, "rgba(50,46,42,0.5)");
+  const dg = c.createLinearGradient(0, shoulderY, 0, hemY);
+  dg.addColorStop(0, G.dressTop); dg.addColorStop(0.55, G.dressMid); dg.addColorStop(1, G.dressBottom);
   c.fillStyle = dg;
   c.beginPath();
-  c.moveTo(x - sw, shoulderY);
-  c.quadraticCurveTo(x - sw * 1.35, footY - hp * 0.4, x - sw * 1.55 + sway, footY);
-  for (let i = 1; i <= 10; i++) {
-    const px = x - sw * 1.55 + sway + (sw * 3.1 * i) / 10;
-    const py = footY - (i % 2 ? hp * 0.03 + Math.abs(Math.sin(i * 7.1)) * hp * 0.025 : 0);
+  c.moveTo(x - hp * 0.04, shoulderY - hp * 0.012);                            // neckline
+  c.quadraticCurveTo(x, shoulderY + hp * 0.035, x + hp * 0.04, shoulderY - hp * 0.012);
+  c.lineTo(x + sh, shoulderY + hp * 0.008);                                   // shoulder
+  c.quadraticCurveTo(x + sh * 0.85, Y(0.68), x + hp * 0.062, waistY);          // ribs → thin waist
+  c.quadraticCurveTo(x + hp * 0.09, hipY, x + hp * 0.11 + sway, hemY);          // hips → hem
+  for (let i = 1; i <= 12; i++) {                                              // ragged, torn hem
+    const px = x + hp * 0.11 + sway - (hp * 0.22 * i) / 12;
+    const py = hemY - (i % 2 ? hp * 0.012 + Math.abs(Math.sin(i * 7.1)) * hp * 0.03 : -hp * 0.006);
     c.lineTo(px, py);
   }
-  c.quadraticCurveTo(x + sw * 1.35, footY - hp * 0.4, x + sw, shoulderY);
+  c.quadraticCurveTo(x - hp * 0.09, hipY, x - hp * 0.062, waistY);
+  c.quadraticCurveTo(x - sh * 0.85, Y(0.68), x - sh, shoulderY + hp * 0.008);
   c.closePath();
   c.fill();
   c.shadowBlur = 0;
+  // round shading on the sides (so she looks like a real body, not a flat shape)
+  c.save(); c.clip();
+  const sg = c.createLinearGradient(x - sh * 1.2, 0, x + sh * 1.2, 0);
+  sg.addColorStop(0, "rgba(10,14,20,0.55)"); sg.addColorStop(0.3, "rgba(0,0,0,0)"); sg.addColorStop(0.62, "rgba(0,0,0,0)"); sg.addColorStop(1, "rgba(10,14,20,0.6)");
+  c.fillStyle = sg; c.fillRect(x - sh * 1.3, shoulderY - hp * 0.05, sh * 2.6, hemY - shoulderY + hp * 0.1);
+  // folds hanging down from the waist
+  c.strokeStyle = "rgba(20,22,26,0.35)"; c.lineWidth = Math.max(1, hp * 0.005);
+  c.beginPath();
+  for (const k of [-0.7, -0.3, 0.1, 0.5, 0.8]) { c.moveTo(x + k * hp * 0.06, waistY); c.quadraticCurveTo(x + k * hp * 0.09 + sway, Y(0.3), x + k * hp * 0.11 + sway, hemY); }
+  c.stroke();
+  // dirt stains and old blood soaked into the cloth
+  c.fillStyle = "rgba(45,36,26,0.4)";
+  for (const [ux, uf, rr] of [[-0.5, 0.33, 0.025], [0.45, 0.25, 0.03], [-0.2, 0.18, 0.035], [0.3, 0.62, 0.02]]) {
+    c.beginPath(); c.ellipse(x + ux * sh, Y(uf), hp * rr, hp * rr * 0.7, 0.5, 0, Math.PI * 2); c.fill();
+  }
+  c.fillStyle = G.blood;
+  c.beginPath(); c.ellipse(x + hp * 0.03, Y(0.73), hp * 0.028, hp * 0.035, 0.3, 0, Math.PI * 2); c.fill();
+  c.restore();
+  if (typeof drawDrip === "function" && hp > 60) {
+    drawDrip(c, x + hp * 0.028, Y(0.71), hp * 0.12, hp * 0.01, G.blood, null);
+    drawDrip(c, x + hp * 0.045, Y(0.72), hp * 0.07, hp * 0.008, G.blood, null);
+  }
 
-  // Stains and blood on the dress
-  c.fillStyle = "rgba(40,30,22,0.45)";
-  for (const [ux, uy, rr] of [[-0.6, 0.35, 0.3], [0.5, 0.55, 0.35], [-0.2, 0.75, 0.4], [0.3, 0.2, 0.2]]) {
-    c.beginPath(); c.ellipse(x + ux * sw, shoulderY + uy * (footY - shoulderY), rr * sw, rr * sw * 0.7, 0.5, 0, Math.PI * 2); c.fill();
-  }
-  c.strokeStyle = "rgba(110,8,8,0.75)";
-  c.lineWidth = Math.max(1, hp * 0.008);
-  for (const ux of [-0.35, 0.1, 0.45]) {
-    c.beginPath(); c.moveTo(x + ux * sw, shoulderY + hp * 0.04);
-    c.lineTo(x + ux * sw + hp * 0.005, shoulderY + hp * (0.12 + Math.abs(ux) * 0.2)); c.stroke();
-  }
-  // Folds in the dress
-  c.strokeStyle = "rgba(20,18,16,0.45)";
-  c.lineWidth = Math.max(1, hp * 0.004);
-  for (const k of [-0.7, -0.25, 0.2, 0.65]) {
+  // 💪 long thin arms hanging down: shoulder → bony elbow → wrist → long fingers
+  for (const k of [-1, 1]) {
+    const reach = Math.sin(time * 0.8 + k) * hp * 0.006;
+    const sx = x + k * (sh - hp * 0.01), sy = shoulderY + hp * 0.02;
+    const ex = x + k * hp * 0.128, ey = Y(0.63);
+    const wx = x + k * hp * 0.122 + reach, wy = Y(0.47);
+    c.strokeStyle = skin; c.lineWidth = hp * 0.024;
+    c.beginPath(); c.moveTo(sx, sy); c.lineTo(ex, ey); c.stroke();
+    c.lineWidth = hp * 0.016;
+    c.beginPath(); c.moveTo(ex, ey); c.lineTo(wx, wy); c.stroke();
+    c.strokeStyle = skinDark; c.lineWidth = hp * 0.008;                       // shadow down the outside of the arm
+    c.beginPath(); c.moveTo(sx + k * hp * 0.009, sy); c.lineTo(ex + k * hp * 0.008, ey); c.lineTo(wx + k * hp * 0.006, wy); c.stroke();
+    c.fillStyle = skinDark; c.beginPath(); c.arc(ex, ey, hp * 0.011, 0, Math.PI * 2); c.fill();   // bony elbow
+    c.strokeStyle = G.vein; c.lineWidth = Math.max(0.6, hp * 0.0025);         // dark veins on the forearm
+    c.beginPath(); c.moveTo(ex, ey + hp * 0.02); c.lineTo(wx - k * hp * 0.003, wy - hp * 0.03); c.stroke();
+    // a thin hand and long bony fingers with dark nails
+    c.fillStyle = skin; c.beginPath(); c.ellipse(wx, wy + hp * 0.018, hp * 0.013, hp * 0.022, 0, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = skin; c.lineWidth = Math.max(1, hp * 0.0065);
     c.beginPath();
-    c.moveTo(x + k * sw, shoulderY + hp * 0.12);
-    c.quadraticCurveTo(x + k * sw * 1.3 + sway, footY - hp * 0.3, x + k * sw * 1.5 + sway, footY - hp * 0.03);
-    c.stroke();
-  }
-
-  // Pale hands hanging down
-  for (const side of [-1, 1]) {
-    const hx = x + side * sw * 1.3, hy = footY - hp * 0.44;
-    c.fillStyle = "#6d747a";
-    c.beginPath();
-    c.ellipse(hx, hy, hp * 0.018, hp * 0.04, side * 0.15, 0, Math.PI * 2);
-    c.fill();
-    c.strokeStyle = "#5a6066";
-    c.lineWidth = Math.max(1, hp * 0.005);
-    for (let f = -1; f <= 1; f++) {
-      c.beginPath();
-      c.moveTo(hx + f * hp * 0.008, hy + hp * 0.03);
-      c.lineTo(hx + f * hp * 0.01, hy + hp * 0.07);
-      c.stroke();
+    for (let f = -2; f <= 1; f++) {
+      const fx = wx + f * hp * 0.0065 + hp * 0.003, curl = Math.sin(time * 2 + f + k) * hp * 0.003;
+      c.moveTo(fx, wy + hp * 0.032); c.quadraticCurveTo(fx + f * hp * 0.002, wy + hp * 0.06, fx + curl, wy + hp * 0.082);
     }
+    c.moveTo(wx - k * hp * 0.012, wy + hp * 0.022); c.lineTo(wx - k * hp * 0.016, wy + hp * 0.045);   // thumb
+    c.stroke();
+    c.fillStyle = "#15151a";
+    for (let f = -2; f <= 1; f++) { const fx = wx + f * hp * 0.0065 + hp * 0.003; c.fillRect(fx - hp * 0.003, wy + hp * 0.078, hp * 0.006, hp * 0.007); }
   }
 
-  // Neck and grey-blue face
-  c.fillStyle = "#6f777e";
-  c.fillRect(x - headR * 0.3, headY + headR * 0.6, headR * 0.6, headR * 1.0);
+  // Thin neck with tendons and sharp collarbones
+  c.fillStyle = skin;
   c.beginPath();
-  c.ellipse(x, headY + headR * 0.1, headR * 0.78, headR * 1.02, 0, 0, Math.PI * 2);
-  c.fill();
-
-  // Bluish lips
-  c.fillStyle = "#2a2f3a";
+  c.moveTo(headCX - hp * 0.02, headCY + hry * 0.7); c.lineTo(headCX + hp * 0.02, headCY + hry * 0.7);
+  c.lineTo(x + hp * 0.026, shoulderY + hp * 0.004); c.lineTo(x - hp * 0.026, shoulderY + hp * 0.004); c.closePath(); c.fill();
+  c.strokeStyle = skinDark; c.lineWidth = Math.max(0.8, hp * 0.004);
   c.beginPath();
-  c.ellipse(x - headR * 0.12, headY + headR * 0.62, headR * 0.2, headR * 0.07, 0, 0, Math.PI * 2);
-  c.fill();
+  for (const k of [-1, 1]) { c.moveTo(headCX + k * hp * 0.012, headCY + hry * 0.8); c.lineTo(x + k * hp * 0.005, shoulderY); }
+  c.moveTo(x - hp * 0.04, shoulderY + hp * 0.008); c.quadraticCurveTo(x - hp * 0.02, shoulderY + hp * 0.002, x - hp * 0.006, shoulderY + hp * 0.012);
+  c.moveTo(x + hp * 0.04, shoulderY + hp * 0.008); c.quadraticCurveTo(x + hp * 0.02, shoulderY + hp * 0.002, x + hp * 0.006, shoulderY + hp * 0.012);
+  c.stroke();
 
-  // One glowing red eye
+  // 😶 her face: a real skull shape (forehead, cheekbones, narrow chin), grey-blue dead skin
   c.save();
-  c.shadowColor = "#ff2200";
-  c.shadowBlur = Math.max(6, headR * 1.5);
-  c.fillStyle = "#ff3418";
+  c.translate(headCX, headCY); c.rotate(tilt);
+  c.fillStyle = skin;
   c.beginPath();
-  c.ellipse(x - headR * 0.3, headY - headR * 0.02, Math.max(1.5, headR * 0.18), Math.max(1, headR * 0.11), 0, 0, Math.PI * 2);
-  c.fill();
+  c.moveTo(-hrx, -hry * 0.2);
+  c.bezierCurveTo(-hrx * 1.05, -hry * 1.25, hrx * 1.05, -hry * 1.25, hrx, -hry * 0.2);
+  c.quadraticCurveTo(hrx * 0.95, hry * 0.55, hrx * 0.3, hry * 0.95);
+  c.quadraticCurveTo(0, hry * 1.05, -hrx * 0.3, hry * 0.95);
+  c.quadraticCurveTo(-hrx * 0.95, hry * 0.55, -hrx, -hry * 0.2);
+  c.closePath(); c.fill();
+  c.save(); c.clip();
+  const fg = c.createLinearGradient(-hrx, 0, hrx, 0);
+  fg.addColorStop(0, "rgba(10,14,22,0.55)"); fg.addColorStop(0.4, "rgba(0,0,0,0)"); fg.addColorStop(1, "rgba(10,14,22,0.5)");
+  c.fillStyle = fg; c.fillRect(-hrx * 1.2, -hry * 1.3, hrx * 2.4, hry * 2.5);
+  c.fillStyle = "rgba(10,14,22,0.35)";                                         // sunken cheeks
+  for (const k of [-1, 1]) { c.beginPath(); c.ellipse(k * hrx * 0.55, hry * 0.38, hrx * 0.22, hry * 0.25, 0, 0, Math.PI * 2); c.fill(); }
+  c.restore();
+  // a dark, hollow eye socket with ONE glowing red eye
+  const eg = c.createRadialGradient(-hrx * 0.38, -hry * 0.08, 0, -hrx * 0.38, -hry * 0.08, hrx * 0.42);
+  eg.addColorStop(0, "#050608"); eg.addColorStop(0.7, "rgba(8,10,14,0.85)"); eg.addColorStop(1, "rgba(0,0,0,0)");
+  c.fillStyle = eg; c.beginPath(); c.ellipse(-hrx * 0.38, -hry * 0.08, hrx * 0.42, hry * 0.26, 0, 0, Math.PI * 2); c.fill();
+  c.save();
+  c.shadowColor = "#ff2200"; c.shadowBlur = Math.max(6, hrx * 1.6);
+  c.fillStyle = "#ff3418";
+  c.beginPath(); c.ellipse(-hrx * 0.38, -hry * 0.08, Math.max(1.5, hrx * 0.17), Math.max(1, hry * 0.09), 0, 0, Math.PI * 2); c.fill();
+  c.restore();
+  c.fillStyle = "rgba(20,24,30,0.6)";                                          // thin nose shadow
+  c.beginPath(); c.moveTo(-hrx * 0.05, hry * 0.0); c.lineTo(-hrx * 0.14, hry * 0.36); c.lineTo(hrx * 0.04, hry * 0.36); c.closePath(); c.fill();
+  // cracked blue lips, a little open, dark inside, a thin line of blood from the mouth
+  c.fillStyle = "#0a0608"; c.beginPath(); c.ellipse(-hrx * 0.05, hry * 0.6, hrx * 0.24, hry * 0.07, 0, 0, Math.PI * 2); c.fill();
+  c.strokeStyle = G.lips; c.lineWidth = Math.max(1, hry * 0.06);
+  c.beginPath(); c.ellipse(-hrx * 0.05, hry * 0.6, hrx * 0.26, hry * 0.085, 0, 0, Math.PI * 2); c.stroke();
+  c.strokeStyle = G.blood; c.lineWidth = Math.max(1, hrx * 0.08);
+  c.beginPath(); c.moveTo(hrx * 0.12, hry * 0.64); c.quadraticCurveTo(hrx * 0.16, hry * 0.8, hrx * 0.14, hry * 1.0); c.stroke();
+  c.strokeStyle = G.vein; c.lineWidth = Math.max(0.6, hrx * 0.04);              // dark veins on her temple
+  c.beginPath(); c.moveTo(hrx * 0.7, -hry * 0.5); c.lineTo(hrx * 0.55, -hry * 0.25); c.lineTo(hrx * 0.62, -hry * 0.05); c.stroke();
   c.restore();
 
-  // Long black hair hanging over her face (with a gap for the eye)
-  c.strokeStyle = "rgba(3,4,6,0.95)";
-  c.lineCap = "round";
-  const N = 22;
+  // Long wet black hair hanging over her face (with a gap for the eye), dripping
+  c.strokeStyle = G.hair;
+  const N = 24;
   for (let i = 0; i < N; i++) {
     const u = i / (N - 1);
     if (u > 0.2 && u < 0.42) continue;
-    const x0 = x + (u - 0.5) * headR * 2.0, y0 = headY - headR * 0.95;
-    const len = hp * (0.32 + 0.12 * Math.abs(Math.sin(i * 3.7)));
-    const s2 = Math.sin(time * 1.5 + i) * headR * 0.15;
-    const x1 = x0 + (u - 0.5) * headR * 1.6 + sway + s2;
-    c.lineWidth = Math.max(1, headR * (0.12 + 0.1 * Math.abs(Math.sin(i * 5.3))));
+    const x0 = headCX + (u - 0.5) * hrx * 2.1, y0 = headCY - hry * 0.95;
+    const len = hp * (u < 0.15 || u > 0.85 ? 0.3 : 0.2) + hp * 0.1 * Math.abs(Math.sin(i * 3.7));   // (longer at the sides)
+    const s2 = Math.sin(time * 1.5 + i) * hrx * 0.15;
+    const x1 = x0 + (u - 0.5) * hrx * 1.7 + sway + s2;
+    c.lineWidth = Math.max(1, hrx * (0.1 + 0.1 * Math.abs(Math.sin(i * 5.3))));
     c.beginPath();
     c.moveTo(x0, y0);
-    c.bezierCurveTo(x0 + (u - 0.5) * headR * 0.8, y0 + len * 0.3, x1 - s2, y0 + len * 0.6, x1, y0 + len);
+    c.bezierCurveTo(x0 + (u - 0.5) * hrx * 0.8, y0 + len * 0.3, x1 - s2, y0 + len * 0.6, x1, y0 + len);
     c.stroke();
+    if (i % 5 === 0 && hp > 60) {                                              // water dripping off the ends
+      const d = (time * 0.7 + i * 0.37) % 1;
+      c.fillStyle = "rgba(150,170,185,0.5)";
+      c.beginPath(); c.arc(x1, y0 + len + d * hp * 0.08, Math.max(0.8, hp * 0.0035), 0, Math.PI * 2); c.fill();
+    }
   }
-  c.fillStyle = "#030405";
+  c.fillStyle = G.hair;
   c.beginPath();
-  c.ellipse(x, headY - headR * 0.6, headR * 0.92, headR * 0.55, 0, 0, Math.PI * 2);
+  c.ellipse(headCX, headCY - hry * 0.68, hrx * 1.05, hry * 0.5, 0, 0, Math.PI * 2);
   c.fill();
   c.restore();
 }
@@ -8817,6 +9612,7 @@ function drawZombieScare(time) {
 // The jump scare, on your whole screen
 function drawScare(time) {
   if (scare.kind === "admin") { drawAdminScare(time); return; }
+  if (scare.kind === "stab") { drawStabScare(time); return; }
   if (scare.kind === "zombie") { drawZombieScare(time); return; }
   if (scare.kind === "spider") { drawSpiderScare(time); return; }
   if (scare.kind === "grinner") { drawGrinnerScare(time); return; }
@@ -10260,7 +11056,8 @@ function catchKnife() {
   finT = S.finale.catchAt + 1;                         // jump to the catch
 }
 
-function startFinale() {
+function startFinale(fromTeam) {
+  if (!fromTeam && state === "playing") mpSendCut("finale");   // 👥 everyone sees the final cutscene with you
   finCatch.active = false;
   finCatch.done = false;
   finCatch.failed = false;
@@ -10386,6 +11183,12 @@ function updateChase(dt, walking) {
     return;
   }
 
+  const kBoss = mp.inGame ? killerBossOther() : null;
+  if (kBoss) {                                          // 👹 the possessed player IS the boss: it's wherever they are, and it gets you if it touches you
+    grinner.x = kBoss.x; grinner.y = kBoss.y; grinner.run = true;
+    if (Math.hypot(player.x - grinner.x, player.y - grinner.y) < MP.grinnerTouch) caught();
+    return;
+  }
   if (chaseT < C.headStart) return;                      // it roars first…
   // It follows your footsteps (so it comes through the door after you, never through walls),
   // and gets closer and closer until it catches you
@@ -10404,7 +11207,22 @@ function updateChase(dt, walking) {
     if (seg >= left) { px += (tx - px) * (left / seg); py += (ty - py) * (left / seg); left = 0; break; }
     left -= seg; px = tx; py = ty; i--;
   }
-  grinner.x = px; grinner.y = py;
+  const grinFresh = mp.inGame && mp.grin && performance.now() / 1000 - mp.grinHeard < MP.forgetSeconds;
+  const kb = mp.inGame ? killerBossOther() : null;
+  if (kb) {                                             // 👹 the possessed player IS the boss: it's wherever they are
+    grinner.x = kb.x; grinner.y = kb.y;
+    if (Math.hypot(player.x - grinner.x, player.y - grinner.y) < MP.grinnerTouch) { caught(); return; }
+  } else if (grinFresh && !mpChaseBoss()) {                    // 👥 someone else's game moves it: glide to where they say…
+    const k = Math.min(1, dt * MP.smooth);
+    grinner.x += (mp.grin[0] - grinner.x) * k; grinner.y += (mp.grin[1] - grinner.y) * k;
+    if (Math.hypot(player.x - grinner.x, player.y - grinner.y) < MP.grinnerTouch) { caught(); return; }   // …and it can still grab YOU
+  } else {
+    grinner.x = px; grinner.y = py;
+    if (mp.inGame) {                                     // 👥 the boss tells everyone where it is
+      mp.grinT = (mp.grinT || 0) - dt;
+      if (mp.grinT <= 0) { mp.grinT = MP.monsterSendEvery; RT.send(mp.topic, "grin", { g: [Math.round(px * 100) / 100, Math.round(py * 100) / 100] }); }
+    }
+  }
   if (chaseTrail.length > 400) chaseTrail.splice(0, chaseTrail.length - 400);
   grinner.step = (grinner.step || 0) - dt;
   if (grinner.step <= 0) { grinner.step = 0.22; sfxTone("sine", 90, 50, 0.1, 0.25); }   // heavy running footsteps
@@ -11390,7 +12208,8 @@ const hatchEvents = [
   [3.9, () => sfxTone("triangle", 1900, 1850, 0.05, 0.1)]               // clink…
 ];
 
-function startHatchCutscene() {
+function startHatchCutscene(fromTeam) {
+  if (!fromTeam) mpSendCut("hatch");   // 👥 everyone comes down with you
   state = "hatchCut";
   hatchT = 0;
   hatchSoundsDone = 0;
