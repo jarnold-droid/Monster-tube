@@ -216,6 +216,12 @@
   #achPop b { color: #ffd84a; }
   @keyframes achSlide { from { transform: translateX(120%); } to { transform: translateX(0); } }   /* slides in from the right */
   #achPop.hidden { display: none; }
+  #roleScreen { position: fixed; inset: 0; z-index: 60; background: #000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; padding: 20px; animation: roleIn 0.4s; }
+  #roleScreen.hidden { display: none; }
+  #roleTitle { font: 900 clamp(30px, 8vw, 72px) "Courier New", monospace; letter-spacing: 2px; }
+  #roleText { color: #ddd; font-size: clamp(15px, 3vw, 22px); max-width: 640px; }
+  @keyframes roleIn { from { opacity: 0; transform: scale(1.15); } to { opacity: 1; transform: scale(1); } }
+  .frOnline { color: #4cff6a; font-weight: bold; } .frOffline { color: #888; }
   #adminBox { display: flex; flex-direction: column; align-items: center; gap: 8px; }
   #adminBox.hidden { display: none; }
   #adminCode { width: min(320px, 100%); padding: 10px 12px; border-radius: 10px; border: 2px solid #ffd84a; background: #111; color: #fff; font-size: 16px; text-align: center; }
@@ -755,6 +761,7 @@
 <div id="dangerMeter"><div id="dangerFill"></div><span id="dangerLabel"></span></div>
 <div id="caption"></div>
 <div id="toast"></div>
+<div id="roleScreen" class="hidden"><div id="roleTitle"></div><div id="roleText"></div></div>
 <button id="btnAdminShow" class="hidden"></button>
 <div id="adminPowers" class="hidden">
   <button id="btnAdminKill"></button>
@@ -870,11 +877,11 @@
   <button id="btnAch" class="small"></button>
   <div class="controlsBox achBox hidden" id="achBox"></div>
   <button id="btnLb" class="small"></button>
+  <div class="controlsBox hidden" id="lbBox"><b id="lbTitle"></b><div class="lbTabs" id="lbTabs"></div></div>
   <p id="playerTag"></p>
   <button id="btnFriends" class="small"></button>
   <button id="btnChar" class="small"></button>
   <button id="btnChatToggle" class="small"></button>
-  <div class="controlsBox hidden" id="lbBox"><b id="lbTitle"></b><div class="lbTabs" id="lbTabs"></div></div>
   <button id="btnStartOver" class="small"></button>
   <button id="btnCredits" class="small"></button>
   <button id="btnAdmin" class="small"></button>
@@ -1040,7 +1047,7 @@ const SETTINGS = {
     achUnlocked: "🏆 Achievement unlocked!",
     achDeaths: "Deaths so far: ",
     adminTitle: "🔐 Admin",
-    adminCode: "MAY I PLEASE BEAT ALL THE LEVELS SULLY",
+    adminCode: "SULLY67",
     adminPlaceholder: "Type the code…",
     adminEnter: "✔ Enter",
     adminClose: "✖ Close",
@@ -1629,6 +1636,20 @@ const SETTINGS = {
     gameLabel: "Game:",
     games: [["normal", "👥 Normal game"], ["monster", "🔪 Monster game"], ["spread", "🦠 Spread"]],   // (🦠 Spread: anyone the murderer stabs becomes a murderer too)
     killerTag: "🔪 ",
+    winToLobbySeconds: 4,    // after the murderer wins, how long until they go back to the lobby
+    backInLobby: "🔪 You won as the murderer! Make or join a room to play again.",
+    knifeOut: "🔪 Knife OUT: touch someone to stab them!",
+    knifeAway: "🔪 Knife put away",
+    needKnife: "🔪 Press P (📱) to bring out your knife!",
+    // ⬛ the black "your role" screen at the start of a 🔪 Monster game or 🦠 Spread: [title, colour, what to do]
+    roleSeconds: 4,
+    turnedRoleSeconds: 2.5,
+    roles: {
+      killer:         ["🔪 YOU ARE THE MURDERER", "#ff2020", "Press P (📱) to bring out your knife, then touch people to stab them. You can't go into the hospital, and you can't die."],
+      survivor:       ["🏃 YOU ARE A SURVIVOR", "#f2f2f2", "Someone is possessed and has a knife. Stay away from them, or get into the hospital!"],
+      spreadSurvivor: ["🏃 YOU ARE A SURVIVOR", "#f2f2f2", "Someone is possessed. If they stab you, YOU become a murderer too. Don't get caught!"],
+      turned:         ["🦠 YOU ARE NOW A MURDERER", "#ff2020", "You got stabbed… press P (📱) for your knife and go stab the others!"]
+    },
     spreadStart: "🦠 SPREAD! {name} is the murderer… anyone they stab becomes a murderer too! RUN!",
     youWereTurned: "🦠 {name} stabbed you… now YOU are a murderer! Stab the others!",
     spreadWin: "🦠 Everyone is a murderer now… you win!",
@@ -1640,7 +1661,7 @@ const SETTINGS = {
     pickKillerRandom: "🎲 Random",
     cantStabInvisible: "🛡 {name} is invisible… your knife goes right through!",
     killerBlood: "#8a0a0a",  // 🩸 the possessed player is dripping in blood
-    killerSpeed: 1.12,       // the possessed walks/runs a LITTLE faster than everyone (1.12 = 12% faster)
+    killerSpeed: 0.75,       // how fast the possessed moves compared to everyone (0.75 = 3/4 the speed)
     shotFreeze: 5,           // shoot the possessed with the gun = they can't move for this many seconds
     youShotKiller: "💥 You shot {name}! They can't move for 5 seconds. RUN!",
     killerShot: "💥 You got shot! You can't move for {s}s…",
@@ -1649,7 +1670,7 @@ const SETTINGS = {
     killerIsBoss: "👹 The final boss is here… and it's YOU! Catch them!",
     killerBack: 9,           // the possessed player starts this far behind everyone (9 steps ≈ 30 feet)
     stabDistance: 1.1,       // they stab you if they get this close
-    stabCooldown: 5,         // seconds between kills
+    stabCooldown: 10,        // seconds the knife needs before it can kill again
     stabScareSeconds: 2.2,
     youArePossessed: "🔪 You are POSSESSED! Stab them all! (You can't go into the hospital.)",
     someoneIsPossessed: "🔪 MONSTER GAME! {name} is possessed and has a knife… RUN to the hospital!",
@@ -1751,6 +1772,10 @@ const SETTINGS = {
     decline: "✖",
     listLabel: "Your friends",
     noFriends: "No friends yet. Find someone above!",
+    onlineDot: "🟢 ", offlineDot: "⚫ ",
+    online: "Online", offline: "Offline",
+    onlineChannel: "monstertube-online",   // (the shared channel everyone joins to say "I'm here")
+    reconnectSeconds: 5,
     remove: "Remove",
     noResults: "No players found.",
     back: "← Back"
@@ -2638,11 +2663,33 @@ async function showFriends() {
   for (const r of incoming) req.appendChild(mpButtonRow(r.from_name, [
     [FR.accept, async () => { await db("PATCH", "friends?id=eq." + r.id, { status: "accepted" }).catch(() => {}); showFriends(); }],
     [FR.decline, async () => { await db("DELETE", "friends?id=eq." + r.id).catch(() => {}); showFriends(); }]]));
-  const list = $("frList"); list.textContent = "";
-  const fr = friendRows.filter(r => r.status === "accepted");
-  if (fr.length === 0) mpNote(list, FR.noFriends);
-  for (const r of fr) list.appendChild(mpButtonRow(r.from_name === me ? r.to_name : r.from_name, [
-    [FR.remove, async () => { await db("DELETE", "friends?id=eq." + r.id).catch(() => {}); showFriends(); }]]));
+  drawFriendList();
+}
+// The list of your friends, with 🟢 Online / ⚫ Offline next to each name (online friends first)
+function drawFriendList() {
+  const me = playerName(), list = $("frList"); list.textContent = "";
+  const fr = friendRows.filter(r => r.status === "accepted").map(r => ({ r, name: r.from_name === me ? r.to_name : r.from_name }));
+  if (fr.length === 0) { mpNote(list, FR.noFriends); return; }
+  fr.sort((a, b) => isOnline(b.name) - isOnline(a.name));
+  for (const { r, name } of fr) {
+    const row = mpButtonRow((isOnline(name) ? FR.onlineDot : FR.offlineDot) + name, [
+      [FR.remove, async () => { await db("DELETE", "friends?id=eq." + r.id).catch(() => {}); showFriends(); }]]);
+    const tag = document.createElement("small"); tag.className = isOnline(name) ? "frOnline" : "frOffline";
+    tag.textContent = isOnline(name) ? FR.online : FR.offline;
+    row.firstChild.append(" ", tag);
+    list.appendChild(row);
+  }
+}
+// ---------- 🟢 WHO'S ONLINE (everyone with a name quietly joins one shared "online" channel while the game is open) ----------
+let onlineTopic = null, onlineNow = {};
+function isOnline(name) { return !!onlineNow[name]; }
+function goOnline() {
+  if (!lbReady() || !playerName()) return;
+  if (onlineTopic) RT.leave(onlineTopic);                 // (rejoin with your new name if you changed it)
+  onlineTopic = RT.join(FR.onlineChannel, {
+    people(p) { onlineNow = p; if (!$("friendsScreen").classList.contains("hidden")) drawFriendList(); },
+    lost() { onlineNow = {}; setTimeout(() => RT.connect(), FR.reconnectSeconds * 1000); }   // (lost the connection: try again soon)
+  }, { n: playerName() });
 }
 async function searchFriends() {
   const me = playerName(), box = $("frResults"), text = $("friendSearch").value.trim();
@@ -2829,7 +2876,7 @@ function hostStart() {
   startTogether(mp.mode, order, killer);
 }
 function startTogether(m, order, killer) {
-  mp.killer = killer || null; mp.killers = killer ? [killer] : []; mp.myKills = 0; mp.stabT = 0; mp.stabbed = {}; mp.sawOthers = false; mp.murderDone = false; mp.frozenT = 0; mp.killerBoss = false;
+  mp.killer = killer || null; mp.killers = killer ? [killer] : []; mp.myKills = 0; mp.knifeOut = false; mp.stabT = 0; mp.stabbed = {}; mp.sawOthers = false; mp.murderDone = false; mp.frozenT = 0; mp.killerBoss = false;
   mp.inGame = true; mp.order = order; mp.others = {}; mp.sendT = 0; mp.mon = null; mp.monStarted = false;
   $("lobbyScreen").classList.add("hidden");
   const pk = (mp.mode = m, lobbyPick());
@@ -2847,11 +2894,28 @@ function startTogether(m, order, killer) {
     if (iAmKiller()) {
       player.x -= Math.cos(player.angle * DEG) * MP.killerBack; player.y -= Math.sin(player.angle * DEG) * MP.killerBack;   // start behind everyone
       mp.kx = player.x; mp.ky = player.y;
-      showToast(MP.youArePossessed, 6);
-    } else showToast((mp.game === "spread" ? MP.spreadStart : MP.someoneIsPossessed).replace("{name}", mp.killer), 6);
+      showRole(MP.roles.killer, () => showToast(MP.youArePossessed, 6));
+    } else showRole(mp.game === "spread" ? MP.roles.spreadSurvivor : MP.roles.survivor,
+                    () => showToast((mp.game === "spread" ? MP.spreadStart : MP.someoneIsPossessed).replace("{name}", mp.killer), 6));
   }
 }
+// ⬛ A black screen that tells you your role (then the game starts)
+function showRole(role, then, seconds) {
+  const el = $("roleScreen");
+  $("roleTitle").textContent = role[0]; $("roleTitle").style.color = role[1];
+  $("roleText").textContent = role[2];
+  el.classList.remove("hidden");
+  el.style.animation = "none"; void el.offsetWidth; el.style.animation = "";   // (play the pop-in again)
+  mp.revealT = seconds || MP.roleSeconds;
+  clearTimeout(showRole.timer);
+  showRole.timer = setTimeout(() => { el.classList.add("hidden"); mp.revealT = 0; if (then) then(); }, (seconds || MP.roleSeconds) * 1000);
+}
 // ---------- 🔪 MONSTER GAME ----------
+function toggleKnife() {
+  mp.knifeOut = !mp.knifeOut;
+  sfxNoise("highpass", 3000, 1500, 0.12, 0.25);                  // *shing*
+  showToast(mp.knifeOut ? MP.knifeOut : MP.knifeAway, 1.8);
+}
 function killerGame() { return mp.game === "monster" || mp.game === "spread"; }
 function isKiller(name) { return !!(mp.killers && mp.killers.includes(name)); }   // (🦠 in Spread there can be lots of them)
 function iAmKiller() { return !!(mp.inGame && isKiller(playerName())); }
@@ -2886,6 +2950,7 @@ function mpKillerTick(dt) {
     }
   }
   mp.stabT = Math.max(0, mp.stabT - dt);
+  if (mp.revealT > 0) return;                               // (⬛ still looking at the role screen)
   if (Object.keys(mp.others).length) mp.sawOthers = true;
   for (const n in mp.others) {
     const o = mp.others[n];
@@ -2896,6 +2961,7 @@ function mpKillerTick(dt) {
     if (isKiller(n)) continue;                              // (🦠 don't stab other murderers)
     if (o.down || mp.stabbed[n] || o.zone !== myZone() || !["out", "cave"].includes(o.zone)) continue;
     if (Math.hypot(o.x - player.x, o.y - player.y) > MP.stabDistance) continue;
+    if (!mp.knifeOut) { mp.waitT = (mp.waitT || 0) - dt; if (mp.waitT <= 0) { mp.waitT = 1.5; showToast(MP.needKnife, 1.5); } continue; }   // (🔪 only with the knife out)
     if (mp.stabT > 0) { mp.waitT = (mp.waitT || 0) - dt; if (mp.waitT <= 0) { mp.waitT = 1; showToast(MP.killerWait.replace("{s}", Math.ceil(mp.stabT)), 1); } continue; }
     mp.stabT = MP.stabCooldown; mp.stabbed[n] = true;
     RT.send(mp.topic, "stab", { from: playerName(), to: n });
@@ -2905,9 +2971,24 @@ function mpKillerTick(dt) {
     sfxNoise("bandpass", 1800, 600, 0.15, 0.5); sfxTone("sawtooth", 300, 90, 0.3, 0.3);   // SHLICK
   }
   // 🏆 everybody else is dead (or gone)
-  if (!mp.murderDone && mp.sawOthers && mp.myKills > 0 && (mp.order || []).every(n => n === playerName() || mp.stabbed[n] || isKiller(n) || !mp.others[n])) {
-    mp.murderDone = true; unlockAch("murderer"); showToast(mp.game === "spread" ? MP.spreadWin : MP.murderWin, 5);
+  if (!mp.murderDone && mp.sawOthers && (mp.order || []).every(n => n === playerName() || mp.stabbed[n] || isKiller(n) || !mp.others[n])) {
+    mp.murderDone = true;
+    if (mp.myKills > 0) unlockAch("murderer");
+    showToast(mp.game === "spread" ? MP.spreadWin : MP.murderWin, MP.winToLobbySeconds);
+    setTimeout(murdererToLobby, MP.winToLobbySeconds * 1000);  // 🚪 then back to the lobby
   }
+}
+// 🚪 You won as the murderer: leave the game and go back to the 👥 Multiplayer lobby (make or join the next room)
+function murdererToLobby() {
+  if (!mp.inGame || !iAmKiller()) return;
+  state = "start"; phoneUp = false; gunHeld = false; recordingOn = false; flashlightOn = false; mp.knifeOut = false;
+  held.fwd = held.back = held.left = held.right = held.sprint = false;
+  $("phone").classList.add("down"); $("downScreen").classList.add("hidden"); $("pauseScreen").classList.add("hidden");
+  mpEndGame();
+  refreshModeButtons();
+  $("startScreen").classList.remove("hidden");
+  openMultiplayer();
+  $("mpMsg").textContent = MP.backInLobby;
 }
 // Put the possessed player outside, a little way out from the hospital's front door
 function killerOutside() {
@@ -2921,11 +3002,11 @@ function killerOutside() {
 function mpTurned(by) {
   if (!["playing", "down", "paused", "scare"].includes(state)) return;
   $("downScreen").classList.add("hidden"); $("pauseScreen").classList.add("hidden");
-  state = "playing"; gunHeld = false; if (phoneUp) togglePhone();
+  state = "playing"; gunHeld = false; if (phoneUp) { phoneUp = false; $("phone").classList.add("down"); if (recordingOn) toggleRecording(); } mp.knifeOut = false;
   if (hospital && player.level !== 0 && inHospitalNow()) killerOutside();   // (murderers can't be in the hospital)
   mp.kx = player.x; mp.ky = player.y; mp.kl = player.level; mp.kfz = player.floorZ; mp.stabT = MP.stabCooldown;
   playShriek();
-  showToast(MP.youWereTurned.replace("{name}", by), 5);
+  showRole(MP.roles.turned, () => showToast(MP.youWereTurned.replace("{name}", by), 5), MP.turnedRoleSeconds);
 }
 // You got stabbed: a horrible scare, then you're out (no reviving)
 function mpStabbed(by) {
@@ -2979,7 +3060,7 @@ function mpTick(dt) {
     if (mp.sendT <= 0) {
       mp.sendT = MP.sendEvery;
       RT.send(mp.topic, "pos", { n: playerName(), x: +player.x.toFixed(2), y: +player.y.toFixed(2), a: Math.round(player.angle), fz: +(player.floorZ + (mp.fly ? jumpZ : 0)).toFixed(2),
-        z: myZone(), ph: phoneUp ? 1 : 0, fl: flashlightOn ? 1 : 0, cr: crouching ? 1 : 0, dn: state === "down" ? 1 : 0, ch: Math.max(0, myChar()), hat: myHat() ? myHat().id : 0, vs: hasVictory() ? 1 : 0, cs: finale === "chase" ? 1 : 0, kb: iAmKiller() && mp.killerBoss ? 1 : 0, gd: mp.god && iAmAdmin() ? 1 : 0 });
+        z: myZone(), ph: phoneUp ? 1 : 0, fl: flashlightOn ? 1 : 0, cr: crouching ? 1 : 0, dn: state === "down" ? 1 : 0, ch: Math.max(0, myChar()), hat: myHat() ? myHat().id : 0, vs: hasVictory() ? 1 : 0, cs: finale === "chase" ? 1 : 0, kb: iAmKiller() && mp.killerBoss ? 1 : 0, gd: mp.god && iAmAdmin() ? 1 : 0, kn: iAmKiller() && mp.knifeOut ? 1 : 0 });
     }
   }
   if (state === "playing") mpSendMonsters(dt);
@@ -3014,7 +3095,7 @@ function mpGotPos(d) {
   o.moving = o.tx !== undefined && Math.hypot(d.x - o.tx, d.y - o.ty) > 0.05;   // (did they move since last time? the spider can hear that)
   if (d.dn && !o.down && state === "playing") showToast(MP.buddyDown.replace("{name}", d.n), 3);
   if (!d.dn && o.down && state === "playing") showToast(MP.buddyUp.replace("{name}", d.n), 2.5);
-  Object.assign(o, { tx: d.x, ty: d.y, tfz: d.fz, ta: d.a, zone: d.z, phone: d.ph, light: d.fl, crouch: d.cr, down: !!d.dn, ch: d.ch || 0, hat: hatById(d.hat), victory: !!d.vs, chase: !!d.cs, boss: !!d.kb, god: !!d.gd, heard: performance.now() / 1000 });
+  Object.assign(o, { tx: d.x, ty: d.y, tfz: d.fz, ta: d.a, zone: d.z, phone: d.ph, light: d.fl, crouch: d.cr, down: !!d.dn, ch: d.ch || 0, hat: hatById(d.hat), victory: !!d.vs, chase: !!d.cs, boss: !!d.kb, god: !!d.gd, knife: !!d.kn, heard: performance.now() / 1000 });
 }
 // ---------- 👥 STEP 3: sharing the game ----------
 // Run something with a "seeded" random (so every player builds exactly the same hospital)
@@ -3405,6 +3486,7 @@ function mpDownTick(dt) {
 
 // Leaving the game (quit, died, won): leave the room too
 function mpEndGame() {
+  clearTimeout(showRole.timer); $("roleScreen").classList.add("hidden"); mp.revealT = 0;   // (⬛ no role screen left over)
   if (!mp.inGame) return;
   mp.inGame = false; mp.others = {};
   $("mpLeft").classList.add("hidden"); toggleChatPanel(false);
@@ -3626,6 +3708,7 @@ async function confirmName() {
   $("playerNameInput").blur();
   $("nameScreen").classList.add("hidden");
   showPlayerTag();
+  goOnline();                                                      // 🟢
   const then = afterName; afterName = null;
   if (then) then();
 }
@@ -5612,6 +5695,7 @@ function saveClip() {
 let shownSignalTip = false;
 function togglePhone() {
   if (state !== "playing") return;
+  if (iAmKiller()) { toggleKnife(); return; }                     // 🔪 the murderer's P brings out the knife instead
   if (!tutAllows("phone")) return;
   if (finale === "chase") { showToast(S.text.chaseNoPhone, 2); return; }
   phoneUp = !phoneUp;
@@ -7609,12 +7693,14 @@ function renderScene(c, w, h, o) {
       for (let k = 0; k <= 6; k++) c.lineTo(x - mw + (k * 2 * mw) / 6, my + (k % 2 ? 0.03 : 0.012) * sc);
       c.lineTo(x + mw, my - 0.012 * sc); c.quadraticCurveTo(x, my + 0.005 * sc, x - mw, my - 0.012 * sc); c.fill();
       c.shadowBlur = 0;
-      const kx = x + 0.245 * sc, ky = groundY - H * 0.52 + 0.035 * sc;              // the knife, gripped in the right hand
+      const kx = x + 0.245 * sc, ky = groundY - H * 0.52 + 0.035 * sc;              // the knife, gripped in the right hand (only when it's out)
+      if (b.knife) {
       c.fillStyle = "#c8ccd2"; c.beginPath(); c.moveTo(kx - 0.03 * sc, ky - 0.04 * sc); c.lineTo(kx + 0.03 * sc, ky - 0.04 * sc); c.lineTo(kx, ky - 0.36 * sc); c.closePath(); c.fill();   // blade, pointing up
       c.fillStyle = "#8a0a0a"; c.beginPath(); c.moveTo(kx - 0.022 * sc, ky - 0.07 * sc); c.lineTo(kx + 0.018 * sc, ky - 0.07 * sc); c.lineTo(kx, ky - 0.25 * sc); c.closePath(); c.fill();   // blood on it
       c.fillStyle = "#555"; c.fillRect(kx - 0.05 * sc, ky - 0.05 * sc, 0.1 * sc, 0.018 * sc);                      // guard
       c.fillStyle = "#3a2414"; c.fillRect(kx - 0.018 * sc, ky - 0.035 * sc, 0.036 * sc, 0.13 * sc);               // handle
       c.fillStyle = look[0]; c.fillRect(kx - 0.05 * sc, ky - 0.035 * sc, 0.1 * sc, 0.07 * sc);           // the fingers wrapped around it
+      }
       // 🩸 dripping in blood: splats on the clothes, and drips running off the face, hands and knife
       const bl = MP.killerBlood;
       c.fillStyle = bl;
@@ -9728,6 +9814,7 @@ function draw(time) {
   });
   if (keyHeld && state === "playing") drawHeldKey(worldCtx, innerWidth, innerHeight, time);
   if (gunHeld && hasGun && state === "playing") drawHeldGun(worldCtx, innerWidth, innerHeight, time);
+  if (iAmKiller() && mp.knifeOut && state === "playing") drawHeldKnife(worldCtx, innerWidth, innerHeight, time);   // 🔪
 
   // What the phone camera sees (the ghost shows up here)
   if (phoneUp && camCv.width > 0) {
@@ -9751,6 +9838,26 @@ function draw(time) {
 
 // The key in your hand (when you hold it): big oval ring, wide blade, square teeth, "Da key" on it
 // 🔫 The gun in your hand (seen from behind, pointing into the screen) + a crosshair in the middle
+// 🔪 The murderer's knife in your hand (bottom right of the screen), with a red ring showing the 10 second wait
+function drawHeldKnife(c, w, h, time) {
+  const s = Math.min(w, h) * 0.5, x = w * 0.72, y = h + bob * 2 + Math.sin(time * 1.5) * 4;
+  c.save(); c.translate(x, y); c.rotate(-0.35);
+  c.fillStyle = "#c8ccd2"; c.beginPath(); c.moveTo(-s * 0.05, -s * 0.42); c.lineTo(s * 0.05, -s * 0.42); c.lineTo(0, -s * 0.95); c.closePath(); c.fill();   // blade
+  c.fillStyle = "rgba(255,255,255,0.5)"; c.beginPath(); c.moveTo(-s * 0.01, -s * 0.44); c.lineTo(-s * 0.035, -s * 0.44); c.lineTo(0, -s * 0.9); c.closePath(); c.fill();   // shine
+  c.fillStyle = "#8a0a0a"; c.beginPath(); c.moveTo(-s * 0.04, -s * 0.5); c.lineTo(s * 0.03, -s * 0.5); c.lineTo(0, -s * 0.75); c.closePath(); c.fill();   // blood
+  c.fillStyle = "#555"; c.fillRect(-s * 0.1, -s * 0.44, s * 0.2, s * 0.035);          // guard
+  c.fillStyle = "#3a2414"; c.fillRect(-s * 0.04, -s * 0.41, s * 0.08, s * 0.3);        // handle
+  c.fillStyle = iAmKiller() && mp.game === "spread" && playerName() !== mp.killer ? MP.turnedLook[0] : MP.killerLook[0];
+  c.beginPath(); c.roundRect(-s * 0.09, -s * 0.35, s * 0.18, s * 0.4, s * 0.05); c.fill();   // your hand
+  c.restore();
+  if (mp.stabT > 0) {                                                                  // ⏳ knife cooling down
+    const cx = w / 2, cy = h / 2, r = 18;
+    c.strokeStyle = "rgba(255,40,40,0.9)"; c.lineWidth = 4;
+    c.beginPath(); c.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (mp.stabT / MP.stabCooldown)); c.stroke();
+    c.fillStyle = "#fff"; c.font = "bold 14px system-ui"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(Math.ceil(mp.stabT), cx, cy);
+    c.textAlign = "start"; c.textBaseline = "alphabetic";
+  }
+}
 function drawHeldGun(c, w, h, time) {
   const s = Math.min(w, h) * 0.5;
   const x = w * 0.5, y = h * 0.86 + bob * 2 + Math.sin(time * 1.5) * 3;
@@ -12416,6 +12523,7 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
+goOnline();                                                        // 🟢 tell your friends you're online
 
 // ==========================================================
 //  RECORDED VOICES (sound squeezed into text — don't edit by hand)
